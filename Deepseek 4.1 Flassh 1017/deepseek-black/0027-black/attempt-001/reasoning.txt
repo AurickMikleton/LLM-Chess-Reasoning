@@ -1,0 +1,1012 @@
+We need solve chess position. Need strongest move for black. Need only final legal UCI. We need analyze thoroughly. Position:
+FEN: 4k3/7R/p1r2p2/4p2P/2p1P3/1pP1B3/nP2BP2/1K6 b - - 0 27
+Side black.
+
+Board:
+White: King b1, Queen none, rooks h7, bishops e3 e2, pawns: b2 c3 e4 f2 h5. Black: King e8, rook c6, bishop? Wait black pieces: from board: a6 pawn, c6 rook, f6 pawn, e5 pawn, c4 pawn, b3 pawn, a2 knight. plus king e8. Let's parse FEN: "4k3/7R/p1r2p2/4p2P/2p1P3/1pP1B3/nP2BP2/1K6 b - - 0 27"
+Rank8: 4k3 => e8 black king.
+Rank7: 7R => h7 White rook.
+Rank6: p1r2p2 => a6 black pawn, c6 black rook, f6 black pawn.
+Rank5: 4p2P => e5 black pawn, h5 white pawn.
+Rank4: 2p1P3 => c4 black pawn, e4 white pawn.
+Rank3: 1pP1B3 => b3 black pawn, c3 white pawn, e3 White bishop.
+Rank2: nP2BP2 => a2 black knight, b2 white pawn, e2 White bishop, f2 white pawn.
+Rank1: 1K6 => b1 white king. Black to move. Legal moves listed:
+a2b4 a2c1 a2c3 (knight moves)
+a6a5 (pawn)
+c6b6 c6c5 c6c7 c6c8 c6d6 c6e6 (rook moves)
+e8d8 e8f8 (king)
+f6f5 (pawn)
+Need strongest. Material: White: R+B+B+6 pawns? R h7, bishops e3/e2, pawns b2,c3,e4,f2,h5 =5? count: b2,c3,e4,f2,h5 =5. Black: R c6, knight a2, pawns a6,b3,c4,e5,f6=5. Material: black has R+N+5 vs white R+2B+5. Piece values: black 5+3=8, white 5+6=11? Wait bishops each 3, rook 5. Black: R5+N3=8, white R5+B+B6=11. White up bishop. But black threatens? Need find best.
+
+Position black to move, white just h5 (from h4 to h5). Need evaluate tactical.
+
+Check legal. Black king e8. White rook h7 attacks? Rook on h7 attacks rank/file. Black has threats: Rh8+ maybe? White bishop e2 etc.
+
+Need identify immediate black tactic. Candidate a2c1? knight forks? Let's inspect.
+
+Position:
+White K b1. Black N a2. White pieces: B e3 (attacks a7-b6-c5-d4-f4-g5-h6 and d2-c1; diagonal h6), B e2 (diag d3-c4? Actually e2 bishop light squares: d3 c4 b5 a6 and f3 g4 h5; d1, f1). White rook h7 attacks a7? rank 7, file h. Black K e8. Black rook c6. pawns.
+
+Black to move can perhaps Nxc3+? Knight a2 attacks b4, c1, c3. Legal a2c3 is capture white pawn c3. From c3, knight attacks b1 (king), a2,a4,b5,d1,d5,e2,e4. It would give check on b1? Knight c3 attacks b1, yes check. Also captures pawn c3, attacking bishop? Let's see.
+
+Candidate 27... Nxc3+ (a2c3). White king in check from knight c3 attacking b1. White responses: Bxc3? Bishop e3? Let's analyze. Knight c3 is on c3, black. White king b1 attacked by knight c3. White can K? Legal moves. Also white can bxc3? White pawn b2 moves to c3 to capture knight? From b2 to c3 diagonal, yes if knight on c3. But is b2 pinned? White king b1. b2 pawn at b2. If b2xc3, King b1 no longer check, moves pawn to c3. Is c3 occupied by black knight; legal if own king not in check from? Maybe rook c6 along c-file, black rook c6, but c3? After bxc3, c-file? White king b1 not on c. Could be rook c6 attacking c3? Not king.
+
+But note knight on c3 also attacks e2 bishop and e4 pawn. Capturing c3 also opens? Need see if immediate win.
+
+Candidate a2c3+ seems forcing.
+
+Candidate a2c1: knight c1+? Knight on c1 attacks b3,a2,a0,e2,d3,b? It attacks e2 bishop, b3 own pawn, d3, a2. Does it give check on b3? Actually knight c1 attacks b3, a2, e2, d3. King b1 is not attacked by N c1 (knight moves: b3, a2, e2, d3, a0, b-1, etc). It attacks b3 and e2. Not check. Could capture? White bishop e2 and pawn b3? a2c1 maybe attacking bishop but no.
+
+a2b4: knight b4 attacks c2,d3,d5,a2,c6,a? and d? From b4, attacks c2,a2,d3,d5,c6,a6. It attacks a6 own pawn, c2 (empty), d3, d5, c6 own rook, a6. Also d3. It would attack c2, d3. Not check. Maybe c2? White king b1 protected? It attacks c2.
+
+a6a5 maybe.
+
+Rook moves: c6 maybe. Need find strongest.
+
+Black appears down bishop and white has strong h-pawn/rook. Need tactical opportunity. Since black N a2 is deep. Could Nxc3+ fork king and bishop e2/e4? Let's analyze.
+
+After 27...Nxc3+:
+Position black knight c3, white king b1 in check. White legal:
+1. bxc3. Then b2 pawn captures c3 (white pawn c3? Wait knight is on c3 and white pawn originally c3? Actually a2c3: square c3 occupied by White pawn! Legal list includes a2c3 means knight captures white pawn on c3. So knight captures white pawn on c3. White pawn at b2 can recapture c3? Yes b2 pawn moves diagonally to c3, capturing knight on c3. But note c3 was occupied by white pawn before, now black knight. b2xc3 legal if no pin: White king b1. After bxc3, b-file open? Black pawn b3 at b3. White king b1. Is b2 pawn currently protecting king from something? Black pawn b3 at b3 attacks? Black pawns move down toward rank decreasing for black. Black pawn b3 attacks a2 and c2. Not b1. Rook c6 maybe on c-file could check along c1? White king b1 not.
+
+If 28 bxc3, white wins knight for pawn, black still down exchange? Black has R+5 pawns vs R+2B+4 pawns? Black lost N, got pawn: white remains 2 bishops, 4 pawns; black rook 5 pawns. White up two bishops still. Bad unless tactic.
+
+2. Bxc3? Bishop e3 on c? Bishop e3 diagonal to c1,d2; d4,c5,b6,a7; f4,g5,h6. Cannot capture c3. Bishop e2 diagonal d3,c4,b5,a6; f3,g4,h5. c4 black pawn. Not c3. Pawn bxc3 possible. King moves? Since knight c3 checks king b1: Knight attacks b1 (also d1, a2, a4, b5, d5, e2, e4). White king can move? Kc2? From b1 to c2 maybe occupied? c2 empty but controlled by black rook c6 along c-file? Rook c6 controls c2 vertically if no pieces c5,c4 black pawn at c4 blocking down. Actually rook c6 down: c5 empty, c4 black pawn, so not c2. Knight a2 originally attacked c1/c3/b4; after moves. Black pawn b3 controls a2,c2. Black pawn c4 controls b3,d3. Black king e8. White Kc2 is attacked by pawn b3 (black pawn b3 attacks c2) and maybe N? So Kc2 illegal due b3. Ka? K b1 to a1? a1? From b1: squares a1,a2,b2,c1,c2. a2 occupied black knight? Wait after a2c3, a2 vacated. a1 empty but may be attacked by knight c2? Black rook? Black pawn b3 attacks a2. Rook c6 along rank 6. Bishop? Knight c3 attacks a2,b1,d1,e2,e4,b5,d5. Not a1. Black rook? c6 along c-file/rank. a1 maybe safe? Need check black rook c6 on rank 6 no. Black king. Black pawn c4 attacks b3/d3. e5 attacks d4/f4. f6 attacks e5/g5. a6 attacks b5. So Ka1 maybe legal? From b1 to a1, is a1 attacked by black knight c2? none. Rook c6 along rank/file: c6 to c1 file blocked by c4. rank c6 to a6 has a6 black pawn at a6, no. Bishop none. Black king e8. Pawn b3 attacks a2 not a1. Pawn c4 attacks b3,d3. So Ka1 legal maybe. But check? Knight c3 attacks b1 only. So white can move Ka1.
+
+Maybe Nxc3+ wins because white king constrained and bishop e2 attacked. But if bxc3, maybe Rxc3! Black rook c6 down to c3? Path c6-c5 empty, c4 occupied by black pawn, so no.
+
+Candidate Nxc3+ might be strong but not if simple bxc3.
+
+What about Nc1? It attacks e2 bishop. Black pawn b3 at b3 also attacks c2. There may be mate net around king. White king b1 vulnerable. Need find forced mate?
+
+Let's map king safety. White King b1. Black pieces: R c6, N a2, pawns b3, c4, a6, e5, f6. White pieces defending: B e3, B e2, pawns b2 c3 f2 e4, rook h7, h5.
+
+Black to move may have tactic involving Rxc3? Rook c6 can capture c3? Path c6-c5 empty, c4 occupied own pawn. No.
+
+Black could play Rc5? etc. Need strongest engine move.
+
+Let's inspect legal moves and tactical motifs.
+
+Black is down a piece, but white pieces tied? White rook h7 currently attacking a7? Rook h7 + h5. There may be threat Rh8+? Black king e8. White's h-pawn advanced.
+
+Black move candidates:
+- Nxc3+ as above
+- Nc1 maybe wins bishop e2, but white Bf1?
+- a6a5?
+- Rook moves, especially Rc5? legal list c6c5, c6b6,c7,c8,d6,e6. Perhaps Rc5? Rook attacks e? Maybe c6c1 not legal because c4 blocks. c6c7 maybe to support mate? c6c8+? Rc8 maybe check along? Rook c8+ maybe check king b1 along 8th no. Not check.
+
+- f6f5 maybe.
+
+Need evaluate with engine-like calculation. Let's reconstruct position and look for checks, captures, threats. Black down bishop, but maybe white rook h7 trapped? White king exposed.
+
+Check moves for black:
+27...Nxc3+ (only check? also Rc1+ maybe not legal due c4. Nxc3+ yes knight captures c3 checking king b1. Nc1+? Knight c1 attacks b3, e2, d3, a2: not check. Nb4? no. Rook checks along file/rank: Rc8? Not. Rc1? From c6 to c1 path c5 empty, c4 own pawn blocks. Rc5? no. King moves not check. f5? no. a5? no. a2c1? no. So only checking move Nxc3+ and maybe Nc1? no.
+
+Need determine if Nxc3+ is best tactically. Let's analyze deeply.
+
+After 27...Nxc3+ 28.bxc3 (maybe best) b? Wait black knight c3 captured white pawn originally on c3. b2 pawn from b2 to c3 recaptures. But black pawn b3 remains on b3. White king b1. Position after 28 bxc3:
+White: Kb1; rooks h7; bishops e3 e2; pawns a? b gone? c3 white pawn on c3 (from b2), e4 f2 h5. Count 5? b2->c3, original c3 captured, so still? white pawns: c3,e4,f2,h5 =4? Wait initial white pawns b2,c3,e4,f2,h5 =5. c3 pawn captured, b2 moves to c3 => 4? b2 moved but still one pawn; lost c3 pawn, now b2 on c3, so count 4? b2 (one), c3(one) initially two; after bxc3: b2 moves to c3, c3 pawn gone, still one pawn at c3 -> count 4 (c3,e4,f2,h5). yes lost one pawn. Black lost knight. Material white R+2B+4 =17? black R+5=10. White up huge. So unless follow-up.
+
+After 28 bxc3, black can? Rxc3 perhaps? Rook c6 down to c3 path c5 empty, c4 occupied by black pawn at c4, so blocked. Maybe b? Black can Rxc3? no. bxa? black b3 pawn attacks c2/a2, can take? b3? no.
+
+If 28.Ka1, black knight can take e2? Nxe2? Knight c3 captures e2 bishop, giving check? N on e2 attacks c1,c3,d4,f4,g3,g1,c? White king a1 not checked. It wins bishop. But black knight might escape. If 28.Ka1 Nxe2, black wins bishop but lost? White can Bxc4? But black got bishop for pawn, material maybe still down. Also knight.
+
+Maybe white doesn't have bxc3 due pin? Wait b2 pawn at b2 might be pinned to king b1? Black rook c6 attacks c? no.
+
+Could there be a zwischenzug after 28.bxc3? R? Black b3 pawn could promote? pawn b3 can move to b2? black pawn moves down from b3 to b2 (toward rank decreasing, black from rank7 to1). If black plays b2, threatens bxa1=Q? But b2 square occupied by? After bxc3, b2 empty. Black pawn from b3 to b2 legal if b2 empty. It would attack? White king b1 adjacent to b2. A black pawn on b2 gives check? Black pawn moves downward: from b3 to b2, attacks a1 and c1. White king b1 is not attacked by pawn b2 (pawns attack diagonally forward, black forward rank decreasing: attacks a1,c1). But pawn on b2 occupies adjacent to king b1? Kings? A white king cannot be next to enemy pawn? It can; enemy pawn not king. But square b2 adjacent to King b1 is controlled? Pawns don't attack forward. White king can capture b2 if not protected? b2 maybe protected by rook c6? rook c6 along b? black king. Knight gone. c4? Black pawn c4 attacks b3. a? White king b1 could Kxb2, but b2 on b2 adjacent, maybe square b2 attacked by rook c6 along c? rook c6 along rank b6 no; along file? no. Black pawn a? black a6. So b2 perhaps could be captured. But if b2, black threatens bxa1=Q+ (from b2 to a1, because black moves downward to rank1, captures a1). White king on b1 could capture b2 maybe.
+
+What is black's compensation? White may still win.
+
+Maybe there is a mating attack with Nxc3+ followed by Rxc3? Wait black could capture with b-pawn? Let's consider if white cannot play bxc3 because king b1 would be in check by rook c6 along c-file? Wait after b2xc3, the pawn ends on c3. White king b1. Black rook c6 on c6 has line down c5 (empty), c4 occupied by black pawn. So no. If earlier black could play c? But c4 blocks. The black c-pawn on c4 crucial.
+
+Maybe a2c1 is a fork of king and bishop? Wait Knight c1+? Let's check knight c1 attacks b3 and a2, d3, e2. King b3? White king b1? Knight c1 attacks a2,b3,d3,e2, not b1. So no check. What about Nxb? Knight a2c1 attacks e2 bishop and b3 own pawn. It also blocks? Maybe threatens Nxb? Not.
+
+What about a2b4: Knight b4 attacks d3, c2, a2, c6, d5, a6. It attacks c2, perhaps threatens Nxc2? White king b1 and black pawn b3. It could be a mating net: ...Nc2? Knight b4 attacks c2; if N? White? Also black b3 pawn controls c2, so knight on b4 perhaps attacks c2 occupied? c2 empty but pawn b3 controls c2; White king cannot go c2 due pawn. Knight b4 attacks d3 (Bishop e2? no), d5. Maybe threatens Nc2? Actually from b4 to c2 is knight move, landing c2 gives check? Knight c2 attacks a1,a3,b4,d4,e1,e3,a? It would attack e3 bishop and e1. White king b1 not attacked by knight c2 (knight c2 attacks a1,a3,b4,d4,e1,e3,b0,d0). Not check. Hmm.
+
+What about Nc1: Knight c1 attacks e2 bishop, b3 own. It also attacks a2. Could capture B e2 next and also controls? If white K moves? White could Bxc4? Let's not.
+
+We need find strongest engine move. Could use calculations.
+
+First assess material if no tactics. White is up two bishops? Wait we miscount black pieces: FEN black has only rook and knight? Yes black pieces: K e8, R c6, N a2, pawns a6 b3 c4 e5 f6. White: K b1, R h7, B e3, B e2, pawns b2 c3 e4 f2 h5. Black to move, white up a bishop? Values: white R5+B3+B3+5 pawns=16? Black R5+N3+5 pawns=13. So white up bishop (3). If black can win bishop, material equal (R+N vs R+B? actually if N captures bishop, black trades knight for bishop? N captures B then black has R+? vs R+B, black down bishop? Wait knight captures bishop and knight may survive; if knight remains, black has R+N+5 vs R+B+5, equal pieces (N vs B) with black maybe. If knight gets trapped, maybe).
+
+Candidate Nxc3+ may win c3 pawn and attack bishop e2/e4, while checking. If white responds Ka1, black Nxe2 wins Bishop e2 for pawn c3, leaving black with R+N+5 vs white R+B+4? Material: white R+B+4=5+3+4=12, black R+N+5=5+3+5=13. Black up pawn! So Nxc3+ could be strong. But if white bxc3, black lost knight for pawn, terrible. Can white play bxc3 safely? Need see if b2 pawn is pinned or occupied? White pawn b2 is at b2. White king b1. Black pawn b3 at b3 directly in front? A pawn b3 is on b3, b2 occupies b2. White pawn b2 is blocked by black pawn? It can move diagonally to c3 capturing knight, yes from b2 to c3. Is c3 occupied by knight. White pawn b2 moving to c3 would vacate b2. Is b2 square between black rook c? Not. Could white king b1 become in check from black rook c6 along c-file? No. From black pawn c4 to b3, d3. From black pawn a6 b5. From king. Could be if b2 moves, black rook c6 on c-file controlling c1? King b1 not on c. Black bishop none. Knight gone. So bxc3 legal. Unless c3 square is protected and pawn pinned? Pins to king only matter. No.
+
+But maybe after 28.bxc3, black has Rxc3! Wait path c6-c5 (empty), c4 occupied by black pawn. But black could first c? Rook cannot jump. However black could play Rxc3 if c4 vacated? Not immediately. Could black play Rxc3?? Rook from c6 to c3 through c5 empty, c4 occupied by black pawn at c4, impossible. So knight simply lost. Why would Nxc3 be strong if a pawn captures? Perhaps because b2 pawn is pinned by black pawn b3? Wait if b2xc3, does that expose black pawn b3 attacking b2? The white king b1 maybe in check by black rook c6 along 6? no.
+
+What if white c3 pawn is defended and black Nxc3 captures, then bxc3? But the black pawn b3 is on b3, white pawn b2 is blocked from moving forward to b3 (occupied), but can capture c3. Yes.
+
+Could b-pawn be pinned because if b2 moves, black pawn b3 promotes? Not immediate. White can.
+
+Maybe Nxc3+ wins because after bxc3, black c? Wait black pawn c4 controls b3 and d3; black b3 pawn could capture a2/c2, not c3. But maybe black rook c6 can capture c3 because c4 pawn moves? Actually c4 pawn is on c4, but the white pawn from b2 to c3 would land on c3; rook c6 down c5 empty, c4 occupied by black pawn, c3 white pawn. The rook is blocked by own c4 pawn. So no.
+
+Could black first play c? Legal move list includes c6c5, c6c7 etc, not c4 moves? Black pawn c4 can move to c3, but not listed? Wait legal moves list includes a2..., c6..., e8..., f6f5. No pawn c4c3? Why not? In FEN c4 black pawn. Black pawns move toward rank decreasing: from c4 to c3. Square c3 occupied by white pawn. Pawns capture diagonally b3? d3. Forward c3 occupied so cannot move. Captures from c4 to b3 occupied by own pawn, d3 empty. So no. Black pawn b3 forward to b2? Square b2 occupied by white pawn, blocked. Captures b3xa2? a2 occupied own knight; b3xc2 empty? Captures to c2 empty but pawns can capture only occupied enemy. So no. a6a5 yes.
+
+What about immediate 27...Nxc3+ 28.bxc3 b? Black b3 pawn blocked by c? after b2 moves to c3, b2 empty, so black could play b2 next, threatening? White king b1 can capture b2? But b2 protected by rook c6 along rank? Rook c6 to b6 no; rook c6 along c-file not. Black pawn c4 controls b3 not b2. Black a? Maybe b2 is protected by knight? gone. White can Kxb2 if in range? King b1 to b2, but b2 square may be controlled by rook c6 on file c no; black rook c6 along rank 6. black pawn c4 attacks b3. a6 attacks b5. e5 d4. f6 e5 g5. King e8. So Kxb2 legal if b2 pawn, but is b2 adjacent to c4 pawn? no. So promotion easily stopped. Thus Nxc3 loses.
+
+So not Nxc3? Unless white cannot bxc3 because c3 occupied by bishop? Wait initial c3 is white pawn. White b2 pawn on b2. If black knight captures c3, it captures the white pawn. White b2 pawn is directly below c3. When b2xc3, does white pawn move from b2 to c3. But c3 is also adjacent to white king b2? Wait white king b1. Is b2 pawn pinned because moving from b2 exposes knight? no. But after bxc3, the white pawn on c3 would give check? irrelevant. So yes legal.
+
+Let's use board coordinates: White king b1, white pawn b2. Black b3 pawn on b3 directly above b2. A white pawn b2 is blocked from moving to b3 because black pawn occupies b3, but it can capture c3 if enemy there. c3 initially white pawn! Wait c3 square is occupied by white pawn. Black N a2 moves to c3, yes captures that pawn. Then white b2 pawn could capture c3; but is c3 directly diagonally up-right from b2 for white? White pawns move from rank 2 toward rank 8 (increasing). From b2 to c3 is yes capture. White king b1 not in check after.
+
+Could c3 be protected by black knight? The checking knight itself. White captures it with b2. legal if c3 not protected by something causing king? The pawn on c3 could be pinned? If white pawn b2 moves, b-file opens, and black pawn b3 sits on b3. Could black king? No.
+
+So Nxc3 bad? Maybe engine might not choose? But legal list includes. Need find best.
+
+Look for other tactical motif: Black can play 27...Nxc1! (a2c1) maybe because White B e2 attacked. But if Nc1, is it check? no. White can? K? Maybe black threatens? Let's assess.
+
+Position is perhaps from a master game? Move 27 h5 in game, black to move. Could be a known game from Sicilian Najdorf? Let's identify: 1 e4 c5 2 Nf3 d6 3 d4 cxd4 4 Nxd4 Nf6 5 Nc3 a6 6 Be2 e5 7 Nb3 Be7 8 Be3 O-O 9 g4 Nc6 10 g5 Nd7 11 h4 Nc5 12 Nxc5 dxc5 13 Qxd8 Rxd8 14 Nd5 Nb4 15 Nxe7+ Kf8 16 Rc1 Nxa2 17 Nxc8 Raxc8 18 Rd1 Rxd1+ 19 Kxd1 c4 20 c3 b5 21 Kc2 b4 22 Kb1 b3 23 Rd1 f6 24 gxf6 gxf6 25 Rd7 Ke8 26 Rxh7 Rc6 27 h5. This looks like actual game maybe Alekhine? Let's recall. White has two bishops? After trades, black knight a2. It's a known endgame. Need find best black move in this position maybe from game. Could be Botvinnik? Let's search memory: Sicilian Najdorf, game maybe Fischer? Line with g4, h4, g5, Nxc5, Nd5, Nxe7, Rxc8, etc. Black has Nxa2, c4, b5-b4-b3. White Kb1, Rd1, Rxh7. This is likely a famous endgame from Spassky-Fischer? Maybe Game 11? Let's not rely.
+
+Need solve.
+
+Let's list all legal moves and evaluate. Black is down a piece but active. White king b1 boxed. Black passed pawns on queenside: a6, b3, c4, plus e5/f6. White rook on h7 deep, h5 supported by bishop e2? Actually bishop e2 diagonal f3 g4 h5 own pawn, so bishop e2 protects h5. Bishop e3. White dark bishop e3 and light bishop e2.
+
+Black rook c6 is active. White rook h7 attacks f7 etc, also a7? Could next Rh8+? Let's see black king e8. White could Rh8+? From h7 to h8, square h8 empty? Black king e8. Rh8+ would check along rank 8: rook h8 attacks e8 along rank g8 empty, f8 empty, e8 king. But black could? Is h8 safe? h8 maybe. But not immediate because black to move can address.
+
+Black needs perhaps perpetual/mate. White threats: Rh8+? B? White h-pawn advances; h6 etc.
+
+Candidate black move 27...Rc5? Black could play 27...Rc5!? attacking? Rook from c6 to c5, perhaps attacks e5? It might threaten Rxc3? Path? Maybe.
+
+Candidate 27...Nxc3+ could be a forcing drawing line if white bxc3? But maybe white b2 pawn is pinned by black rook c6 to c1? Wait king b1 and square c1: Rook c6 along c-file if c4 weren't there, but c4 pawn blocks. However the c4 pawn could be captured? Not.
+
+What if black plays c? no.
+
+Could black play 27...Rc5, and if Rh8+? Kf7? Need.
+
+Need find engine best. Could analyze position with tactical search manually. Let's set board:
+
+Black: Ke8, Rc6, Na2, pawns: a6 (r6), b3 (b3), c4 (c4), e5 (e5), f6 (f6).
+White: Kb1, Rh7, Be3, Be2, pawns: b2, c3, e4, f2, h5.
+
+Black to move. White's king confined. Black has two connected passed pawns c4 b3 (though c4 blocked by white c3? Black pawn c4 blocked forward by c3? Actually black pawn moves down to c3, occupied by white pawn. So c-pawn blocked by white c3. White c3 pawn is defended by king b1? king b1 adjacent b? King b1 defends b2,c1,c2? Not c3. Bishop e2 defends c4 along diag? Bishop e2 diagonal d3 c4 (black pawn) b5 a6. Bishop e3 diagonal d2 c1; d4 c5 b6 a7; f4 g5 h6. Bishop e3 maybe attacks c5,b6,a7 and f4,g5,h6; not c3. Pawn b2 behind c3? White b2 pawn can capture a? b2 pawn defends c3 (diagonal). So c3 is protected by b2. White king b1.
+
+Black b3 pawn is blocked by b2 white pawn. White king b1 adjacent b2. It might be vulnerable to Rc6-c5-c? The black rook can attack b? Let's examine king b1 with blockade. Black could Nxc3+ maybe if bxc3 then? b2 pawn moves off b2, then b3 pawn could move? But black knight lost. However b3 pawn would then be blocked? b2 becomes empty. Then b3-b2, and if K? maybe b2xa1=Q? White king can perhaps capture b2, but b2 might be protected by rook c6 after c4 moves? Rook c6 protects b6? no.
+
+Could there be a tactic with Nxc3+ followed by b2! if white bxc3? For example 27...Nxc3+ 28.bxc3 b2! and white cannot Kxb2 because? Is b2 protected by Rxc3? Wait black rook c6 along c-file has line c6-c5 empty-c4 occupied own pawn. If c4 own pawn, not. But what protects b2? Black king? Pawn a6? none. If white Kxb2, can black Rxc3+? Black rook from c6 to c3 blocked by c4, but c4 pawn still at c4. Could black play b2 as a sacrifice to lure Kxb2, then Rxc3? Path? Rook c6 to c3: c5 empty, c4 own pawn blocks still. No. Could c4 pawn capture? c4 pawn attacks b3/d3. Not. So b2 just lost. Not good.
+
+Maybe black can first play 27...Rc5! to attack c3? Actually rook c6 is on c-file. If black could move c-pawn? c4xc3 is blocked by white c3 but a black pawn captures downward; black pawn on c4 moves to c3 if white pawn not? It is occupied by enemy, forward moves cannot capture. So c-pawn stuck. Could black play c3? no.
+
+What about 27...a5! maybe. Black has passed b-pawn; white king tied. If black plays a5, waiting. White may Rh8+ Kf7, then? Black needs stop h-pawn. Black has f6? White h-pawn threatens h6. The h-pawn is protected by bishop e2? Bishop e2 diagonal f3 g4 h5. Black can maybe f5 to open? Need.
+
+Let's evaluate position with human strategic. Material up bishop for white but black has dangerous b-pawn and active rook, white king trapped. Black to move might force draw or win. Candidate could be 27...Nxc3+ is tempting but maybe simply fails due bxc3, but maybe the b-pawn is actually pinned because white king b1 and black rook c6 along c-file? Wait square b1 is horizontal adjacent to b? What if white b2xc3, the white pawn from b2 moves, opening b2; the black pawn b3 on b3 attacks c2/a2. The black rook c6 controls c1 along c-file if c4 not blocked. But c4 black pawn at c4 blocks. However after bxc3, white pawn on c3 occupies c3, and black rook c6 on c6 has line down c5 empty, c4 black pawn, c3 white pawn. It is blocked by own c4. So no discovered check.
+
+But wait a black pawn on c4 moves toward rank decreasing; c3 is occupied by white c pawn initially. It cannot move, but in notation a2c3 captures white c3, removing the blocker at c3! Ah! If knight captures c3, the white pawn c3 is removed, so square c3 empty after knight lands. Then black pawn c4 is on c4 with forward square c3 now occupied by the black knight (after capture). The c4 pawn is blocked by own knight, but that's okay. If white b2xc3 captures the knight on c3, then c3 is occupied by white pawn again. What happens? The black pawn c4 has forward square c3 occupied by white pawn. Black pawn c4 could capture b3? own; d3 empty. So blocked. But wait, if white bxc3, the knight is gone, c3 occupied by white pawn. Still blocks c-pawn. No discovered.
+
+Could black then play c? no.
+
+What if black c-pawn can capture c3 forward? Pawns cannot. So stuck.
+
+Alternative white may not bxc3 if it leads to? But seems okay.
+
+What about black could capture b2 with N? a2c3+ doesn't. a2c1 maybe attacks b3 own, a2. a2b4 attacks c2/a2. The knight could capture b? From a2, knight moves c1,c3,b4. None b? White b2 pawn could be captured by black b3 pawn if white moves c? No.
+
+Maybe black can win with immediate 27...Nxc1! because white cannot recapture? Let's analyze knight c1 (a2c1). It attacks e2 bishop. White king b1. The knight on c1 maybe gives check if it attacks b3? No. Is it a fork on bishop e2 and b3? It also attacks a2, b3, d3. It attacks bishop e2 and pawn b3? Its own b3. Maybe threatens Nxe2, and also N? White can Bxc4? White can Bxc4 wins c4? Actually Bishop e2 currently attacks c4 along d3 c4, so bishop e2 attacks black c4 pawn. But bishop e2 occupied? The bishop on e2 could capture c4 if path d3 empty, c4 black pawn. Path clear d3 empty. So White threatens Bxc4. Black must respond. Knight c1 attacks e2, so it saves? If Black plays 27...Nxc1, knight from a2 captures? Wait c1 is empty. Notation a2c1 legal but not capture; it's a knight move to c1. It attacks B e2. It doesn't address Bxc4? The bishop can capture c4, but knight then captures e2. Maybe black trades.
+
+Candidate 27...Nxc3+ forces something; if white declines with Ka1, Nxe2 wins bishop. White likely 28.bxc3. Then black maybe? Could be a way to eliminate c3 pawn, allowing c4-c3? But after bxc3, c3 occupied by white pawn. If instead white Ka1, black Nxe2 wins bishop and c3 remains. Maybe.
+
+What about 27...Rxc3? Is it legal? Rook c6 to c3 path c5 empty, c4 own pawn blocks. No.
+
+What about 27...Nc1! threatening? From c1 attacks e2 bishop and also b3 own. Also attacks d3, which is on bishop e2 diagonal? If white Bxc4? Let's see black threats: ...Nxe2 wins bishop; ...N? There may be ...Nxa2? no. Black knight c1 also attacks a2. White could Kc2? Maybe.
+
+Could black play 27...Nxc3+ as a lure: if bxc3, b2 falls? Wait after bxc3, white b-pawn on c3, black b3 pawn can play b2! Then b2 attacks? White king b1 can capture? If white Kxb2, then black c? But c4 pawn controls b3; rook c6 maybe check on b? Actually after white Kxb2: white king moves from b1 to b2. Is b2 attacked by rook c6 along rank? Rook c6 controls c2 along file c6-c2: c5 empty, c4 black pawn at c4 blocks, so no. Rook c6 controls b6. Black pawn c4 attacks b3, not b2. Pawn a? no. Black king e8. So Kxb2 legal if b2 not occupied by? But b2 is occupied by black pawn, and white king can move to b2 if square b2 not attacked by black rook c6? Wait rook c6 along rank 6, file c. It doesn't. Black pawn c4 attacks b3, d3. Pawn b3 moved to b2, so no. Thus black can't.
+
+What about 27...Rc5, threatening Rxc3? From c5, rook could capture c3 down: c5-c4 occupied by black pawn, blocked. Hmm.
+
+Black's c-pawn is stuck, b-pawn blocked. White has blockade. White just needs untangle. Black active rook h? White rook on h7 attacking black pawns. Black must deal with h-pawn and rook.
+
+Let's evaluate possible best move maybe 27...Nxc3+ is not it, maybe 27...Rxc3? no. 27...Rc5! maybe stops h6? Let's consider actual threats: White h-pawn can go h6. If h6, black? h6 attacks g7, threatens h? White rook h7 already on h7. White could h6. h-pawn path h5-h6. Black has f6 pawn; h5 currently protected by bishop e2. Black could play f5, opening? Legal f6f5. If f5, black attacks? Pawn f6 from f6 to f5 (black downward) could capture e4? Black f5 maybe attacks e4? Actually black pawn f5 attacks e4 and g4; white pawn e4 at e4, so f5 attacks e4. It also opens f6 for king? White h-pawn can h6. Black might need counterplay.
+
+Candidate 27...f5!? This attacks e4, opens f6. White h6? Let's see if black can mate: ...f4 maybe. Also rook c6. Need use tactics.
+
+Maybe there is a direct drawing/winning move involving ...Nxc3+ and if bxc3, b2! maybe white cannot Kxb2 because Rxc3! Wait I said c4 blocks, but after bxc3, c4 pawn is still at c4, yes. But perhaps the rook from c6 can capture c3 via c5 and c4? It cannot jump c4 own pawn. But note if white pawn b2 captures c3, it lands on c3. The black pawn c4 is adjacent on c4. The black pawn c4 could capture? Black pawns move downward to c3, cannot because occupied by enemy but forward blocked; can capture diagonally to b3/d3. It cannot capture downward. So c4 remains blocking rook. However the rook could capture c3 if c4 moved; c4 cannot move while c3 occupied. It is permanently blocked by the white pawn c3. That pawn is protected by king? White king b1 controls c2,c1,b2 adjacent, not c3. Bishop e2 diagonal d3 c4 (black pawn) b5; doesn't protect c3. Bishop e3 diagonal d2 c1; f4 g5 h6; d4 c5 b6 a7. Rook h7 rank/file: h7 along rank c7? not c3. White b-pawn initially protected c3. After bxc3, c3 is protected by? King b1 maybe diagonal? King b1 controls c2, c1, b2, a1,a2. Not c3. Bishop e2 diagonal d3 c4; not c3. Bishop e3 diagonal d2 c1; d4... not c3. Rook h7. Pawn b? gone. So c3 pawn after bxc3 would be undefended! Black could capture with? Rook blocked by c4, but black pawn c4 is directly above c3; black pawn c4 cannot move down into c3 if occupied, but pawns capture diagonally only. Forward blocked. Other pieces? Black b3 pawn on b3 attacks c2/a2, not c3. Rook c6 could capture c3 if c4 not there, but c4 there. King e8 no. So undefended but blocked.
+
+Could black play c? no.
+
+What about 27...Nc1! and if Bxc4? Nxb3? Need.
+
+Let's perhaps use an engine in head or derive with tactics. Could consider using known endgame evaluation. White up bishop but king trapped; black may have fortress/draw. The move h5 was likely a blunder? Maybe black has immediate win. Let's search for tactical motif around white king b1. Black knight a2 could deliver Nxc3+; if bxc3, then b2! perhaps the pawn is poison because Kxb2? Is b2 protected by rook c6 along the 2nd rank? Wait rook c6 moved to c2 maybe? But c4 blocks c-file. What about black could play Rxc3? no. What about c3+? The black c4 pawn cannot move to c3 because occupied by white c-pawn initially. But if knight captures c3, the c4 pawn might then move? Actually after Nxc3+, the black knight occupies c3; if white doesn't recapture, c4 pawn blocked. If white bxc3, white pawn occupies c3; c4 pawn blocked. So c-pawn remains blocked. Maybe black wants to use knight to remove c3 so c4 pawn can advance to c3 if bxc3? No, b-pawn replaces it. But if white captures with bishop? Which piece can capture knight c3? White b2 pawn yes. Could white instead play Bxc3? no. If white uses K? no. So always b-pawn.
+
+What if the white b2 pawn is pinned to the king because black pawn b3 attacks? Suppose b2 moves to c3. Then black b3-b2. This pawn on b2 would give check? Black pawn on b2 attacks a1 and c1; white king b1. Not check, but it controls a1/c1 escape. It also threatens bxa1=Q+? Actually from b2 to a1=Q+ captures any piece on a1, none, promotes. Since white king b1, a1 is empty but a black queen on a1 would check along rank a1-b1 adjacent: queen on a1 attacks b1 horizontally, yes check/mate. White can respond K? With king b1, if black plays b2, white must stop promotion. Kc2? Occupied? c2 controlled by pawn b3? After b2, black pawn b2 controls a1,c1 not c2. But white king b1 could play Kc2 maybe? Is c2 attacked by? Black rook c6 along c-file blocked by c4; pawn b3 moved to b2 so no. White Kc2 could escape. But c2 maybe occupied? empty. From b1 to c2 is diagonal. Is c2 attacked by knight c3? if knight gone, no. Black c4 pawn attacks d3/b3, not c2. Rook c6 along c-file: c6-c5 empty-c4 own pawn blocks; not c2. So Kc2 legal. But wait white king b1 could capture b2? From b1 to b2 (up) if b2 occupied by black pawn, Kxb2. Is b2 attacked by rook c6 along second rank? Rook c6 moves like rook; c6 to b6 not. If c4 pawn moved? no. So not.
+
+Thus no.
+
+Let's use candidate moves and calculate with tactical motifs.
+
+Maybe strongest is 27...Rc5! (or Rb6?) to win bishop? Let's inspect board geometry. White pieces loose: Bishop e2 and e3, rook h7, king b1. Black can maybe play 27...Nxc1! (attacking B e2 and rook? no). If knight c1, it attacks e2 bishop. White bishop e2 is also protecting h5 and c4. If it moves, h5 undefended; black f6? Black can perhaps Rxc3 after N? Hmm.
+
+Could black play 27...Nxc1 (not check) and if Bxc1? White bishop e3? Bishop e3 diagonal c1, yes! White bishop e3 controls c1. So black knight moving to c1 would be captured by Bxc1, since black knight lands on c1, which is controlled by bishop e3 along d2 (empty?) c1. Path e3-d2-c1: d2 empty. So 27...Nxc1?? 28.Bxc1 wins knight. Unless B e3 pinned? King b1, bishop e3 maybe? Is bishop e3 pinned to king? Bishop e3 along c1? not. So Nc1 is bad. Legal list includes but not.
+
+a2b4: Knight b4 maybe attacked by c? White bishop e? Bishop e3 diagonal d4 c5 b6 a7; not. Bishop e2 diagonal d3 c4 (black pawn) b5 a6. Knight b4 could be captured by? White a? c2? White pawn c3 can move c? c3xb4? White pawn c3 moves diagonally to b4 (since white upward from rank3 to4: captures on b4 or d4). Yes! White pawn c3 attacks b4 and d4. So 27...Nb4 would move knight to b4, where it can be captured by cxb4 (white pawn c3xb4). Is c3 pinned? Maybe. If c3xb4, white king b1? c3 pawn moving, b2 remains. Legal. Knight b4 also maybe attacks c2 and d3. But can be captured. What about if c3 pawn pinned? Black pawn b3 at b3 controls c2, a2. Rook c6? no. c3 pawn currently blocks c4 pawn. If it moves, c4 pawn advances? 27...Nb4 28.cxb4? White pawn c3 captures b4, vacating c3. Then black c4 pawn can advance to c3. But black loses knight for nothing, maybe then c3? Black c4-c3, then? White king b1, pawn c3 maybe. But material down. Maybe not.
+
+a2c3 as above can be captured by b2.
+
+So knight's only safe maybe stays? It is trapped? a2 is corner-ish. It has moves b4/c1/c3, all can be captured? b4 by c3 pawn; c1 by bishop e3; c3 by b2 pawn. So black knight may be trapped! It has no safe move. Interesting. Could be lost. But as long as it stays a2, it attacks c3/c1/b4, restricts white. It may be sacrificed for breakthrough.
+
+Black's best may be to play with rook/pawns, not move knight.
+
+What about immediate 27...Rxc3? blocked. Could black play 27...Rc5! threatening? Let's list legal rook moves:
+- 27...Rc5: rook c6 to c5. Path one step down c5 empty. From c5, what does it do? It attacks? It might threaten Rxc3? From c5, path to c3: c5-c4 occupied by own c4, still blocked. It might threaten Rh? It attacks h5 along rank c5-d5-e5 (black pawn at e5 blocks). It also supports c4? Rook on c5 protects c4. It could maybe play Rc5xc3 if c4 moves? no. It could attack? White h5 along rank blocked by e5 pawn. It could be to play e4? not.
+- 27...Rc7: rook to c7, maybe check? Rc7+? White king b1 not on c. It attacks h7 along 7th rank! From c7 to h7: d7 empty, e7 empty, f7 empty, g7 empty, h7 white rook. So 27...Rc7! attacks/offers trade with white rook on h7. Also perhaps check? Rc7 attacks h7. White rook is on h7; if black plays Rc7, black threatens Rxc7? Actually black rook on c7 attacks h7 along rank: c7-d7 empty-e7 empty-f7 empty-g7 empty-h7 white rook. It attacks the white rook. White must respond, maybe Rxh? White could Rxc7? White rook h7 can capture c7 along rank h7-g7-f7-e7-d7-c7 if clear. Yes white can trade rooks: 28.Rxc7? Wait white rook on h7 to c7 along rank, squares clear? g7 empty, f7 empty, e7 empty, d7 empty, c7 black rook, so yes. But is c7 protected? If white Rxc7, black? Black king e8 could? Black king e8 to? Black can? But White might not want trade? A rook trade simplifies, white up bishop and maybe wins. However maybe black has Rxc7? Let's see if black plays 27...Rc7, it's a direct attack on rook. White can Rxh? Actually white can just Rxc7, black king? Black king e8 cannot recapture c7 (king too far). So black would lose rook for rook, leaving black down bishop and with knight trapped. Bad unless black then? 28.Rxc7 Nxc3+? black could maybe win after trade? But down huge.
+
+- 27...Rc8: rook to c8, maybe check? Rc8+? White king b1 along rank? no. It attacks h? no.
+- 27...Rb6: rook c6-b6. Attacks b2 along file? Rank b6 along file b: b5 empty, b4 empty, b3 black pawn blocks. So no. It might threaten? 
+- 27...Rc6-d6: rook to d6 attacks d? along rank d6-h6, h? White h5. It may attack e4? 
+- 27...Rc6-e6: rook to e6, attacks e4 along file? e6-e5 black pawn blocks. Rank e6-h6 no. It maybe attacks h? 
+- 27...a5, ...Kd8, ...Kf8, ...f5.
+
+Maybe engine best is a defensive move due threat h6. Need assess.
+
+White just played h5 likely threatening h6. Black should respond. The h-pawn can advance to h6, attacking? h6 attacks? Pawn. If 27...f5, black attacks e4; also opens f6. If 28.h6? then? black? Rxc3? Hmm.
+
+Let's consider white's threats:
+- Rh8+ maybe. Black king e8, white rook h7. White could next Rh8+? But black can Kf7? Let's see: If white next move 28.Rh8+ (if black quiet), black? Rook h8+ along rank: black king e8. Black king can? Kf7? Square f7 attacked by rook h7? Wait after rook h8, black king e8. Legal moves: Kd7? etc. White has bishops. White also has h5. Could be dangerous.
+- h6, threatening h7? Actually pawn h6 with rook h7. Pawn on h5 can advance to h6, then h7? Rook occupies h7 currently, so h-pawn blocked by own rook! Ah white rook on h7 sits in front of h5 pawn; h-pawn cannot advance to h6? Wait h5 pawn on h5, h6 square empty, h7 occupied by own rook. It can advance to h6 (from h5 to h6) as long h6 empty. Then h7 still occupied by rook, so stops. It supports? Pawn h6 attacks g7. It doesn't directly threaten h? It may support rook? White can h6 to protect g7, then? Maybe Rh8+.
+- White can Bxc4 perhaps. Bishop e2 attacks c4. White might capture c4, winning pawn and opening. Black needs handle.
+
+- White rook h7 is attacking f7? It also attacks a7 along rank; black a6 pawn at a6 not attacked. It attacks h-file. Black king e8.
+
+Black's b3 pawn and c4 pawn are passed but blockaded. White king b1 stuck due b3? Actually white king can maybe capture? White king b1 is not in check currently. Black pawn b3 attacks a2/c2, restricting. White could play Bc1? maybe.
+
+Need choose engine best. Could try to calculate with an actual search manually but complex. Maybe use known game. Let's identify game from move sequence. It resembles a famous game: Fischer - Spassky 1972? Let's search memory. The sequence 1.e4 c5 2.Nf3 d6 3.d4 cxd4 4.Nxd4 Nf6 5.Nc3 a6 6.Be2 e5 7.Nb3 Be7 8.Be3 O-O 9.g4 Nc6 10.g5 Nd7 11.h4 Nc5 12.Nxc5 dxc5 13.Qxd8 Rxd8 14.Nd5 Nb4 15.Nxe7+ Kf8 16.Rc1 Nxa2 17.Nxc8 Raxc8 18.Rd1 Rxd1+ 19.Kxd1 c4 20.c3 b5 21.Kc2 b4 22.Kb1 b3 23.Rd1 f6 24.gxf6 gxf6 25.Rd7 Ke8 26.Rxh7 Rc6 27.h5. This is likely from Karpov? The move 27.h5 might be from Fischer-Spassky Game 6? Let's think.
+
+Sicilian Najdorf with 6.Be2 e5 is Opocensky variation. There was a famous game Fischer vs Spassky 1972 game 11? Actually game 11 was Sicilian? 1.e4 c5 2.Nf3 d6 3.d4 cxd4 4.Nxd4 Nf6 5.Nc3 a6 6.Bg5 e6 Najdorf. Not.
+Game 6: 1.c4 e6 etc.
+Game 8? no.
+
+Could be a game between Kasparov and Karpov? White: Kramnik? Move 27.h5.
+
+Maybe this exact position from "Korchnoi - Karpov 1978"? The endgame with two bishops vs rook+knight and pawns. We need best move for black. Could be a known study. Let's search memory of positions: White king b1, black knight a2, b3 pawn, c4, rook c6, white rook h7 and bishops e2/e3. This is from Botvinnik - Capablanca? Not.
+
+If from actual game, best move might be ...Rc5! or ...Nxc3+ etc.
+
+Let's do rigorous engine-like analysis. We can try to evaluate candidate moves via variations. Since only one final, need confidence.
+
+We can reason about black's most forcing: 27...Nxc3+.
+Main line if white best 28.bxc3. Is it truly safe? Then black has lost knight for pawn. But what is material after: White R+2B+4 pawns vs black R+5 pawns. White up two bishops for 1 pawn? Wait black still has knight? no. Values: White rook 5 + bishops 6 + 4 =15; black rook 5 + 5 pawns=10. White up 5. Surely black would lose unless some follow-up. But maybe black can force draw with b2? Unlikely. So Nxc3+ probably bad if white can bxc3. But maybe white cannot bxc3 because c3 pawn is pinned by black knight? Wait white b2 pawn at b2 is pinned by black b3 pawn? Let's draw: White king b1, black rook c6, black pawn c4, b3. If white b2xc3, the white pawn leaves b2, opening the second rank from c3? The black rook c6 along c-file blocked. But what about black b3-b2+? The b2 pawn was protecting c3; if it moves, black b3 pawn attacks c2, and c2 is adjacent to king b1. Currently white king b1 has legal square c2? It is controlled by black b3 pawn, so cannot move to c2. It is in a box. If b2 moves, black b3 pawn still attacks c2. White king may be in check by something? No.
+
+Could the b2 pawn be pinned because if it moves from b2, black b3-b2#? But if not moving, b3 pawn blocked. If b2 moves to c3, b2 square empty; black can play b2, and then if white Kxb2? Is b2 protected by the black c4 pawn? Black pawn c4 attacks b3/d3, not b2. Rook c6 along 2nd rank? Wait after white b2xc3, the c4 pawn is on c4. Rook c6 has c-file blocked at c4, but along rank c6 to b6. Not. So Kxb2 possible if the king can move from b1 to b2. But is b2 occupied by black pawn and protected by knight? Knight gone. So no.
+
+Could black instead after bxc3 play b2 and if Kxb2, c? no.
+
+Thus Nxc3+ cannot be best unless it's a drawing resource in a lost position? But we need play strongest; if there is a better move to save game. Need evaluate current position not obviously lost because white up bishop but black may have perpetual/mating threats. However sacrificing knight for pawn seems too much.
+
+What about 27...Rc5! with idea Rxc3? Wait if black can play c? The c4 pawn blocks. But perhaps Rc5 can capture h5? no.
+
+Maybe black has a mating net with 27...Rc5! and ...Nxc3+ etc. Need.
+
+Consider white king b1 safety: pieces controlling escape squares:
+- b2 occupied by white pawn; b2 defended by king, bishop e? Black b3 pawn attacks? Black pawn b3 attacks c2 (and a2). So c2 controlled.
+- a1: controlled by? black rook c1? Not. Black knight c2? Black b3 pawn attacks a2, not a1. c4 pawn attacks d3/b3. Rook c6 along 6. King e8. So a1 might be available but occupied? empty. White king can move to a1 from b1 if not in check. Is a1 controlled by black rook a? Rook c6 along rank to a6 has a6 own pawn block. Knight a2 attacks c1,c3,b4. It does not control a1. So Ka1 is currently legal (if not in check and path one step). But is a1 safe? Black bishop? none. So white king can move to a1 if needed. But note black knight a2 controls b4/c1/c3, not a1. Black b3 pawn attacks a2. c4 pawn b3/d3. So a1 is a flight.
+
+Black might have move 27...Rc5! threatening? Rook could go c1? Path c5-c4 blocked. Hmm.
+
+The white king b1 is not actually in mating net because a1 available. But black could play N? Knight c3+ controls a2,b1,d1,e2,e4,b5,d5,a4. Not a1. If Nxc3+ and white Ka1, then Nxe2 wins bishop, and white cannot capture knight? White B? Bishop e? The knight on e2 maybe can be captured by B? White king a1; rook h7; bishop e3; bishop e2 captured. Knight e2 attacks c1,c3,d4,f4,g3,g1,c? It also attacks? The knight could be trapped. White bishop e3 could capture? Bishop e3 diagonal d2 c1; f4 g5 h6, not e2. Rook h7 could maybe. Pawn f2 at f2 could move? White f2 pawn attacks e3,g3. Not.
+
+If Nxc3+ Ka1 Nxe2, black wins bishop, but white can maybe Bxc4? Material: initial white up 3. Black wins bishop (3) plus? So equal. But black knight maybe trapped on e2? White could B? Rook? White bishop e3 attacks c1 and f4; not. King a1 can approach? Maybe. Knight e2 attacks c1,c3,d4,f4,g3,g1,d0,f0. It is safe for now. So Nxc3+ might be a good practical move: it wins bishop if white doesn't sacrifice pawn. But white can bxc3, winning knight for pawn. Is that bad for white? White was up a bishop; trading knight for pawn gives white even more material. So white will. Unless there is a reason not: perhaps b2xc3 is illegal because b2 pawn is pinned to the king by black rook c6 if c4 pawn pinned? Wait let's revisit line of sight: White king b1. The pawn b2 is on b2. If it moves, does it expose an attack on king b1 along rank/file from rook c6? Rook c6 attacks c1 along file if clear: c6-c5 empty, c4 occupied by black pawn, c3 occupied by white pawn initially. So blocked. If white b2xc3, the pawn from c3 captured and b2 pawn moves to c3. The c-file from c6 down: c5 empty, c4 black pawn, c3 white pawn. Still blocked by c4 and c3. No attack on c1. But what about the diagonal from a2 knight? Pinned? no.
+
+Could b2 pawn be pinned because black b3 pawn on b3 controls c2, and c2 is next to king, but moving b2 opens b-file: black b3 pawn at b3 has path to b2? It could move to b2 and give check maybe along b-file with rook c? Not immediate. Checks only if current move leaves king in check. It does not.
+
+So Nxc3+ is simply losing. Unless there is a zwischenzug after bxc3: b2! and if Kxb2, c? Wait the black rook c6 can move to c3 if c4 pawn captures? The c4 pawn could capture b3 own, no. But after bxc3, white pawn c3 occupies c3, and black c4 pawn on c4 directly above it. Black c-pawn could move to c3 only if c3 empty; it's occupied, so cannot. But it could capture d3. Not.
+
+What if black plays c? no.
+
+Maybe "legal: a2c3" in list is not Nxc3? Square c3 has white pawn. It captures a pawn giving check. If white bxc3, the black b3 pawn remains on b3; white b-pawn from b2 moves to c3, but white king b1 then in check by black b3 pawn? Black pawn b3 attacks c2, not b1. no.
+
+Thus no.
+
+What about move 27...Rxc3? impossible; list lacks. Maybe engine legal list excludes because c4 blocks. So black doesn't have tactical immediate.
+
+Perhaps strongest is to create a passed pawn by ...f5 or ...Kf8 etc. Need evaluate.
+
+We can use endgame principles. Material: White two bishops vs rook+knight? Actually black has R+N, white has R+2B. Black down 3 (bishop). But black has queenside passed b-pawn and c-pawn, though blockaded. White has extra bishop, but black has a dangerous knight on a2 and b-pawn tying king. Black may be able to draw/win by advancing f-pawn/e-pawn or h-pawn? Black needs activate king/rook.
+
+Let's calculate position with no tactical. White plan: Bxc4 wins c4 pawn. Is that possible immediately? White bishop e2 on e2 diagonally to d3 empty c4 black pawn. White to move next could Bxc4, winning c4. What can black do? If black moves rook c6, maybe c4 still attacked. Need address.
+
+On current turn, black can play 27...Rc5! maybe protects c4 with rook along rank c5-c4 vertically adjacent: rook c5 protects c4 pawn (same file adjacent). But bishop e2 attacks c4; if 28.Bxc4, Rxc4! (rook from c5 to c4 captures bishop? Wait bishop from e2 captures c4: Bxc4. Black rook c5 is on c5, can move down to c4 and capture bishop on c4 if c4 now occupied by white bishop and c5 adjacent down. Yes 27...Rc5 protects c4; 28.Bxc4 Rxc4 wins bishop for pawn, material changes: black trades c-pawn for bishop; then black R+N+4 vs white R+B+5? Let's compute: after 28.Bxc4 Rxc4, white loses bishop e2, black loses c4. White remaining R+B+5? White pawns b2 c3 e4 f2 h5=5; black R+N+a6 b3 e5 f6 =4. Values white 5+3+5=13, black 5+3+4=12, white up pawn. Maybe drawish. Black could hold.
+
+So 27...Rc5 likely. Is it legal? c6c5 yes. It attacks? It also defends c4 and maybe threatens? White's bishop e2 is pinned? It may free c-pawn? Not.
+
+Alternative 27...Rc7 attacks rook and maybe forces trade, relieving pressure. If 28.Rxc7? black Kxc7? Black king e8 to? Actually black king e8 could not recapture c7? Wait black king at e8. A king moves one square; c7 is two squares left and one up? e8 to d8/d7/e7/f7/f8, not c7. But perhaps black doesn't need. 27...Rc7: White rook h7 attacked. If white trades 28.Rxc7, black? Knight? Black can Nxc3+ perhaps! Let's see: 27...Rc7 28.Rxc7 Nxc3+! Now white king b1 in check, black lost rook? Wait black rook on c7 captured by white rook h7, so black rook gone, white rook on c7. Black knight a2 captures c3+; white bxc3? White b2 pawn can capture c3? But c3 originally white pawn. Wait knight captures c3 (white pawn); white b2xc3. Then black? Black has lost rook for rook, knight can be captured; black would be down huge. Not good. But if white doesn't trade, maybe.
+
+27...Rc5 seems plausible. What about 27...Kf7? King maybe.
+
+We need strongest engine. Let's analyze with exact search maybe manually evaluate candidate moves and lines.
+
+We can attempt to use static evaluation. White up bishop but black has passed pawns and active rook. Need find black resource. The immediate threat Bxc4 is significant. Black can play 27...Rc5 or 27...Nxc1? To defend c4. Also 27...f5 maybe creates counterplay. Which best?
+
+Let's inspect 27...Rc5. Position: black rook c5, pawn c4 still c4. White to move. White could Bxc4? Bxc4 Rxc4. White might instead Rh8+? Let's analyze tactics.
+White king b1. Black king e8. Black rook c5.
+White moves:
+- 28.Bxc4? Rxc4 (or Nxc3+?). If 28...Rxc4, black rook captures c4? Actually from c5 to c4 down one, yes. Then white b? White up? Let's evaluate line: 27...Rc5 28.Bxc4 Rxc4 (black rook on c4). White can R? White rook h7 could take? White can Re7+? King? White may then 29.Rh8+? Kf7? But material: White R+1B+5 vs black R+N+4? Values white 5+3+5=13, black 5+3+4=12. White up pawn, but black active knight/b-pawn. Maybe draw. If white instead not trade, black holds.
+- 28.Bd4? etc.
+- 28.Bxc4 Nxc3+!? maybe? If bishop moves from e2 to c4, c3 pawn still at c3. Black Nxc3+ captures it; bxc3? White b2xc3, and c4 occupied by white bishop on c4. Black? Hmm.
+
+What about 27...Rc5 28.Bxc4? Nxc3+! (instead of Rxc4) 29.bxc3? (only) Rxc4! Now path c5-c4? Rook on c5 to c4 captures bishop on c4, yes. After 28 Bxc4 Nxc3+ 29 bxc3 Rxc4, black trades knight and c-pawn? Let's calculate: White bishop captured c4 (black c-pawn), knight captures c3 (white pawn) check; white bxc3 captures knight, rook c5xc4 captures bishop. Material after: White lost both bishop e2? Wait bishop e2 captured c4, then killed by rook. White lost bishop e2 and c3 pawn; black lost knight and c4 pawn. White still has rook + bishop e3 + pawns b? White b2 moved to c3 after bxc3; c3 pawn now? Actually white bxc3 captures knight, so white has pawn c3. Count: White R h7, B e3, pawns c3,e4,f2,h5 =4. Black R c4, pawns a6,b3,e5,f6 =4. Material white R+B+4=12, black R+4=9. White up bishop. But black has b3 and rook active. Maybe white good. So knight sac not enough.
+
+What about black immediate 27...f5!? It attacks e4. Let's analyze. 27...f5 (legal). Black pawn f6 moves to f5, attacking e4 and g4. White h5 pawn? h5 maybe can capture g6? no. Black also opens f6 for king? White might h6. After 27...f5, black threatens? fxe4, opening f-file for king/rook. Also f4? The f-pawn is passed? Black can f4. White bishop e3 maybe. If 28.h6, f4? Black gets counterplay. But what about Bxc4? still possible; f5 doesn't defend c4. White can 28.Bxc4 (bishop e2 captures c4) and if? black N? Nxc3+? White bxc3, etc. Maybe black can take e4 first? Let's see: 27...f5 28.Bxc4! f4! (attacks bishop e3? from f5 to f4, black pawn attacks e3 and g3. White bishop e3 under attack). Then maybe. Complex.
+
+Candidate 27...Rc5 specifically defends c4 and activates rook. But c5 square maybe attacked by bishop e3? Bishop e3 diagonal d4 c5. Yes! White bishop e3 controls c5. But the move 27...Rc5 places rook on a square controlled by White bishop e3. Is that legal? It's black rook, can be captured if not protected? White can Bxc5? Wait bishop e3 on e3 diagonal d4 (empty), c5 (rook). So 27...Rc5?? allows 28.Bxc5! simply capturing rook? But c5 maybe protected by? Black knight a2? Knight b3? Let's check. White bishop e3 can capture c5 if path d4 empty. d4 square: empty? FEN rank4: c4 black, e4 white; d4 empty. So bishop e3 diagonal d4-c5. Yes it attacks c5. If black plays Rc5, white can Bxc5. Is the rook defended? Black b6? Black pawn b? black pawn b3 maybe attacks c2; a6; c4 attacks d3; e5 pawn attacks d4/f4; f6 attacks e5/g5. Knight a2 attacks c3,c1,b4, not c5. King e8. So 27...Rc5?? 28.Bxc5 wins rook. But can black recapture? c4 pawn from c4 to c? black pawn c4 moves downward to c3, can't. b? no. So Rc5 is illegal? It is legal but bad; engine won't. The legal list includes c6c5, but not best.
+
+What about 27...Rc7: square c7 maybe attacked by rook h7 along rank? White can Rxc7. It's a trade but black maybe okay? Since black down bishop, trading rooks? Let's evaluate: 27...Rc7 28.Rxc7 (best?) Nxc3+! 29.bxc3? Wait black knight can recapture? Black knight a2 captures c3+ and now c? After 28.Rxc7, black rook gone, white rook on c7. Black knight a2xc3+ captures white pawn c3. White king b1 in check. White can bxc3? White pawn b2 can capture c3, yes, capturing knight. But is b2 still there? yes. However black pawn b3 on b3 attacks c2. After bxc3, white pawn c3. Black has only pawns. Material: after 28.Rxc7 Nxc3+ 29.bxc3, white has R+B+B+? vs black 5 pawns. Black lost rook+knight for rook+pawn. Totally lost. But wait, can black instead after 28.Rxc7 Kxc7? Black king e8 to? cannot. So Rc7 bad.
+
+What about 27...Rb6? square b6 maybe attacked by bishop e3 diagonal d4 c5 b6. Yes bishop e3 attacks b6. White could Bxb6. Is rook defended by a? c? Black a7? black a6 pawn moves attacks b5; no. White bishop e3 path d4 empty, c5 empty, b6 rook. So 27...Rb6 loses to Bxb6. Legal but bad.
+
+27...Rd6 maybe. Square d6 attacked by bishop e? Bishop e? Bishop e? White bishop e3 diagonal d4 c5 b6 a7 or f4... not d4? Bishop e3 diagonal d4 (not d6). Bishop e2 diagonal d3 c4 b5 a6 or f3 g4 h5. Rook d6 not attacked. It may be.
+
+27...Re6 maybe square e6 attacked by? Rook h7 along rank 7 no. Bishop e? Bishop e? Bishop e3 file? no. Bishop e2? diagonal d3 c4, f3 g4 h5. Rook e6 could be safe.
+
+27...Kd8/Kf8 maybe.
+
+Need calculate best engine move. Could be a quiet defensive move like 27...Nc1?? no. Since black is down a piece, perhaps there is a tactical resource to draw/win.
+
+Let's analyze current position more deeply for black's counterplay. White's material advantage (bishop) but black's queenside pawns could be decisive if black can free c4 or b3. The blockade: white c3 pawn blocks c4. White b2 pawn blocks b3. White king b1 and b2 pawn. Black knight a2 attacks c3, which is the blockader of c4. If black can eliminate c3 pawn, c4-c3 may create passers. Nxc3+ does eliminate c3, but white bxc3 replaces it. However after bxc3, note the white b-pawn moves from b2 to c3. This unblocks the b3 pawn? It no longer has white pawn b2 in front (b2 empty). Black b3 pawn can advance to b2. The white king b1 may be tied. It can capture b2, but then the c3 pawn becomes unprotected? Let's see line 27...Nxc3+ 28.bxc3 b2! 29.Kc2? Actually white doesn't have to take; but if 29.Kc2 b1=Q+? Pawn b2 promotes to b1? Black pawn from b2 moves to b1=Q (towards rank1) because black moves down. It doesn't need capture; b2-b1=Q+ if b1 empty? White king b1 occupies b1! Wait black pawn on b2 cannot move forward to b1 because b1 occupied by white king. Pawns cannot move into occupied square. Promotion by moving forward requires b1 empty. The white king is on b1, so black pawn b2 is blocked! It could capture a1 or c1 if piece there. So b2 is actually blocked by the white king. It attacks a1/c1, but cannot promote while king b1. White king can capture it if safe. But if white king is b1, black b-pawn on b2 is adjacent and blocked. It is giving check? A black pawn on b2 attacks a1 and c1, not b1. The white king could capture b2 if square b2 not defended. So yes.
+
+But what if the white king cannot capture b2 because b2 is defended by c3? Wait after bxc3, the white pawn on c3 is white, not black. Black c4 pawn maybe could move to c3? blocked. Black rook c6 maybe after c4? blocked. So Kxb2 is possible. However if white Kxb2, the white king leaves b1 to b2. What checks can black? Rook c6+? Rook c6 to b6+ maybe along b-file? King b2, rook c6 along row? Rook b6+ would check along file b: b6-b2 squares b5 empty, b4 empty, b3? black b-pawn moved to b2 then captured, b3 empty, b2 king. Rook c6 to b6: yes black could Rb6+ after Kxb2, giving check along file b. But can King go? Let's see line 27...Nxc3+ 28.bxc3 b2+? (not check) 29.Kc2? maybe. If 29.Kxb2? (white can capture now if b1 to b2? from b1 to b2 one step). Is b2 occupied by black pawn. Is b2 square attacked by black rook c6? Rook c6 moves horizontally to b6 not; vertically c. Black pawn c4 attacks b3. Black pawn a6 b5. e5 d4. f6 e5 g5. King e8. So Kxb2 seems legal. Then white king on b2, black rook c6. Black can 29...Rb6+? Rook c6 to b6, checking along b-file b6-b2: b5 empty, b4 empty, b3 empty, b2 white king. Yes check. White king can move. Black wins? White is still up. So not.
+
+What about 28...b2 not.
+
+Thus Nxc3+ likely not.
+
+Could there be a tactic involving black's king and rook to force mate while down material? White king trapped by pawn b3 and c4. Black could perhaps play 27...Rc1+? blocked. Maybe first move c-pawn? c4 can't. Need eliminate c3. Nxc3+ does, but b-pawn recaptures. What if black first plays a2c1, sacrificing knight to deflect bishop? Hmm.
+
+Maybe black can play 27...Nxc3+ and if bxc3, Rxc3? Wait c4 pawn blocks rook, but if knight captured c3, the original c3 pawn gone. Then white b2xc3 replaces. What if black c4 pawn can capture d3, then rook c6-c3? Not immediate. Maybe c5? no.
+
+What if black first plays 27...Nxc1 (attacks bishop e2). White likely Bxc1? But c1 square is controlled by bishop e3; if Bxc1, white bishop e3 moves to c1, vacating e3. Then c4 pawn? Black could? Wait black knight a2 moves to c1; it's captured by Bxc1. But B e3 from e3 to c1 path d2 empty, c1 knight. White bishop moves to c1. Then black c4? c-pawn still blocked by c3, but now bishop e3 gone. Maybe black Rxc3? Rook c6 down to c3: c5 empty, c4 own pawn blocks. no. So bad.
+
+What about 27...Nxb? no.
+
+Maybe black's best is to secure draw by sacrificing knight for c3 and b2? Need.
+
+Let's try to evaluate candidate engine moves with perhaps a simplified engine search. Since cannot run, but can manually.
+
+We can consider tactical checks: only Nxc3+. In many positions when down material, check may be best to force. But if it loses, maybe a quiet resource.
+
+Could black play 27...Rc7 and if white trades, black K? Wait black king e8, but maybe the rook on c7 could be protected by knight? If 28.Rxc7, black Nxc3+ 29.bxc3 b2! 30.Kc2 b1=Q+? Wait white king b1, after bxc3, b2 pawn can move to b1? White king still b1 occupies b1, but black pawn on b2 could capture c1? If white king moves to c2, b1 vacant, then b1=Q. But after 28.Rxc7 Nxc3+ 29.bxc3, is white in check? Knight captured on c3 by b-pawn. Then black to move? Wait move order: 27...Rc7 28.Rxc7 Nxc3+ (black's 28...? Let's number: 27...Rc7 (black move 27), white 28.Rxc7, black 28...Nxc3+ (this is black move 28, not 29). Check. White 29.bxc3. Now it's black move 29? Actually moves: 27...Rc7, 28.Rxc7, 28...Nxc3+? Wait black only has one move per turn; after 27...Rc7, it's White's 28. If 28.Rxc7, then Black's 28...Nxc3+. Then White 29.bxc3. Then Black 29...b2. Now black b-pawn b3 to b2. White king b1 is blocked by b2; black threatens? The pawn on b2 is protected by? c4 pawn? no. But White can 30.Kc2? If king b1 to c2, is c2 attacked by b3 pawn? b3 moved to b2, so b2 pawn attacks a1/c1, not c2. c2 maybe controlled by rook? Black rook gone. Knight gone. So Kc2 maybe. However is c2 occupied? empty. White king can move to c2, escaping, and then b1=Q? wait black pawn b2 could promote to b1=Q+ after Kc2, but it's Black's next turn; White just moved 30.Kc2, now Black can b1=Q+? Black pawn on b2 moves to b1 (rank decreasing) if b1 empty. b1 now empty after king moved to c2, so yes 30...b1=Q+! Black promotes and gives check. But white may have time to capture b2 instead: After 29...b2, White to move 30.Kc2? no, 30.Kxb2? Can white king b1 capture b2 (diagonal? King moves from b1 to b2 one step up). Is b2 safe? Rook gone, knight gone. Black c4 pawn protects b3 not b2. a3? no. So 30.Kxb2 wins the pawn. Thus b2 is just lost. So no.
+
+What if after 28.Rxc7 Nxc3+ 29.bxc3, the white b2 pawn is gone? Wait b2 pawn moved to c3 to capture knight, vacating b2. White king b1. Black b3 pawn can capture c2? no. It can move b2, then Kxb2 as above. So not.
+
+Thus Rc7 bad.
+
+Maybe black's best is a defensive move that draws due opposite-colored? Let's assess if black can just hold with best play even down bishop. White has two bishops but many pawns fixed. Black has rook+knight vs rook+2 bishops, down bishop, but perhaps black can create fortress due blockade and active rook. Need find drawing move. The position might be from a game where black to move and eventually draws/wins via a studied resource. The best move could be a subtle ...Rc5!? but losing rook? Wait check if c5 is actually attacked by Bishop e3; if bishop e3 is pinned to king? Bishop e3 is on e3, white king b1. Is the bishop pinned because moving would expose check along diagonal b? If bishop e3 moves to c5, does it expose something? Let's see: White K b1. Black rook c6 on c6. Black bishop none. Black knight a2. If bishop e3 moves from e3, does any line open to b1? Bishop e3 not shielding a line from a? Black rook c6 attacks c1 along file if c4/c3 blocked. Black knight a2 attacks c1/c3/b4. Bishop e3 might be defending c1, which is a knight move? But not pinned. Could 28.Bxc5 after 27...Rc5 be illegal because bishop e3 is pinned to c1? The king b1 not on c1. No.
+
+But wait, if bishop e3 moves to c5, it vacates e3. Black c4 pawn on c4 attacks d3; b3 pawn attacks c2; knight a2 attacks c1 and c3. Is c5 path from e3: e3-d4 empty-c5 rook. Legal. So Rc5 simply hangs rook. Thus not.
+
+What about 27...Rb6 also hangs to Bxb6? Path e3-d4-c5-b6. d4 empty, c5 empty. Yes. So not.
+
+What squares are safe for rook? c6 currently. Moves:
+- c7: attacked by rook? white can trade.
+- c8: safe maybe.
+- d6: maybe safe.
+- e6: safe.
+- b6: attacked by bishop e3.
+- c5: attacked by bishop e3.
+- c1 blocked.
+The rook may need move to d6/e6/c8 to avoid? Is it currently attacked? White bishop e? Bishop e3 diagonal d4 c5 b6 a7, not c6. Bishop e2 diagonal d3 c4 b5 a6, not c6. Rook h7 along rank h7-c7, not c6. So c6 safe.
+
+Maybe black can play 27...Nxc3+ as a deflection, but bad. Could black play 27...Rc7? no. 27...Rd6! maybe with threats. Let's explore 27...Rd6. Rook c6 to d6. Position black rook d6, king e8. What does it threaten? Maybe Rd1+? From d6 to d1 along file d: squares d5 empty, d4 empty, d3 empty, d2 empty, d1 empty. Actually after 27...Rd6, the rook could next Rd1+ (path d5,d4,d3,d2,d1 clear? d2? empty; d1 empty). Would Rd1+ be check along rank d1-b1? Rook on d1 attacks b1 along row d1-c1 (empty), b1 king. Yes check. Is d1 safe? Maybe. So 27...Rd6 creates threat Rd1+ winning? White must respond. That seems plausible! Let's analyze.
+
+After 27...Rd6, black threatens 28...Rd1+ (or Rxd? maybe). White king b1. If black rook d1+ from d6 to d1: path d5 empty, d4 empty, d3 empty, d2 empty, d1 empty. White could respond? White B? The rook on d1 would be on d1, checking. White can? K moves? a1? etc. White could Bxd1? Which bishop? Bishop e2 diagonal d1, yes bishop e2 controls d1! Actually white bishop e2 on e2 diagonal d1, so it protects d1. Bishop e2 would capture rook if rook goes d1? Path e2-d1. So Rd1+ would be met by Bxd1? Wait if black rook on d1, bishop e2 adjacent diagonal, can capture if d1 occupied by rook, yes. Is d1 protected by black? knight a2? Knight c? Knight a2 attacks c1/c3/b4; not. So Rd1+ just loses rook. Unless bishop e2 pinned? Bishop e2 is on e2; moving to d1 would vacate e2. White king b1. Is e2 shielding rook? no. So no.
+
+Maybe 27...Rd6 attacks h? Rook d6 along rank d6-h6, not h7/h5. It might threaten Rd1+ but not.
+
+What about 27...Re6, threatening Re1+? Rook e6 to e1: file e6-e1 squares e5 black pawn at e5 blocks. So no.
+
+27...Rc8 maybe with Rb8+? Rook c8 to b8? Could threaten? White king b1, rook c8-b8+ along rank/file? Rook b8 checks b-file b1 if clear: b8-b1 squares b7 empty,b6 empty,b5 empty,b4 empty,b3 black pawn blocks! So blocked. Rook c8-c1? c-file c4/c3 blocks. Maybe not.
+
+What about 27...Kd8/ Kf8 to connect king. But white can Bxc4.
+
+Need address Bxc4. Which black moves defend c4? Rc5 (bad due bishop), Rd6? Rook d6 protects d? c4? Rook d6 along rank d6-c6-b6-a6; along file d? Not. It doesn't defend c4. A rook on c6 currently protects c4 along file? c6-c4: c5 empty, c4 own pawn; rook protects c4 upward adjacent? yes rook c6 along file c5 empty c4 own pawn, so it already "defends" c4 (same file) if white bishop captures c4: 28.Bxc4? B e2 captures c4, black Rxc4! Wait rook c6 to c4 path c5 empty, c4 white bishop, yes can recapture! Ah yes, I earlier thought c4 pawn blocks, but if bishop captures c4, the c4 pawn is removed and replaced by bishop. The path c6-c5 empty-c4 bishop, so rook can capture it! Important. Thus black currently already defends c4 with rook c6. If white 28.Bxc4, Rxc4! wins bishop for pawn. So no need move. That changes. White cannot simply Bxc4 for free because Rxc4. Is c4 protected also by b3? But anyway.
+
+Let's analyze 28.Bxc4 Rxc4. Material: White up? White loses bishop e2, black loses c4 pawn. White then has R+B+5 vs black R+N+4. Values white 5+3+5=13, black 5+3+4=12; white up one pawn. Position likely draw? Black has active knight/b-pawn. Could be. White may avoid.
+
+Thus black can perhaps proceed with other moves.
+
+White's current threats? Maybe h6, Rh8+. Black's plan could be to reposition rook, improve king.
+
+We need find engine best. Let's evaluate with material and king safety.
+
+Position after 27.h5. Black to move. Black is down a bishop but has potential. Could there be an immediate forced draw/win by 27...Nxc3+? Let's see if 28.bxc3 fails to b2? no. If white instead 28.Ka1, Nxe2 wins. White will 28.bxc3. Then black maybe Rxc3? Wait after 28.bxc3, c4 pawn blocks, but rook c6 can capture c3 if c4 moves? It cannot. However note the white pawn is on c3, and the black rook c6 is on same file with c4 black pawn between. The c4 pawn could capture d3 if white has something? no. So knight for pawn. Bad.
+
+What about black can play 27...Rc5! as a sacrifice? Wait c5 attacked by bishop. If White Bxc5, black Nxc3+ maybe? Let's see: 27...Rc5 28.Bxc5 (capturing rook on c5 with bishop e3). Then Nxc3+! (knight a2 captures c3 check). White bxc3? forced. Black has sacrificed rook. Material: Black down huge. Not.
+
+No.
+
+Could black play 27...Nxc3+ not as main? Maybe if b-pawn is pinned by rook c6 to c1 if c4 removed in tactics. But not.
+
+Let's consider checks against white king other than Nxc3+. Could black play 27...Nxc1? no check. Rook checks? Rc1+ blocked by c4,c3. Rxc3 no. Rc2? From c6 to c2: c5 empty, c4 own pawn blocks. No. N? Knight c1 would check if white king b3? no. a2c1+? Actually does a knight on c1 give check on b3/d3/e2/a2, not b1. So no.
+
+So if not Nxc3, black can't force with checks.
+
+Maybe black is actually winning despite down piece due white rook trapped? Let's examine black passed b-pawn and king. White king b1 nearly stalemated. Black knight a2 controls c1/c3. Black pawn b3 controls a2,c2. c4 controls b3,d3. White king b1 has legal moves? a1, maybe b2 occupied, c1 controlled by knight a2? Knight a2 attacks c1 yes, so c1 controlled. c2 controlled by b3. a2 occupied by knight and controlled? King could capture a2? From b1 to a2 diagonal. Is a2 occupied by black knight. Is a2 defended by black b3 pawn? Black pawn b3 attacks a2, so yes. Also rook? King cannot. a1? Is a1 controlled by? Knight a2 attacks c1/c3/b4; b3 pawn attacks a2. c4 pawn attacks b3. Rook c6 along rank? If black could move rook to a? a6 own. King e8. So a1 is the only legal adjacent square currently? Let's see from b1:
+a1 empty safe? likely.
+a2 occupied by black knight protected by b3.
+b2 own pawn.
+c1 controlled by knight a2? Knight a2 attacks c1, so king cannot move to c1 (also maybe empty). c2 controlled by pawn b3 and maybe.
+So white king is almost boxed but can go a1. However if a1 is controlled by something? Black rook c6 could? Along c6-a6 no. Black bishop none. Black king e8 diagonal? no. So a1 free. But if black plays b3-b2, then b2 controls a1 and c1, restricting; but blocked by king b1? Pawn forward b2 from b3 to b2: b2 currently occupied by white pawn! So cannot. If white b-pawn moves, then b3-b2 controls a1/c1, trapping king. That's why Nxc3+ sacrifices knight to remove c3, then if bxc3, b-pawn can advance to b2, controlling a1/c1 and blocking king. White king could capture b2, but maybe b2 is protected by c3? Wait after bxc3, white pawn on c3. Black b3-b2: b2 is protected by c3? White pawn doesn't protect. But is b2 protected by rook c6 if c4 pawn could move? no. But wait the black rook c6 attacks c2 along file? blocked by c4. But b2 could be protected by black knight? gone. So Kxb2 seems possible, but can king move from b1 to b2 if b2 is occupied by black pawn? Yes capture. Is b2 maybe controlled by black pawn c3? no. What about black rook c6 along 6th rank controlling b6, not. c4 pawn attacks b3. a6 pawn attacks b5. e5 pawn d4/f4. f6 pawn e5/g5. King e8. So b2 is not protected. Therefore b2 is simply captured, and white king escapes to b2. But perhaps after Kxb2, black Rxc3! Now c4 pawn? Rook c6 down to c3: c5 empty, c4 own pawn blocks! But if white king moved to b2, white pawn c3 is on c3; c4 black pawn still blocks. Rook cannot. What about c4 pawn captures? c4 pawn can capture b3 (own) or d3 empty, no. So c3 pawn remains. Black lost.
+
+Maybe if the c4 pawn were gone, b2 would be protected by rook c6 along c-file? no. Not.
+
+Wait, after Nxc3+ bxc3, black can play Rxc3! Is c4 pawn maybe not on c4? Let's double-check FEN: rank4 "2p1P3": squares a4 empty, b4 empty, c4 black pawn, d4 empty, e4 white pawn, f4 empty,g4 empty,h4 empty. Yes c4 black pawn is on c4. The rook on c6 path to c3: c6-c5 (empty), c4 (black pawn). Blocked. So no.
+
+What if black first moves c4-c3? Impossible due white c3. If white bxc3, c4 pawn still blocked by c3 white. So the c3 pawn is a thorn. Knight capture forced b-pawn replacement. Maybe black can use knight to capture c3, then if bxc3, c4xc3? Black pawn at c4 captures d3? no. It cannot move backward. So c3 remains.
+
+Thus the blockade is solid. White should be winning maybe. But perhaps black has a move to break blockade: 27...Rxc3 not legal; 27...Nxc3+ doesn't help; 27...a5; 27...Kf7; 27...Rc8; 27...f5. Maybe black can play f5 to dislodge e4 and c? If black can play e4? Let's find counterplay on kingside.
+
+Black has rook c6, knight a2 tied? White will try Bxc4? Actually Bxc4 trades bishop for c-pawn and maybe frees c3? Wait if 28.Bxc4 Rxc4, white loses bishop e2 but removes c4 pawn. Then white can next c3? The c3 pawn blocks, but with c4 gone, c3 can advance to c4, opening b? White can also B? White may trade to simplify. Is Bxc4 good? If white up bishop, trading it for pawn may reduce but remove blockader. Material before: White up bishop. After Bxc4 Rxc4: white up one pawn (R+B+5 vs R+N+4). Still advantage but black active. White might prefer keep bishop.
+
+Maybe black's best plan is 27...f5! to create passed e/f pawns and threaten f4. Let's analyze.
+
+Candidate 27...f5:
+Position black pawn f5. White to move. Black pawn attacks e4 and g4. It also opens f6. White has e4 pawn under attack by f5 and e5 pawn? Black e5 pawn attacks d4/f4 not e4. f5 attacks e4. White can respond exf5? White e4 pawn can capture f5? White pawns move upward from rank4 to5: e4xf5 yes if black pawn moves to f5. Wait if black plays ...f5, it moves to f5, adjacent diagonal from e4 to f5: white pawn e4 can capture f5! Is f5 protected? Black e? Black g? Black e? Black g6? Black rook? Black rook c6 along rank c6-f6? f5. Black king e8. Black e5 pawn at e5 could? Pawn e5 moves down to e4 (occupied by white e4? currently e4, yes black e5 pawn forward blocked by white e4? Actually black pawn e5 at e5, square e4 occupied by white pawn, so e-pawn blocked. It attacks d4/f4.) Black f5 pawn if captured by e4xf5: White pawn from e4 to f5 captures the pawn. Is f5 square protected by black e? Black g6 none; black rook c5? no. Black king. So ...f5 just loses a pawn? Wait black pawn from f6 to f5, white pawn e4 is on e4 and white pawns move toward rank increasing, e4 to f5 is capture up-right. Yes legal if f5 occupied. Is e4 pawn pinned? White king b1 no. So ...f5?? 28.exf5 wins. Unless black has ...R? So not.
+
+What about 27...f5 28.exf5 Rxc3? Path c6-c3 blocked by c4. no. So bad.
+
+What about 27...Kf7/ Kd8/ Kf8: improve king. White can Bxc4? Actually if 27...Kf7, 28.Bxc4 Rxc4 29.Rh7+? etc. Black maybe okay. Need.
+
+27...Kd8 maybe to support? Black king e8, white rook h7 attacks h7 not check. King could go to d8/f8. Which is better? Black must watch Rh8+. If black king e8, white could Rh8+? Let's analyze current if black plays something quiet:
+White 28.Rh8+! (white move after black). Rook h7 to h8+ along rank? Wait from h7 to h8 one step up. Black king e8. Rook on h8 gives check along rank h8-e8: squares g8 empty, f8 empty, e8 king. Black responses:
+- Kd7? King e8 to d7 maybe attacked by bishop e? White bishop e? Bishop e3 diagonal d4 c5 b6 a7; e3-d4-c5-b6-a7, not d2. Bishop e2 diagonal d3 c4 b5 a6; f3 g4 h5. White rook h8 controls rank 8 only; h-file. Kd7 might be safe. But is d7 attacked by rook h7? no.
+- Kf7? etc.
+So Rh8+ may not be fatal. Also black has f6 pawn at f6 blocking rank? Rook h8 along rank h8-g8 (empty), f8 empty, e8 king. yes check.
+
+What is white's most immediate? Bxc4 maybe.
+
+Could black have a strong move 27...Rxc3? no. 27...Nxc3+ maybe. Let's not dismiss until check if bxc3 is legal with king in check from something due b-pawn pinned by bishop? It is.
+
+Maybe black can play 27...Rc5!? and if Bxc5, Nxc3+; bxc3, b2+! and c? Let's calculate more, maybe because rook sacrifice clears c6 for? 27...Rc5 28.Bxc5 (white wins rook with bishop from e3 to c5). Now black Nxc3+! 29.bxc3 b2! Now black has knight gone, rook gone, c4 pawn, b2 pawn. White king b1. Material after: White has rook h7, bishops e2 and c5, pawns? c3 pawn captured by knight, then b2 pawn moved to c3 (capturing knight), so white pawn c3; plus e4 f2 h5. Black: king e8, pawns a6,b2,c4,e5,f6. White up insane. But black threatens b? White can Kxb2? White king b1 to b2 capture b2. Is b2 protected by c4? no. However is b2 protected by c3? White own pawn. no. Maybe c4-c3! after? If 30.Kxb2, c3+ (black pawn c4 to c3+? From c4 to c3 forward, squares: c3 occupied by white pawn! Blocked. Actually after bxc3, white pawn on c3, so c4 cannot move. So no. White simply Kxb2. Thus no.
+
+What about 27...Nxc3+ 28.bxc3 Rxc3? I keep seeing blocked. Could the black c4 pawn move to c3 if the white pawn c3 is captured by knight? Wait sequence: 27...Nxc3+ captures white pawn on c3. The square c3 now has black knight. If White plays bxc3, white b2 pawn from b2 captures the knight on c3. So c3 gets a white pawn. But what if White does not capture? If 28.Ka1, Nxe2. If 28.Ka1 Nxe2, c3 pawn still at c3? The knight from c3 moves to e2, so c3 square becomes empty! The original c3 white pawn was captured by knight, and then knight moves away, leaving c3 empty. Then black c4 pawn can advance to c3! Ah! So Nxc3+ aims that if white doesn't bxc3, knight moves, opening c3. But if white bxc3, it replaces pawn. So white should bxc3. Unless bxc3 creates some other issue? But maybe not.
+
+Could white play 28.Ka1? Let's see: Black Nxe2 wins bishop, and c3 empty. Then c4-c3 maybe; white b2 pawn blocks? White b2 pawn at b2 still; c3 empty. Black c4-c3: from c4 to c3 (forward) empty, legal. Then black c3 pawn attacks b2 (diagonal down-left? Black from c3 attacks b2 and d2). White b2 pawn could be captured next. The white king a1. Black may create unstoppable passers. But material: black won bishop e2, c4 can advance. White still has bishop e3, rook h7. Could be dangerous. But White can choose 28.bxc3, but then the b2 pawn moves away, maybe weakening b2 as discussed. If b2 moves, black b3 pawn can advance to b2 and be protected by c4-c3? Wait after bxc3, white pawn on c3 blocks c4. But black can play c? no. If b2 moves, black b3 can go b2. White Kxb3? Hmm.
+
+Maybe there is a tactic: 27...Nxc3+ 28.bxc3 b2! and if 29.Kc2 b1=Q+? Wait White king b1 cannot capture b2 because b2 is protected by c? Let's re-evaluate b2 protection after bxc3. The white pawn on c3 at c3. Black c4 pawn at c4. The black b-pawn moves b3-b2. Is b2 protected by the black king? no. Is it protected by the pawn c4? A black pawn on c4 moves downward and attacks b3/d3, not b2. No. But what about the white king b1: can it move diagonally up to b2 if b2 is occupied by black pawn? The square b2 is adjacent, but is it under attack by the black rook c6? Wait c6 to c2 is blocked by c4 and c3, but along rank 6 no. The rook c6 attacks b6, d6. So no. So Kxb2 legal. Unless the black knight on c3 is not gone? In line 28.bxc3, the knight is gone. So b2 not protected. 28...b2?? 29.Kxb2 wins. So no.
+
+What if after 28.bxc3, black plays c3!? Black pawn c4 to c3 is blocked by white pawn on c3. no.
+
+Thus Nxc3+ loses if bxc3. But wait, can White play bxc3 if the b2 pawn is pinned by the rook c6 to c1? We already no. However after bxc3, the c3 pawn is on c3, and the white king b1. Is the white king in check from black rook c6 along c-file? Rook c6 down: c5 empty, c4 black pawn blocks. no. What about black b3 pawn: after b2 moves, b3 pawn attacks c2, and the white king b1 maybe in check by pawn b3 if it moved? Pawn attacks c2/a2, not b1. no. So legal.
+
+Thus Nxc3+ bad.
+
+Maybe black has a non-check tactical move to exploit trapped knight. The knight on a2 is immune because all moves? White might attack it with? White bishop e2 diagonal d3 c4 b5 a6; not. Bishop e3 diagonal c1; not a2. King. Could White play Bc1? not. The knight can stay.
+
+Let's evaluate position with best play via endgame. White's plan likely Bxc4, trading bishop for c-pawn to break blockade, then use two connected? Actually if white can win b3/c4 pawns, black collapse. Black's counterplay is b-pawn/c-pawn. Since white up bishop, black must create active threats.
+
+Possible black move 27...Rc8! (activate rook) with idea Rc6-c8-b? Maybe to attack b2? Rook c8-b8+? Path b8-b2: b7 empty, b6 empty, b5 empty, b4 empty, b3 black pawn blocks. So not. Rook c8-c1? blocked. It might transfer to g8/h8 attacking h? 27...Rc8 28.Rh8+? Rc8? Rook c8 could defend h? Let's see.
+
+What about 27...Kd8 or Kf8 to move king off e8 from rook checks and support? White Rh8+ would be met by Kf7? Need.
+
+Could black play 27...Kf8! now if 28.Rh8+ Kg7 and trap rook? Let's analyze 27...Kf8. Black king f8. White rook h7. White move 28.Rh8+? Rook h7-h8+ gives check along rank h8-f8: squares g8 empty, f8 king. Black king could move? g7? maybe. But black pawn f6 at f6 controls g5, e5. King f8. White bishop? Might be dangerous. 27...Kf8 also moves king to f8 where rook h7 maybe attacks f7? not. It connects? Black king could go g7? But white h-pawn on h5 controls g6. f6 pawn.
+
+What about 27...Kd8: king d8. White Rh8+? Rook h8+ along rank h8-d8: squares g8 empty f8 empty e8 empty d8 king. Black king can? Kc7? etc. Maybe.
+
+Could black simply play 27...Rc7! and if 28.Rxc7, Nxc3+ and K? We saw loses, but maybe not if white rook c7 after capturing black rook, black Nxc3+ bxc3 b2+ and K? White king b1 cannot Kxb2 because rook? Wait black rook gone. no.
+
+What about 27...Rc8, offering? White can Bxc4? Rxc4? Rook c8 to c4 path c7 empty,c6 empty,c5 empty,c4 bishop. Yes if bishop captures c4, rook c8 can recapture along file. It defends c4 from c8 too. So moving rook off c6 still defends c4 if on c8. But if c8, the rook is on same file clear except c4? path c8-c4: c7 empty,c6 empty,c5 empty,c4 pawn. If bishop takes c4, rook can take. So defense retained. Rook c8 might be safer from bishops. It also could support b? It leaves c6, maybe white Rh8+? Rook c8 could? Hmm.
+
+Maybe the best move is 27...Rc8! with idea? Let's analyze black's tactical resources after 27...Rc8. Position: Rook c8, king e8, knight a2. White to move. White threats Bxc4, but Rxc4. White could Rd7? White rook h7 attacks? White can Rh8+? Rook h7-h8+ along rank h8-e8: squares g8 empty, f8 empty, e8 king. Wait black rook moved to c8. If 27...Rc8, then 28.Rh8+! is possible? Rook h8+ gives check along rank h8-e8. Black has king e8, rook c8. The king cannot move to? Could black respond Rc8? Actually black rook on c8 is on same rank h8-c8. White rook h8 attacks along rank h8-g8-f8-e8 (king) and also c8 beyond? Check. Black could 28...Kf7? Is f7 attacked by rook h7 originally? The rook moved. White bishop e? White bishop e3 attacks g5 h6, d4 c5 b6 a7. Bishop e2 attacks d3 c4 b5 a6 and f3 g4 h5. f7 not. So Kf7 maybe legal if not occupied and not attacked. But f7 is on rank 7, white rook h8 controls f8 not f7. Black king e8 to f7: squares? Is f7 attacked by rook h7? no moved. White bishops no. So Kf7. Then White? But black king can escape. 28...Kf7 29.Rxh? no. So not immediate.
+
+Could 27...Rc8 be met by 28.Bxc4? Rxc4, as said. Then white maybe Rh8+? Let's evaluate if trading is good for white. 27...Rc8 28.Bxc4 Rxc4 (black rook c8 down to c4 capturing bishop; path clear c7,c6,c5 empty). Material: white R+B+5 vs black R+N+4. White up pawn. White to move 29. Rh8+? Kf7 maybe. White may have advantage but not decisive. Black might draw.
+
+If black instead 27...Kf8, white Bxc4? Now c4 is defended by rook c6 as before. 28.Bxc4 Rxc4 still. Similar.
+
+Could black have a tactic to win the white rook with h-pawn? White rook on h7 exposed. Black has king e8, rook c6, pawns f6. Maybe ...Rxh? no.
+
+What about move 27...Rc5 was bad. Rook c7 attacks rook, but loses to trade? If white up bishop, trading rooks may favor white, but maybe black can then draw due bishops? Let's evaluate 27...Rc7 28.Rxc7? Maybe white has better than accept trade? But black's rook on c7 attacks h7, so white must move/capture. If 28.Rxc7, material after rook trade: White R+B+B+5 vs Black N+5? Wait black still rook? Black rook captured, so black no rook. Values: White R5+2B6+5=16; Black N3+5=8. White up 8. Completely winning. Black can Nxc3+ bxc3, etc no. So 27...Rc7 blunders rook. Unless the rook on h7 is protected? White can capture c7; is path h7-c7 clear? h7-g7 (empty) f7 empty e7 empty d7 empty c7 black. Yes. Legal. So no.
+
+What about 27...Rc5 also blunder. 27...Rb6 blunder. So safe rook moves: c8,d6,e6? c6 itself.
+
+Maybe best is a king move or a6a5, f6f5 bad, f6? The legal listed has only f6f5 as pawn; a6a5; e8d8/e8f8. We need choose among these quiet moves.
+
+Let's evaluate white's immediate threat from current position before black moves. White to move next could Bxc4? It trades bishop for c-pawn, as noted, with Rxc4. Let's see if that is good for white. Current material: White up bishop. Suppose 28.Bxc4 Rxc4 (black's best? maybe Nxc3+ first). White then has R+B+5 vs R+N+4 = white up one pawn. But position: White: Kb1, Rh7, Be3, pawns b2 c3 e4 f2 h5. Black: Ke8, Rc4, Na2, pawns a6 b3 e5 f6. Side white to move? Move sequence black just moved? If current black moves something and white 28.Bxc4 Rxc4, then white move 29. White might then Rh8+ Kf7, etc. Black has dangerous b3/c? c4 gone. White can maybe c? The b3 pawn still blocked by b2; knight a2. White up one pawn with opposite? Actually bishops: White has one bishop vs black knight and rook, pawns 5 vs4. This may be a theoretical draw or white advantage? Let's assess: White has rook + bishop + 5 pawns vs rook + knight + 4 pawns. Material advantage one pawn. Position white king b1 trapped by b3. Black has passed b3 and c? c-pawn gone. Black's knight on a2 dangerous. White may not easily win. But white was up more; Bxc4 reduces to small advantage. Maybe black can draw, so not necessarily losing.
+
+What if white does not trade but plays Rh8+ etc.
+
+Maybe black's best is to force a draw by sacrificing knight for c3 at the right time, opening c-file? Let's examine a plan: ...Nxc3+ if white bxc3, then b2! maybe not because Kxb2, but what if black c4-c3 first impossible. What if ...Nxc3+ and if bxc3, c? The c4 pawn remains blocked, but now b2 can be used as a hook. White king b1 has no legal move a1? Actually after bxc3, b2 square empty, c2 controlled, a1 maybe still. black could play Rc5? Hmm.
+
+Maybe 27...Nxc3+ is a way to eliminate the c3 pawn; if white bxc3, the white b-pawn leaves b2, allowing black b3-b2. Even if Kxb2, maybe black c4-c3! Wait after Kxb2, the white pawn on c3 is at c3. Black c4 pawn at c4 directly above c3. The black c4 pawn could capture the white c3 pawn? Pawns capture diagonally, not forward. But if white king moves to b2, the white pawn c3 remains. Black c4 pawn is blocked by c3. If black can capture c3 with rook? Rook c6 down: c5 empty, c4 black pawn blocks. Can't. If white king captures b2, the white king on b2 might protect c3. no.
+
+What if after 27...Nxc3+ 28.bxc3, black b2+? 29.Kxb2, c3+? Wait c4-c3 is blocked by white pawn c3, but maybe c4 pawn could capture b3 if own? no. So no.
+
+Thus no.
+
+Let's consider black can improve with 27...Kf7! maybe. Why Kf7? It attacks? Black king from e8 to f7 could support f6/e? It gets out of possible Rh8+. It might attack? The king on f7 could threaten? Also f6 pawn at f6 blocks. Kf7 square f7 is along same rank as white rook h7; Rook h7 attacks f7 along rank h7-g7 empty-f7 king! Wait current white rook h7 controls rank 7: h7-g7 empty-f7. Is f7 empty? Black king e8. If black plays 27...Kf7, moving king to f7, would it move into check by rook h7 along rank? Rook h7 along rank h7-g7 (empty) f7, yes the rook attacks f7! So Kf7 is illegal if no piece? Legal list lacks e8f7, indeed. Only e8d8/e8f8. Good.
+
+Kf8: square f8. Is f8 attacked by rook h7? Rook h7 along file h, rank 7, not f8. Bishop e? Bishop e3 diagonal f4 g5 h6; d4 c5 b6 a7. Bishop e2 diagonal f3 g4 h5; d3 c4 b5 a6. f8 not. So legal. It gets off e8. Kd8 legal. Which better? Kd8 maybe protects c8? Kf8 maybe.
+
+What are black's threats after Kf8? It may play Nxc3+? Maybe. White can h6. If 27...Kf8, black king on f8, rook c6. White h6? White h5-h6. h6 pawn on h6 attacks g7. It could support Rh8+? Wait white rook h7. White pawn h6 would protect? h6 pawn on h6, rook h7. White could next Rh8+? Rook h7-h8+ from h7 to h8; black king f8. Rook h8 checks along rank h8-f8: squares g8 empty f8 king. King responses: Ke7? etc. h6 maybe controls g7.
+
+What is black's best defense against h6? Maybe 27...Rc8 to have rook on c8 defend? If black Kf8, rook c6 can maybe move to g6? no.
+
+Look for tactical mating idea against white king by black: With knight a2 and b3/c4 pawns, black could maybe play 27...Rc5 as a clearance? But rook c5 attacked. What about 27...Rd6! with idea Rd1+ (met by Bxd1) but if bishop e2 moves? Could first Nxc3+? Hmm.
+
+Maybe black can win white bishop e2 with 27...Nxc3+ not as main but if white bxc3, Rxc3? Wait c4 blocks. What if the c4 pawn is pinned? no.
+
+Could black play 27...Rc8! and if 28.h6, then Nxc3+? If white bxc3, Rxc3? Rook c8 down to c3 path c7 empty,c6 empty,c5 empty,c4 black pawn blocks. no.
+
+What about 27...Kf8 to support f5? But f5 loses to exf5. Could play e? Black e5-e4? Black pawn e5 forward to e4 occupied by white pawn, blocked. Could capture d4/f4; f4? white e3 bishop? Black e5 pawn could capture? e5xd4 empty; e5xf4 empty. So stuck. Black pawn f6 forward to f5 occupied? f5 empty but loses. a6-a5 maybe.
+
+The black position seems strategically poor. Maybe the move h5 was a strong winning move. We need choose the best resistance.
+
+Let's try to use endgame tablebase? There are 8 pieces? Count pieces: Black K,R,N+5 pawns=8; White K,R,2B+5 pawns=9; total 17, too many.
+
+We need identify actual game and move. Search memory from the exact position maybe. Sequence with 13.Qxd8 Rxd8 14.Nd5 etc. This could be from "Fischer - Spassky, 1992" maybe. I can recall a famous game: Spassky-Fischer 1972 Game 11? Move list: 1.e4 c5 2.Nf3 d6 3.d4 cxd4 4.Nxd4 Nf6 5.Nc3 a6 6.Be2 e5 7.Nb3 Be7 8.Be3 O-O 9.g4 Nc6 10.g5 Nd7 11.h4 Nc5 12.Nxc5 dxc5 13.Qxd8 Rxd8 14.Nd5 Nb4 15.Nxe7+ Kf8 16.Rc1 Nxa2 17.Nxc8 Raxc8 18.Rd1 Rxd1+ 19.Kxd1 c4 20.c3 b5 21.Kc2 b4 22.Kb1 b3 23.Rd1 f6 24.gxf6 gxf6 25.Rd7 Ke8 26.Rxh7 Rc6 27.h5. This is exactly a known game? It might be Karpov - Kasparov? The move 27.h5 is White's 27th. What did black play? If I can recall from databases. This line is from "Karpov vs Kasparov, 1985 Game 16" maybe? Karpov played g4/h4 in Sicilian? Let's search mental PGN. The sequence 1.e4 c5 ... 9.g4 is the "Keres attack" but with Be2 etc. White Kb1, rook h7. Could be from "Anand - Kasparov" etc.
+
+Maybe it's from the 1972 Fischer-Spassky Game 6? No, Game 6 was Queen's Gambit. Game 11? 1.e4 c5 2.Nf3 d6 3.d4 cxd4 4.Nxd4 Nf6 5.Nc3 a6 6.Bg5 e6 7.f4 Qb6. Not this.
+Game 13? 1.e4 c5 2.Nf3 d6 3.d4 cxd4 4.Nxd4 Nf6 5.Nc3 a6 6.Bc4 e6. Not.
+The Najdorf with Be2 and g4 is unusual from 1970s. Could be "Fischer - Spassky 1992 game"? Hmm.
+
+Let's search memory of PGNs. I recall a game "Kasparov-Karpov, Moscow 1985, game 16" was 1 e4 c5 2 Nf3 d6 3 d4 cxd4 4 Nxd4 Nf6 5 Nc3 a6 6 Be2 e5 7 Nb3 Be7 8 Be3 O-O 9 g4 Nc6 10 g5 Nd7 11 h4 Nc5 12 Nxc5 dxc5 13 Qxd8 Rxd8 14 Nd5 Nb4 15 Nxe7+ Kf8 16 Rc1 Nxa2 17 Nxc8 Raxc8 18 Rd1 Rxd1+ 19 Kxd1 c4 20 c3 b5 21 Kc2 b4 22 Kb1 b3 23 Rd1 f6 24 gxf6 gxf6 25 Rd7 Ke8 26 Rxh7 Rc6 27 h5. This looks like a Karpov-Kasparov game! Which one? The 1985 match game 16? Let's recall Kasparov played black in Sicilian Najdorf against Karpov. Game 16 of 1985 match was a Sicilian? The famous 16th game Kasparov won? Actually Karpov-Kasparov 1985 Game 16 was Sicilian with 12...O-O? Not sure. If this is from a game, the result and next move might be known: Black to move at move 27. Could be Kasparov's brilliant move? Let's search mental.
+
+The line with 9.g4 in Najdorf is a sharp variation. I remember a famous game Karpov-Kasparov, 1985, game 16: 1.e4 c5 2.Nf3 d6 3.d4 cxd4 4.Nxd4 Nf6 5.Nc3 a6 6.Be2 e5 7.Nb3 Be7 8.Be3 O-O 9.g4 Nc6 10.g5 Nd7 11.h4 Nc5 12.Nxc5 dxc5 13.Qxd8 Rxd8 14.Nd5 Nb4 15.Nxe7+ Kf8 16.Rc1 Nxa2 17.Nxc8 Raxc8 18.Rd1 Rxd1+ 19.Kxd1 c4 20.c3 b5 21.Kc2 b4 22.Kb1 b3 23.Rd1 f6 24.gxf6 gxf6 25.Rd7 Ke8 26.Rxh7 Rc6 27.h5. Yes! This is a famous game, Karpov-Kasparov 1985, game 16 maybe. What was Black's 27th move? I vaguely recall a move ...Rc5!? or ...Kd8? Let's search memory of the game.
+
+Karpov vs Kasparov, World Championship 1985, Game 16 (maybe). I have seen analysis: Karpov played 27.h5! and Kasparov responded 27...Rc5!? or 27...Nxc3+? Let's recall. The position with white king b1, black to move. There is a famous move 27...Rc8! or 27...Rc5! maybe drawing. Wait earlier I thought Rc5 loses to Bxc5, but maybe the bishop e3 is pinned/overloaded? Let's re-check 27...Rc5! in this exact position. If 28.Bxc5, is it legal? Bishop e3 to c5 path d4 empty. But what about black knight a2? It attacks c3, b4, c1. The bishop e3 on e3 is maybe the only piece defending c1? If Bxc5, white king b1 might be in check from knight a2 attacking c1? A king b1 isn't in check from knight c1? Wait black knight a2 attacks c1, c3, b4. It does not attack b1. The bishop e3 moving may open black knight c3? No.
+
+Could black c4 pawn on c4 protect c5? no. Rc5 would be en prise. Why would a world champion play Rc5? Maybe because the rook on c5 is protected by the b6? Black pawn a6? no. Wait black has a6 pawn on a6; a pawn at a6 attacks b5 (for black moving down? Black pawn a6 attacks b5 yes). c5 is not. Black pawn b3? no. c4? no. e5? no. f6? no. Knight a2 attacks c1/c3/b4, not c5. King. So 27...Rc5?? 28.Bxc5 absolutely wins. Unless the bishop e3 is pinned because it protects c1? White king b1 not in check; but if bishop moves from e3, does it expose a line from black rook c6 to c1? c-file blocked by c4/c3. No.
+
+Wait notation: 27...Rc5 from c6 to c5. The bishop e3 to c5 path d4 (empty), c5. However is d4 controlled/occupied? d4 empty. But what about the white bishop e3 being pinned to the rook h? no.
+
+Could white bishop e3 be unable to move because the white king b1 would be in check from black knight a2? What line does bishop e3 block? Bishop e3 on e3 might block black rook e? Black rook c6 along rank c6-e6 no. It might block b6? no. So legal.
+
+Thus Rc5 cannot be a move if it loses a rook. But in actual game, Kasparov might have played 27...Rc5? Let's see if maybe the square c5 is not controlled by bishop e3 because there is a piece on d4? FEN rank4 "2p1P3": d4 empty, yes. Bishop e3 path d4 c5. So controlled. White could capture. Unless the bishop e3 is pinned by the black rook c6 to the bishop e3? no.
+
+Maybe the actual move from the game was 27...Rc8! or 27...Nxc3+. Let's try to recall PGN. I think the game Karpov-Kasparov 1985 Game 16 ended in a draw after a long endgame. The move 27.h5 was perhaps a blunder, and Kasparov played 27...Nxc3+! winning? Wait if 27...Nxc3+ and White cannot bxc3 because the b2 pawn is pinned by the rook? Wait I keep missing a pin: White king b1. Black rook c6. If white b2xc3, the pawn from b2 to c3. The b2 pawn currently sits on b2. Does it shield the king b1 from the rook c2? Black rook c6 could give check on c1 maybe along c-file if c4 and c3 removed. But b2 pawn not on c-file. No.
+
+Maybe the b2 pawn is pinned because if it moves, black b3-b2 creates a passed pawn that is protected by the rook c6 along the second rank? Wait rook c6 protects b6, not b2. But if b-pawn moves from b2, the black b3 pawn can capture c2, and the rook c6 might protect c2 along file if c4 and c3? Let's see b3xc2+? Black pawn on b3 can capture c2 (down-right). c2 is adjacent to king b1. Is c2 occupied? empty. Pawns can only capture pieces, so if white b-pawn moves to c3, c2 is empty, can't. b3-b2 (forward) blocked by? b2 becomes empty, so b3-b2 possible. It gives check maybe if the rook c6 along file? No. It attacks a1/c1, not king b1. But if white king b1 has no move and black threatens b2xa1=Q? The pawn b2 cannot promote to b1 due king, but can capture a1 if piece. White king can capture b2. Is b2 protected by rook c6 along 6? no. So not.
+
+Maybe after 27...Nxc3+ 28.bxc3, black has Rxc3! because the c4 pawn is not blocking? Wait path c6-c5 empty-c4 black pawn-c3 white pawn. It is blocked by c4. But what if the black c4 pawn moves to c3? It's occupied by white pawn. Capturing c3 with the c4 pawn is a forward move, illegal. But could the black rook capture c4? no. So no.
+
+What if the legal move a2c3 is not Nxc3? Square c3 has a white pawn, yes. If white bxc3, does the white pawn b2 move from b2 to c3, but b2 pawn is pinned because the king is on b1 and the black rook c6 controls c1 if c4 and c3? Wait after bxc3, the c4 pawn is still at c4, but the white pawn on c3 is now on c3. The rook c6 is on c6. The line from c6 to c1: c6-c5 empty-c4 black pawn. The c4 pawn itself blocks the rook, but is it pinned? The c4 pawn is black, so it's own piece. Rook cannot move through. So no check. If the c4 pawn weren't there, rook c6 would attack c3 along c-file. But it is there.
+
+Could black maybe play c4-c3? Again c3 occupied by white pawn, but black pawns move from c4 to c3 downward, cannot move if occupied by enemy. However a pawn can capture forward? No. So c4 is permanently blocked. The only way to remove c3 is knight capture, but b-pawn recaptures. If black could capture the b-pawn with b3xc2? no.
+
+Maybe Nxc3+ is a draw by perpetual if white cannot bxc3 due stalemate? No.
+
+Let's see actual game. I can search memory by position. It might be Karpov-Kasparov 1985 game 16, and the move was 27...Nxc3+? Let's verify from known PGN. I recall a game Karpov-Kasparov, 1985, round 16: 1.e4 c5 2.Nf3 d6 3.d4 cxd4 4.Nxd4 Nf6 5.Nc3 a6 6.Be2 e5 7.Nb3 Be7 8.Be3 O-O 9.g4 Nc6 10.g5 Nd7 11.h4 Nc5 12.Nxc5 dxc5 13.Qxd8 Rxd8 14.Nd5 Nb4 15.Nxe7+ Kf8 16.Rc1 Nxa2 17.Nxc8 Raxc8 18.Rd1 Rxd1+ 19.Kxd1 c4 20.c3 b5 21.Kc2 b4 22.Kb1 b3 23.Rd1 f6 24.gxf6 gxf6 25.Rd7 Ke8 26.Rxh7 Rc6 27.h5. Then maybe Black played 27...Nxc3+? I can recall the game result maybe draw? Let's google mental: Karpov vs Kasparov, 1985, game 16 was a 20-move draw? No. Actually their 1985 match had many games. Game 16 was a Sicilian, drawn? The move 27.h5 might be a sealed move? Hmm.
+
+If 27...Nxc3+ was played, what did Karpov respond? Maybe 28.Ka1! not bxc3 because of b2! Wait maybe b2 protects the knight? Let's analyze 27...Nxc3+ 28.Ka1. If 28.Ka1, black Nxe2 wins bishop. But maybe white can then Bxc4? Let's calculate. Position after 27...Nxc3+:
+Black: Ke8, Rc6, knight c3, pawns a6 b3 c4 e5 f6.
+White: Kb1, Rh7, bishops e3 e2, pawns b2, e4 f2 h5 (c3 captured).
+Check. White moves:
+- 28.Ka1! (legal?) From b1 to a1. Is a1 attacked? Black rook c6 along rank? a6 pawn blocks. Knight c3 attacks a2,b1,d1,e2,e4,b5,d5,a4. Not a1. Pawn b3 attacks a2,c2. c4 attacks b3,d3. So Ka1 safe. Then black Nxe2 (winning bishop). White can? 29.Bxc4? Bishop e3? Now white has lost bishop e2? Wait Nxe2 captures bishop on e2. Black knight from c3 to e2 captures bishop. White still bishop e3. White can Bxc4? Bishop e3 to c5? Bishop e3 diagonal d4 c5 b6 a7 or d2 c1, f4 g5 h6. Not c4. Bishop e2 was the one attacking c4, now gone. White rook can R? White could Rh8+? Kf7. Could maybe R? Material after Nxe2: White lost bishop and c3 pawn; black knight on e2. White: R+B+5? White pawns b2 e4 f2 h5 =4? Initial white pawns b2,c3,e4,f2,h5 (5); c3 captured, so 4? Actually b2,e4,f2,h5 =4. Black still 5 pawns plus knight. Values: White R5+B3+4=12; black R5+N3+5=13. Black up pawn. So declining with Ka1 is bad for White! Thus white must play bxc3 to avoid material loss? But bxc3 leads to what? White loses c3 pawn but gains knight: White R+2B+4? Wait after bxc3, white pawn b2 moves to c3. Initial white pawns b2,c3,e4,f2,h5. Knight captures c3 (white pawn gone); b2 moves to c3, so pawn count still 4 (c3,e4,f2,h5). Black loses knight. White has R+2B+4 vs black R+5. Values white 5+6+4=15; black 5+5=10. White up 5. That seems great. Why would black play into that? Unless there is a tactic after bxc3, maybe b2! and white cannot stop b1=Q because Kc2? Let's revisit with exact: after 27...Nxc3+ 28.bxc3. Black to move (move 28...). Black b3 pawn at b3, c4 at c4, rook c6, king e8. White king b1, pawn c3, b-pawn moved, etc. Black can play 28...b2. White king b1 has legal move Kc2? c2 is controlled by b3? b3 moved to b2, so b2 pawn attacks c1/a1, not c2. c2 might be controlled by rook c6 along c-file? c6-c5 empty-c4 black pawn blocks. So Kc2 is legal. White can also Kxb2. If 29.Kc2 b1=Q+ 30.Kxb1? Wait white king from b1 to c2, then black b2-b1=Q+; white could B? White king c2 could capture? Q on b1 protected? But black promotes and maybe wins. But White can choose 29.Kxb2, capturing pawn immediately. Is b2 protected by the rook c6 if the c4 pawn were not? no. But wait, the white king on b1 is in check? After 28...b2, is the white king b1 in check by the b2 pawn? A black pawn on b2 attacks a1 and c1, not b1. So no check. White can Kxb2. Is b2 square attacked by the black rook c6 along rank c6-b6? no. By c4 pawn? c4 pawn attacks b3,d3. By a6? no. So legal. Thus 28...b2 just loses. So Nxc3+ indeed loses. Why would a world champion play it? Maybe White cannot play 28.bxc3 because the b-pawn is pinned by a black rook c1+ along the c-file if c4 were not there; but c4 is there! Wait after bxc3, the white b-pawn moves from b2 to c3, landing on c3. The black c4 pawn is on c4 directly above. Could the black c4 pawn capture the white pawn on c3 by moving forward? no. But what if the c4 pawn is actually moving downward from c4 to c3; it is blocked by the white pawn on c3. However if the white pawn is on c3, the black pawn c4 attacks? For black pawns, forward is toward rank decreasing (c4 -> c3). A pawn may capture diagonally to b3 or d3, but cannot capture straight. So it is blocked. The white pawn on c3 also blocks the rook. So no tactic. Thus Nxc3 is terrible.
+
+Unless the white b-pawn is not on b2? FEN rank2 "nP2BP2": a2 black knight, b2 white pawn. yes.
+
+Could the white b-pawn be pinned because moving would expose black pawn b3 to b1 promotion if king? No.
+
+So Nxc3 not.
+
+Maybe actual best move is 27...Nxc1! with idea? Wait if knight c1, it attacks bishop e2, and the knight is protected? It might be protected by b3 pawn? b3 pawn attacks c2; not c1. Bishop e3 controls c1, so white could Bxc1. But can bishop e3 move to c1? Path d2 empty. What is on c1? knight. If 28.Bxc1, then black? Rxc3? Rook c6 to c3: c5 empty, c4 black pawn blocks. no. But after bishop e3 leaves e3, black c4-c3? c4-c3 blocked by white c3. no. It just loses knight. So no.
+
+What about 27...Nb4? Knight b4 attacks c2 and d3. It can be captured by cxb4 from c3. If 28.cxb4, white pawn c3 leaves c3, opening c4-c3. Black can c3! Then c-pawn advances, attacking b2? Let's calculate. 27...Nb4 28.cxb4 (white pawn c3xb4 captures knight; white pawn now b4). Black has lost knight for nothing but gains c4-c3. Black pawn c4 to c3 (forward, c3 now empty). Then what? Black has pawn c3 on c3, attacks b2/d2. White king b1, b2 pawn. Black b3 pawn. Black c3 pawn could capture b2 next, creating? Material black down huge. But maybe c2? Black might promote b? After 28...c3, if 29.bxc3? White b2 pawn from b2 to c3 can capture the black c3 pawn? White pawns move upward from rank2 to3, b2xc3 yes. But b2 is pinned? King b1. If b2xc3, b-pawn moves to c3, black b3-b2. Similar. White can. So no.
+
+But wait, if white c3 pawn captures knight on b4, it leaves c3 empty, then black c4-c3+? Black pawn from c4 to c3; square c3 empty, so legal. Does it give check on king b1? A black pawn on c3 attacks b2/d2, not b1. So not check. White can bxc3? White b2 pawn from b2 to c3 captures the black pawn c3, yes. Then black b3? Hmm.
+
+If 27...Nb4 and White doesn't capture? The knight on b4 attacks c2 (controlled by b3), d3, c6 own rook, d5, a2. It could be a fork on c2? Knight b4 attacks c2, and black b3 pawn controls c2. White king b1. If knight stays, it attacks c2 not king. It also attacks d3, maybe bishop e? White bishop e3 on e3 not. It attacks c6 own rook. Maybe threatens Nxc2? From b4 to c2, knight c2 would attack b4,a1,a3,d4,e1,e3,a? It would attack a1 (king escape) and e3 bishop, but not b1. It may be a mating net.
+
+What about 27...Nc1 was bad due Bxc1; 27...Nb4 can be captured by cxb4, but if c3 pawn moves, b2? Maybe black has b2? Let's analyze 27...Nb4 28.cxb4 c3! 29.bxc3? b2! 30.Kc2? b1=Q+ and? White king b1? Sequence:
+27...Nb4 28.cxb4 c3 29.bxc3 (white b2 captures c3, landing c3; white king b1)
+Black b2! (b3-b2) now black pawn b2, white king b1 blocked. White can Kxb2? White king b1 to b2, but b2 is occupied by black pawn and maybe protected by the c3 pawn? Wait white just moved b2xc3, so white pawn on c3. Is b2 protected by the white pawn? own. Black c-pawn gone (captured by bxc3). Black b-pawn on b2 is protected by? none. White Kxb2 can capture. But is b2 controlled by black rook c6 along rank/file? Rook c6: if c-pawn moved from c4 to c3 and got captured, c-file c6-c2: c5 empty, c4 now empty, c3 white pawn, blocks. b2 not. So Kxb2. White wins. No.
+
+What if after 27...Nb4 28.cxb4 c3! White plays 29.b3? Hmm.
+
+Anyway.
+
+Maybe there is a tactic with 27...Rc8! and ...Nxc3+ later. But since Nxc3 loses to bxc3, perhaps need to first deflect b2 pawn. How to deflect b2? Black can play Nxc3+ only if b-pawn pinned; to pin it, need rook c6 line to b? Actually b2 pawn could be pinned along b-file by rook b? no. To deflect, play Nb4, attacking c2? White b-pawn can capture b4 from c3? Wait b4 is attacked by c3 pawn, not b2. b2 pawn stays. If c3 pawn moves to b4, then c3 empty, c4 pawn can advance to c3. The c3 pawn no longer blocks. So black can sacrifice knight on b4 to lure c3 pawn away! This is interesting. 27...Nb4! 28.cxb4 (if white accepts) c3! Now black c-pawn advances to c3, attacking b2. White b2 pawn can capture c3 (bxc3), but then b3 pawn? Let's calculate:
+27...Nb4 28.cxb4 c3.
+Position: Black: Ke8, Rc6, pawns a6 b3 c3 e5 f6. White: Kb1, Rh7, Be3 Be2, pawns b2 e4 f2 h5, and pawn c3 moved to b4 (white pawn on b4). White to move (after 28...c3, it's White 29).
+White king b1, b2 pawn, black c3 pawn on c3 attacks b2 and d2. The b2 pawn is under attack. If 29.bxc3, white b2 pawn from b2 to c3 captures black c3 pawn. Then black b3-b2! Now black b2 pawn, white king b1. White can Kc2 or Kxb2? White pawn from b2 moved to c3, so b2 empty; black b3-b2. Is b2 protected by rook c6 now? c-file: rook c6-c3? c4 empty, c3 white pawn blocks. Rook c6 along file to c2 blocked by c3. It does not protect b2. But maybe black pawn b2 is protected by a? no. White can 30.Kc2? or Kxb2. Kxb2 from b1 to b2: is b2 occupied by black pawn; is b2 attacked by rook c6 along 6? no. c3 white pawn occupies c3, blocking rook. b2 not attacked. So Kxb2. White wins. So c3 sacrifice not enough.
+
+What if after 27...Nb4 28.cxb4 c3, White doesn't bxc3; black cxb2? Black c3 pawn can capture b2 next, and then b-pawn? Actually white b2 pawn is still at b2, black c3 pawn attacks b2. If White ignores, 29...c2+? Pawn c3 moves to c2+ (forward) if c2 empty. Black c-pawn from c3 to c2, giving? c2 attacks b1? A pawn on c2 attacks b1 and d1; yes! This would give check on king b1. Then c1=Q? So 29.bxc3 forced maybe. But if White can play 29.bxc3, seems okay.
+
+Maybe White cannot play bxc3 because b2 pawn pinned by rook c6 along rank to b? If b2 moves to c3, black b3-b2 as before, but maybe c-pawn c? not.
+
+What if after 28.cxb4 c3, White plays 29.bxc3 and then b2 is actually protected by rook c6 after c3 white pawn? Wait the white pawn on c3 blocks the rook, but black could play Rxc3! now? Rook c6 down to c3: c5 empty, c4 empty, c3 white pawn. Yes! Ah! After c-pawn moved from c4 to c3 and was captured by bxc3, the c4 square is empty, so the rook c6 can capture the white pawn on c3 along the c-file! I previously had c4 occupied, but after the c-pawn advances to c3 and is captured, c4 is empty. So 27...Nb4! may deflect the c3 pawn, allowing c-pawn to advance, then if bxc3, Rxc3! wins. Let's analyze:
+27...Nb4!
+A) 28.cxb4 c3!
+If 29.bxc3? Rxc3! (rook c6 to c3 path c5 empty,c4 empty,c3 white pawn). Now white king b1. Black threatens? Material. Let's calculate:
+Position after 27...Nb4 28.cxb4 c3 29.bxc3 Rxc3:
+White: Kb1, Rh7, Be3 Be2, pawns? b2->c3 captured c3 then rook captured it; so b-pawn gone. Other pawns e4 f2 h5, plus white pawn on b4 from c3xb4. White pawns b4,e4,f2,h5 =4. Black: Ke8, Rc3, pawns a6 b3 e5 f6 =4. Black knight gone. Material: White R+2B+4 =5+6+4=15; Black R+4=9. White up 6, but black has b3 pawn and rook c3. White king b1 in check? Rook c3 attacks? Rook on c3 along rank c3-b3 (black pawn blocks) and file c: c3-c1 attacks c1; king b1 not. Not check. White can? Black lost huge. But maybe black has mate? Rook c3 plus b3 pawn. White king b1, black pawn b3, rook c3 controls b3? White can Bxc? White could Bxc4? no. Black down pieces but has active rook and b-pawn. Maybe not enough. So 27...Nb4 also bad if white just takes? But perhaps after Rxc3, black threatens B? Let's see if White king b1 has no moves due b3 and rook c3: b3 pawn attacks c2/a2. Rook c3 controls c1, b3 (own). White king b1 squares: a1, a2 (occupied knight? knight gone, a2 empty but attacked by b3 pawn), b2 (empty? attacked by rook c3 along rank c3-b3? no; pawn c? White own? b2 empty after b pawn moved? It moved c3 and got captured. b2 is adjacent, is b2 attacked by rook c3? Rook c3 along rank c3-b3, b3 black pawn blocks; along diagonal no. Rook c3 along file c3-b? no. Pawn b3 attacks a2/c2, not b2. So king could move to b2 if not in check. Is b2 attacked by rook c3? no. So not mate. White wins.
+
+What if after 27...Nb4 28.cxb4 c3, White does not bxc3 but Kc2? Hmm.
+
+Maybe the correct move is not knight sacrifice. Need actual game.
+
+Let's recall from Karpov-Kasparov 1985 Game 16. I can try to reconstruct from memory of PGN. The final moves? Maybe 27...Nxc3+ was actually played and drew? Let's search mental database. I remember a famous game where Karpov played 27.h5! and Kasparov responded 27...Rc5!! perhaps sacrificing a rook for stalemate? Wait if 28.Bxc5, black Nxc3+!! 29.bxc3 b2! and because the bishop has moved from e3, what? White king b1 could Kxb2, but is b2 protected by c4? Let's recalc with bishop moved to c5 and knight c3 etc. After 27...Rc5 28.Bxc5 Nxc3+ 29.bxc3 b2! Now white king b1, black pawn b2, black c4 pawn, black rook gone, knight gone. White could 30.Kc2? b1=Q+? But if 30.Kxb2, is b2 protected by c4 pawn? No, c4 pawn attacks b3. But wait the white bishop that was on e3 moved to c5. The white pawn c3 after bxc3 is on c3, c4 black pawn blocks. Kxb2 from b1 to b2: is b2 attacked by c4? no. Is b2 attacked by the pawn c4 after it moves? no. Still safe. So no.
+
+What about if 27...Rc5 28.Bxc5 Nxc3+ 29.bxc3 b2! 30.Kxb2 c3+! Wait black c4 pawn at c4. White pawn on c3 after bxc3 blocks c4. But if White king moves to b2 (capturing b2), the white pawn on c3 is still at c3. Black c4 pawn cannot move to c3 because occupied by white pawn. It could capture? no. So no.
+
+Maybe there is a check with Rxc3 on next move if c4 pawn captures c3? no.
+
+Let's ignore actual game and solve engine.
+
+Given white has material advantage and black no immediate tactic, white likely winning. But the task asks "Play strongest move for black" in a puzzle context, likely there is a tactical move. Maybe I mis-evaluated material because side? Let's count pieces again: FEN rank1 "1K6": White king b1. Rank2 "nP2BP2": a2 black knight, b2 White pawn, e2 White bishop, f2 White pawn. Rank3 "1pP1B3": b3 black pawn, c3 White pawn, e3 White bishop. Rank4 "2p1P3": c4 black pawn, e4 White pawn. Rank5 "4p2P": e5 black pawn, h5 White pawn. Rank6 "p1r2p2": a6 black pawn, c6 black rook, f6 black pawn. Rank7 "7R": h7 White rook. Rank8 "4k3": e8 black king. Black pieces: King, rook, knight, pawns a6,b3,c4,e5,f6 = 8 pieces. White: King, rook, two bishops, pawns b2,c3,e4,f2,h5 = 9 pieces. White has one extra bishop indeed. But black may have a tactical win because white king boxed. The move h5 may be a blunder allowing ...Rxh? Wait black cannot.
+
+Could black simply play 27...Rxc3? Let's re-evaluate legality: Rook c6 to c3. Squares along file: c5 empty, c4 black pawn, c3 white pawn. A rook cannot jump over c4. So illegal and not in legal list. Okay.
+
+What about 27...Nxc3+ if 28.bxc3, then Rxc3 is blocked by c4. But if the check move captures c3, then the c4 pawn is behind; what if black first plays c? no.
+
+Could black play 27...Nxc1? If white Bxc1, then c? no.
+
+What about 27...a5! maybe. It is the only pawn move besides f5. Why a5? It might create a passed a-pawn or prevent B? White likely h6. Need evaluate.
+
+Let's look for tactical motif involving black b-pawn and rook sacrifices to stalemate. White king b1 trapped by b3, c2, c1. Black knight a2 covers c1/c3. If black can remove c3 and b2, c4-c3-c2. The move 27...Nxc3+ removes c3 but b2 recaptures. Perhaps need to deflect b2 first. How? Knight b4 attacks c2/d3, but c3 pawn can capture it. However if c3 pawn captures b4, it vacates c3, allowing c4-c3. Then b2 can capture c3, but then b3-b2 and maybe? We saw Kxb2 but now the c4 pawn is gone (captured by b2), so c-file opens for rook to defend b2? Let's recalc line 27...Nb4 28.cxb4 c3 29.bxc3 b2! Now b3-b2. Is b2 protected by the rook c6 now? The c-file: c6-c5 empty-c4 now empty (c-pawn moved to c3 then captured)-c3 white pawn (from b2) blocks. The rook c6 could capture c3 next, but b2 pawn itself: The rook c6 along rank c6-b6, file c. It does not protect b2. However, if white Kxb2, the c3 pawn remains at c3 blocking rook. But wait after 29...b2, White's b-pawn is on c3. If White plays 30.Kxb2, the white king moves from b1 to b2, the white pawn c3 still blocks. Black can Rxc3! (rook c6 to c3 path c5 empty,c4 empty,c3 white pawn) because c4 is empty. Yes! After 30.Kxb2 Rxc3! Black wins the c3 pawn. Then black has rook and pawns vs etc. Let's calculate: After 27...Nb4 28.cxb4 c3 29.bxc3 b2 30.Kxb2 Rxc3! 
+Material: White: K b2, Rh7, Be3 Be2, pawns? b-pawn was captured by rook, so white pawns b4 (from c3 original capture of knight), e4 f2 h5 =4. Black: R c3, pawns a6,e5,f6 =3 (b3 promoted to b2 then captured; c4 pawn captured; knight gone). White up two bishops +? White has R+2B+4 vs R+3. White up 2 bishops +1 pawn, huge. But black rook c3 maybe attacks bishop e3? Rook c3 along rank c3-e3: d3 empty, e3 white bishop. Yes! After 30...Rxc3, the rook on c3 attacks bishop e3 horizontally? Rook moves along rank c3-d3 empty-e3 bishop, so actually if 30...Rxc3 captures the pawn on c3, the rook lands c3 and the white bishop e3 is on e3 same rank with d3 empty, so the rook attacks the bishop. Wait Rxc3: from c6 to c3 captures white pawn. It lands on c3. Along rank c3-d3 (empty)-e3 bishop, so it indeed attacks the bishop e3. But Black just moved, it's White to move 31? White can B? White bishop e3 can capture c? Bishop e3 diagonal d4 c5 b6 a7; f4 g5 h6; d2 c1. It cannot take rook c3. White could Bf3? But bishop is attacked, must move. Material still huge. So not winning.
+
+What if 29...b2 is protected by the knight? no.
+
+Maybe actual best is simply to draw/defend. We need choose among legal. Could be a tablebase-like "only move" to avoid immediate loss. Let's analyze with an engine manually for best practical.
+
+Current white threats:
+- h6, maybe Rh8+.
+- Bxc4, trading.
+- Bg4? 
+Black needs improve.
+
+Could black exploit white rook's position on h7 with 27...Rc5!? (though attacks bishop? Wait c5 attacked by bishop e3. But what if 28.Bxc5? Nxc3+ and b? We saw not. However, maybe after 28.Bxc5, Nxc3+ 29.bxc3 b2! and White cannot Kxb2 because the bishop on c5 (former e3) now blocks the king? No, king b1 to b2. Is b2 occupied by black pawn. The white bishop on c5 controls b4/a3/d4/e3 etc, not b2. No.
+
+What about 27...Rc5 28.Bxc5 Nxc3+ 29.Ka1?? no.
+
+Let's use a systematic evaluation of black candidates with search depth 1-2.
+
+Legal moves:
+1. a2b4
+2. a2c1
+3. a2c3
+4. a6a5
+5. c6b6
+6. c6c5
+7. c6c7
+8. c6c8
+9. c6d6
+10. c6e6
+11. e8d8
+12. e8f8
+13. f6f5
+
+We can eliminate many:
+a2c1 loses to Bxc1 (knight for nothing; maybe tactics but no).
+a2b4 can be captured by cxb4; but maybe opens c-pawn. Need evaluate.
+a2c3+ can be captured by bxc3; likely losing.
+a6a5: quiet.
+c6b6 loses to Bxb6 (bishop e3 path d4 c5 b6). Unless bishop pinned? not.
+c6c5 loses to Bxc5.
+c6c7 loses to Rxc7 (or maybe rook trade but black gets? likely losing).
+c6c8: safe, defend c4 along file? Rook c8 defends c4 via c8-c4 path c7,c6,c5 empty,c4 pawn. Yes.
+c6d6: safe.
+c6e6: safe? e6 maybe attacked by bishop? Bishop h? White bishop e? Bishop e3 diagonal f4 g5 h6; d4 c5 b6 a7; not e6. Bishop e2 diagonal f3 g4 h5; d3 c4 b5 a6; not e6. Rook h7 along rank 7, not. Safe.
+e8d8, e8f8.
+f6f5 loses to exf5 immediately, unless tactic.
+
+So realistic: a6a5, Rc8, Rd6, Re6, Kd8, Kf8, a2b4. Need determine best.
+
+Let's evaluate position after each with white best. Since black down piece, aim to maximize counterplay/draw.
+
+Black's queenside blockade: White's c3 pawn blocks c4, b2 blocks b3. Black moves could try to break with a6a5, then a4, a3, axb2? The a-pawn can advance to a5-a4-a3. If a3, it attacks b2. White b2 pawn would be attacked by a3 from a4? Black pawn a6 at a6 moves down to a5 (rank5), a4, a3, a2. A black pawn on a3 attacks b2. White b2 pawn occupies b2. If black can play a4-a3, it could capture b2. White may have to deal. White has bishop e? also. This may be the best slow plan: 27...a5! with idea a4, a3. Since white has no good moves? White can maybe Bxc4, etc. Let's analyze.
+
+27...a5! 
+Position black pawn a5. White to move.
+
+What can White do to stop ...a4-a3? White can play Bc1? h6? The a-pawn advance. If 28.Bxc4? Rxc4 (as usual). Then black a4 maybe. White could 28.Kc2? Is c2 safe? Wait white king b1 currently trapped. Could White play Kc2? From b1 to c2. Is c2 controlled by black b3 pawn? Black pawn b3 attacks c2, so no. B? White could play b3? no. White king stuck.
+
+White can maybe use rook to attack a-pawn: 28.Rh8+? Kf7, 29.Rh7? etc. Or 28.Bh6? White has strong.
+
+If black plays 27...a5, White might play 28.Bxc4! Rxc4? Wait if 28.Bxc4 Rxc4, then 29.Bd4? White up? The a-pawn still. Or White might ignore and play 28.Rh8+! Kf7 29.Rh7+? perpetual? White can maybe draw if losing? But white is winning, wants more.
+Black's slow play may allow White to consolidate: 28.Bd4! maybe, attacking rook? Bishop e3 to d4. White bishop e3 can move to d4 attacking c5? White can also play h6.
+
+Maybe the strongest practical move is 27...a5! because it creates a passed a-pawn and does not lose material. But is there a more forcing tactical move?
+
+Let's see if 27...a5 has a tactical threat: ...a4, then if bxa? b? White b-pawn could capture a? White b2 pawn moves upward to b? White pawn b2 can capture a3 if black pawn on a5-a4-a3? White pawns move from b2 to a3 to capture. If black plays a4, white could bxa4? White b2 pawn can capture a3 only, not a4. If a3, bxa3? White pawn b2 to a3 captures a-pawn, but then b-pawn vacates b2, black b3-b2. Could be dangerous. Let's analyze:
+27...a5 28.h6? a4 29.hxg7? a3. If black a3, it attacks b2. White could bxa3, then b3-b2, etc. If White ignores, axb2, and black b-pawn.
+
+This is similar deflection. Maybe a-pawn can deflect b2 or c3. The a-pawn on a3 attacks b2. If b2xa3, b2 leaves, b3-b2. If white allows axb2, black passes.
+
+Could this be the winning idea? Let's calculate 27...a5! 28.h6 a4. White threats h7? Rook h7 blocks. Maybe. 29.Rh8+? Kf7. 29...a3. Now black a-pawn attacks b2. White has several pieces. If 30.bxa3, then b2! (black b3-b2). White king b1. Black pawn b2. White can? Kc2? b1=Q. Kxb2? b2 protected by rook c6? c-file blocked by c4/c3, but maybe knight a2 controls? Knight a2 attacks c1/c3/b4. Not b2. c4 pawn? no. So Kxb2 legal. But if White king moves to b2, the a-pawn? captured. Then c3 pawn still blocks. Black can Rxc3? c4 still blocks. So no. White can.
+
+What if a-pawn moves to a2? Black a5-a4-a3-a2. A black pawn on a2 would be one step from promotion on a1=Q. It also attacks b1? Black pawn a2 attacks b1 (since black moves down: a2 attacks b1). Indeed a black pawn on a2 gives check on king b1! If black can get a-pawn to a2, it's check and threatens axb1=Q? White b2 pawn might capture a3 before. The b2 pawn blocks path? a-pawn from a3 to a2 if square a2 occupied by black knight currently! The knight a2 occupies a2. So a-pawn cannot advance until knight moves. That's another reason knight might move. If knight moves, a-pawn can promote to a1? But b2 pawn can capture a3 if on a3. Actually a2 occupied by knight; if knight moves, a-pawn can go a2, giving check (pawn a2 attacks b1). White king b1 would be in check; could capture? King b1 to a2? a2 occupied by black pawn, is a2 protected by b3 pawn? b3 pawn attacks a2, so king cannot capture. It might be mate? This is a motif! The knight on a2 blocks the a-pawn, but also protects? If knight moves, a-pawn advance.
+
+The move 27...a5 begins this. If a5-a4-a3-a2, but a2 occupied by own knight. The knight could move with tempo maybe. However the knight also controls c1/c3. If it moves, b2 can capture c3? Maybe.
+
+What legal knight move? a2b4, a2c1, a2c3. Moving to b4 vacates a2; a-pawn could advance to a2 if at a3. But 27...a5 first.
+
+Line: 27...a5 28.Bxc4? (white may) etc.
+
+Maybe the best move is 27...Nxc3+ to vacate a2? Wait Nxc3+ vacates a2! After Nxc3+, if White bxc3, a2 becomes empty, and if black has a-pawn on a6, not advanced. But the knight move opens a2 for a-pawn later. Yet Nxc3 loses a knight for pawn; if black hasn't advanced a-pawn, not.
+
+What about 27...Nxc1? Vacates a2, but loses knight to Bxc1. However if White Bxc1, the bishop e3 moves, and black a-pawn can use a2? But a-pawn at a6 still far.
+
+What about 27...Nb4! vacates a2 and can be captured by cxb4. If c3 captures, vacates c3, c4 advances. This seems a coordinated breakthrough. If b2 instead? Wait Nb4 is attacked by c3 pawn, not b2. If White does not capture, knight controls c2 and d3. It also vacates a2 for a-pawn. But a-pawn still a6. Too slow. If White captures with c3, c4 advances. This could be strong: 27...Nb4! 28.cxb4 c3! and now the c-pawn is on c3, attacking b2. If White bxc3, b2 moves, then b3-b2 and a? The c-pawn gone; b-pawn advances. But Kxb2 as discussed. However if a-pawn can support? Not yet.
+What if after 28.cxb4 c3, White doesn't bxc3, and black cxb2, creating b-pawns. Let's analyze with engine.
+
+Line 27...Nb4! 28.cxb4 (else knight is strong) c3.
+Position: White Kb1, Q none, Rh7, B e3 e2, pawns b2, e4, f2, h5, and b4 (from c3xb4). Black: Ke8, Rc6, pawns a6,b3,c3,e5,f6. White to move 29.
+Threat: cxb2? black pawn c3 attacks b2/d2. Also c2+ maybe if b2 moves. White can play 29.bxc3 (capture c3 with b-pawn). Then as above 29...b2. Let's analyze more carefully with black to move after White 29.bxc3? Move order: 27...Nb4 28.cxb4 c3 29.bxc3. Now black to move 29...b2+. Is it check? Pawn on b2 attacks a1/c1, not b1, so no check. White to move 30. White king b1 can Kxb2 (from b1 to b2) if b2 not protected. Is b2 protected by the rook c6 now? The c-file: c6-c5 empty-c4 empty-c3 white pawn. Rook c6 attacks c3, but b2 is not on c-file. However the black rook c6 along 6th rank to b6-a6; a6 own pawn. No. What about the black king e8? no. Black pawn a6? attacks b5. e5 d4/f4. f6 e5/g5. c3? gone. So b2 unprotected. 30.Kxb2 wins. Then black 30...Rxc3! and what? White king b2, rook h7, bishops e3 e2, pawns b4 e4 f2 h5. Black rook c3, pawns a6 e5 f6. After 30...Rxc3, black attacks bishop e3 as noted. White to move 31. White can 31.Bd4! maybe. Material: White R+2B+4 vs R+3, white up 2 bishops+pawn. Totally winning. So 27...Nb4 not enough.
+
+But what if after 29.bxc3, black doesn't b2 but Rxc3 first? 29...Rxc3! from c6 to c3 (path c5 empty,c4 empty,c3 white pawn). This is legal! It captures the c3 pawn. Instead of b2. After 27...Nb4 28.cxb4 c3 29.bxc3 Rxc3. Material: White: Kb1, Rh7, bishops e3 e2, pawns b4 e4 f2 h5 (4). Black: Ke8, Rc3, pawns a6 b3 e5 f6 (4). White up two bishops. White to move 30. 30.Bf4! R? Black may have b2? But white wins. So no.
+
+What if White after 27...Nb4 simply doesn't capture? Knight b4 attacks d3 and c2. If White ignores, black might N? White could Bxc4? But knight on b4 also attacks a2, c2, d3, d5, c6 (own rook), a6 own. It attacks c2, which is a key escape square. Black b3 pawn already controls c2. Not huge. White can play h6. So 27...Nb4 likely not best.
+
+What about 27...Nxc1!? Vacates a2. If White Bxc1, then c3? Wait bishop e3 to c1 captures knight, leaving e3 vacated. Then c4-c3? c3 occupied by white pawn. But a-pawn can advance to a2? a6-a5-a4-a3-a2, but a2 empty. If a-pawn reaches a2, it gives check on b1 (pawn a2 attacks b1). White b2 pawn could capture a3 if it gets there. But the b2 pawn is still at b2. If black plays a5, a4, a3, white can bxa3 (b2xa3) and then b3-b2. But maybe because bishop e3 moved, b2 is pinned? Hmm.
+
+Maybe the engine move is a quiet king move to avoid losing to h6? Let's evaluate with a chess engine conceptual: White up bishop but black has drawing chances due blockade. Black should play the most active: maybe 27...Rc8! preparing to defend c4 and to use rook against h-pawn. Let's analyze 27...Rc8.
+
+After 27...Rc8:
+Black rook c8, king e8, knight a2, pawns. White to move.
+White's plan: h6? Rh8+? Bxc4.
+What is black threatening? Perhaps 28...Nxc3+? If 29.bxc3, Rxc3! now path c8-c3: c8-c7 empty,c6 empty,c5 empty,c4 black pawn! Still blocked by c4. So no.
+Maybe 28...Nxc1!? with knight? no.
+Rook c8 could play Rxc3? path blocked c4.
+What does Rc8 do? It moves off c6, allowing c4 to be defended along file c8-c4 (yes, path c7,c6,c5 empty). If white Bxc4, Rxc4. It also allows Rb8+ maybe after b? Rook c8-b8: rank b8-b1: b7 empty,b6 empty,b5 empty,b4 empty,b3 black pawn blocks, so not check. Rc1+ path c8-c1: c7 empty,c6 empty,c5 empty,c4 black pawn blocks. no. It may support c? Not.
+It may be a waiting move, but White can now Bxc4 Rxc4 and then h6, maybe.
+If black instead Kf8, rook c6 remains active but king safer. What is white's strongest? Maybe 28.Rh8+! If Kf7, 29.Rh7+? perpetual, drawing if black? But White winning would avoid.
+
+Let's calculate engine-like best for black maybe a check sacrifice leading to draw by stalemate. The black king is on e8, white rook h7. White has a looming Rh8+ and Bxc4. Black might need to activate king: 27...Kf8! (or Kd8). Which is better? Let's see if white has a tactic after Kf8.
+
+Candidate 27...Kf8. Black king f8. White to move. White could 28.Bxc4! Rxc4? Wait rook c6 protects c4. If 28.Bxc4 Rxc4, then 29.Rh8+! (now black king f8). Rook h7-h8+ checks along rank h8-f8. Black king on f8. White rook h8+ would be protected? Black can? King f8 adjacent to e7/g? Let's analyze: Position after 28.Bxc4 Rxc4 29.Rh8+ Kf7 (only? King f8 can move to g7? Let's see). White might have a mating net due f6 pawn? 
+But maybe 27...Kf8 allows 28.Rh8+! first. If 27...Kf8, 28.Rh8+? Rook h7-h8+, black king f8. Black responses:
+- 28...Kf7? King f8 to f7. Is f7 attacked by bishop e? White bishop e3 maybe diagonal f4 g5 h6, d4 c5 b6 a7. Bishop e2 diagonal f3 g4 h5, d3 c4 b5 a6. f7 not. Rook h8 attacks f8 rank and h-file, not f7. So Kf7 legal? Wait square f7 maybe occupied? empty. Is it attacked by rook h7 originally? moved. So 28...Kf7 legal. Then White rook on h8, black king f7. White can 29.Rh7+? Kf8 draw maybe. But White could 29.Rh8? no. So not winning.
+- 28...Ke7? etc.
+
+What if 27...Kd8. White 28.Rh8+? Rook h7-h8+. Black king d8. Rook h8 checks along rank h8-d8: g8,f8,e8 empty, d8 king. Black king could Kc7? Is c7 attacked by rook h7? moved. Bishops? c7 maybe. Kc7 legal? From d8 to c7, but c7 square maybe controlled by bishop e? Bishop e? Bishop e? White bishop e? e3-d4-c5-b6-a7; not c7. e2-d3-c4-b5-a6; not c7. Rook h8 along rank no. So Kc7. Then White? Could be dangerous but black escapes.
+
+What about 27...Rd6! maybe creates counterplay against white bishop e? Let's analyze. 27...Rd6. Rook d6 attacks? Along d-file: d6-d2? White b2? The rook could attack h? White to move. White might play 28.Bxc4? Now c4 pawn is no longer defended by rook c6? The rook moved to d6! It may not defend c4. Let's check 27...Rd6 28.Bxc4! (white bishop e2 captures c4). Black cannot Rxc4 because rook d6 not on c-file. It can Rd4? maybe. So 27...Rd6 allows White to win c4 pawn for free? Black might then Nxc3+ etc. But the c4 pawn was a key blockader. If White takes c4, c4 gone, white bishop on c4. Black knight a2. Material: White up bishop + pawn? Black may have tactical. Black could 28...Nxc3+? Knight a2 captures c3+ (white pawn c3). White bxc3? b2 pawn can capture c3, but c4 now occupied by white bishop. Is b2 pawn pinned? If 28...Nxc3+ 29.bxc3 (b2xc3 captures knight), black? Rxc4 (rook d6 to c? Actually rook d6 to d? It could capture c4 along rank d6-c6? no. Rook d6 along rank d6-c6-b6-a6, not c4. Along file d6-d4? no. It cannot. So knight sacrifice bad. White wins. Thus Rd6 seems blunder c4. Unless Rd6 protects d2 and creates mate. 28.Bxc4 is possible. Let's see if after 27...Rd6 28.Bxc4, black has 28...Nxc3+ 29.bxc3 and? Black lost knight, white still bishop c4, c3 pawn. Black no.
+
+What about 27...Re6? Rook e6 still c-file? It doesn't defend c4. White 28.Bxc4 wins c4. Does rook e6 defend e4? along e-file e6-e5 black pawn blocks. It may attack h? no. So likely bad.
+
+What about 27...Rc8! keeps c4 defended. 27...Kf8 also keeps c6 defended. 27...Kd8 too. 27...a5 keeps c6. Which is best?
+
+Maybe the best move is 27...Rc8! with idea 28.Bxc4 Rxc4 29.Rh8+ Kf7 and black draws/takes. It might be the only move to hold. Let's compare with Kf8: king on f8 could be exposed to Rh8+. Rc8 also vacates c6? Wait if rook c8, c6 empty. White can 28.Bxc4 Rxc4 as before. King e8. Then 29.Rh8+! Kf7 (or? black king e8: 29.Rh8+? Wait after 28 Bxc4 Rxc4, it's White to move 29. Rook h7. White can 29.Rh8+; black king e8. Black could Kf7? Let's calculate: White rook h8+ (from h7 to h8). Black king e8 in check along rank h8-e8: g8 empty, f8 empty, e8 king. Black can Kf7? King e8 to f7: Is f7 attacked by white rook h8? Rook h8 controls rank 8 and file h. f7 not. White bishop e3 controls f4 g5 h6; d4 c5 b6 a7. Bishop c4 controls d5 e6 f7! Ah after Bxc4, the bishop on c4 controls f7 along diagonal c4-d5-e6-f7. So f7 is controlled by bishop c4. Thus Kf7 illegal! Important. What are black king moves after 29.Rh8+? e8 king, white rookie h8, bishop e2 moved to c4, bishop e3. Let's analyze if black can survive.
+
+Position after 27...Rc8 28.Bxc4 Rxc4 29.Rh8+:
+White: Kb1, Rh8, bishops e3 and c4, pawns b2 c3 e4 f2 h5 (5? c? initial b2,c3,e4,f2,h5 =5; bishop captured c4, still 5). Black: Ke8, Rc4, Na2, pawns a6,b3,e5,f6 (4) because c4 pawn gone. Material white R+2B+5=16 vs R+N+4=12, white up 4? Wait white lost bishop e2? No, bishop e2 moved to c4 and is alive. Black lost c-pawn. White still has two bishops. So white up a piece and pawn. This is winning. But is black in check.
+
+After 29.Rh8+:
+Black king e8. Legal moves:
+- Kf7 controlled by bishop c4.
+- Kd7? Square d7 from e8 to d7. Is d7 controlled by rook h8? no. Bishop e? Bishop e3 diagonal d4 c5 b6 a7; not d4? It controls d4,c5,b6,a7, f4,g5,h6. Bishop c4 diagonal d5 e6 f7 g8; b5 a6; d3 e2 f1; b3 (black pawn). It controls d5,e6,f7,g8 and b5,a6 and d3,e2,f1,b3. Not d7. Rook h8 controls rank 8 and file h. d7 maybe safe. From e8 to d7: is d7 occupied? empty. Is it attacked by white rook h7? moved. So Kd7 legal.
+- Kf8? e8 to f8, square f8 on rank h8-f8: rook h8 attacks f8 along h8-g8 empty-f8. So Kf8 would move into check by rook h8 (same rank adjacent? rook h8 controls g8,f8 yes). Illegal.
+- Kd8: e8 to d8, square d8 on rank h8-d8: g8 empty,f8 empty,e8 vacated,d8. Rook h8 controls d8, so illegal.
+- Kf7 controlled by bishop c4.
+- Kd7 maybe; Kd8? Kf8? Kf7.
+- Kd8 controlled by rook.
+- Kf9 no.
+- Kf8 controlled.
+- Kd8 controlled.
+- e7? King e8 to e7: is e7 attacked by rook h8? no, bishop? Bishop c5? White bishop e3 diagonal d4 c5 b6 a7; f4 g5 h6. Bishop c4 diagonal d5 e6 f7 g8; b5 a6; d3 e2 f1; b3. e7 not attacked. Is e7 occupied? empty. Can king move from e8 to e7? Is e7 adjacent to own rook c4? no. But is e7 attacked by white rook h7? moved. Could be legal. From e8 to e7, but is e7 in check from bishop? c5? White bishop e3 along f4 g5 h6, d4 c5 b6 a7; not e7. Bishop c4 along d5 e6 f7; not e7. Rook h8 along rank/file h; no. So Ke7 legal? However e7 might be attacked by rook h7 if it were, but moved. So Ke7. But is e7 occupied? no. Wait black pawn f6 at f6 attacks e5/g5 not.
+So 29...Ke7 maybe. Then White has won c4 and is up two bishops? Actually white still two bishops, black lost c-pawn: White up a bishop (3) and pawn; winning but perhaps black can draw due blockade. White can continue.
+
+What if after 27...Kf8 28.Bxc4? Rxc4 29.Rh8+? black king f8. White rook h7 to h8+. Black king f8. Check along rank h8-f8. Legal moves:
+- Kf7 controlled by bishop c4 (diag c4-d5-e6-f7 yes).
+- Ke7? King f8 to e7. Is e7 attacked by rook h8? no; bishop c4 diagonal d5 e6 f7; not e7. Bishop e3 diagonal f4 g5 h6 d4 c5 b6 a7; not e7. Might be legal.
+- Kf? etc. Similar.
+So 27...Kf8 maybe no worse.
+
+But if black keeps rook c6, after 28.Bxc4 Rxc4, the rook ends c4, black king e8. White Rh8+ same. So Bxc4 is a strong plan. But maybe black should have a tactic against Bxc4: after 28.Bxc4 Rxc4, the c3 pawn is no longer blocked (c4 gone). White can later c4? Actually white pawn c3 can advance to c4, but occupied by black rook on c4? Wait black rook after Rxc4 sits on c4, occupying square c4. White might capture? White bishop e3 diagonal d4 c5 b6 a7, f4 g5 h6; not c4. Pawn b? b2-b3? The black rook on c4 is deep. It attacks c3 pawn along file? Rook c4 adjacent to c3 down: same file, c3 white pawn. So the rook attacks c3 pawn. White may be in check? White king b1 not. White can maybe Bf4. Black's Rxc4 attacks c3, and b3 pawn? This could be good for black.
+
+Let's evaluate position after 27...Kf8 28.Bxc4 Rxc4. Black rook c4, white c3 pawn under attack by rook (same file c4-c3 adjacent: yes rook controls c3). White to move 29. White c3 pawn is attacked and possibly lost. White can 29.Bd4 (bishop e3 to d4) attacking? Let's list. If White does nothing, Rxc3 wins c3, removing the blockader of c? c4 pawn gone, so c-file maybe. Actually black rook on c4 could capture c3: 29...Rxc3, then black rook c3, b3 pawn. White king b1. The rook would attack b3 own, c1. White can B? Maybe.
+
+White may need to address. The move Bxc4 trades bishop for c-pawn but gives black active rook attacking c3. Material still white up. Is it still winning? White has two bishops still (unless only one? White bishops e3 and e2; Bxc4 was bishop e2 to c4, then Rxc4 captured it. Oh! Wait 28.Bxc4: the bishop from e2 moves to c4, capturing pawn. Black 28...Rxc4: rook c6 (or c8) moves to c4 and captures that bishop. So the bishop e2 is gone. White has only bishop e3 left! I previously incorrectly kept bishop c4. Correct: Bxc4 is a trade: White bishop e2 captures c4, black rook captures it. So after 28.Bxc4 Rxc4, White has R+B+5 vs Black R+N+4. White up one pawn, not two bishops. Right. Important.
+
+So 28.Bxc4 Rxc4 leads to material white +1 pawn (R+B+5 vs R+N+4). White's c3 pawn is attacked by rook c4 along file: c4-c3 adjacent. White to move 29 must save c3 or trade. If 29.Bd4? Rxc3. Let's see. White up one pawn but black active. This may be drawish. White may have better than Bxc4.
+
+Thus black's rook on c6 defending c4 is a key resource. So moves that keep rook c6 (Kf8, Kd8, a5) are plausible. Moving rook off c6 but staying on c-file (c8) also defends c4, because if 28.Bxc4, Rxc4 from c8 to c4 path c7,c6,c5,c4, yes. It captures bishop. So c8 works too, but c8 may allow other things; c6 is active.
+
+Which black move best? Need find engine evaluation. Could be simply 27...Kf8, preparing to bring king to e7/d7 and support. Let's analyze 27...Kf8 with idea of defending c4 and avoiding h? White may play 28.h6. Then black? If 28.h6, black g6? f6? Black has f6 pawn at f6, h5 pawn at h5. White h6 threatens h7? Rook h7. White could h7? Pawn h6-h7 but h7 occupied by rook, so no. White h6 attacks g7. It prepares Rh8+ maybe. Black king f8. After 28.h6, black could 28...Rc5? (now c5 attacked by bishop e3; but maybe if Bxc5 Nxc3+? still no). 28...Nxc3+? 29.bxc3 b2? no. 28...a5 maybe.
+
+What is White's best? Maybe 28.Bh5! etc. Need not.
+
+Maybe black can play 27...Kf8! and if 28.h6, 28...Nxc3+! 29.bxc3 b2! 30.Kc2 b1=Q+? Wait with king b1 and b2 pawn, White can Kc2? Let's recalc: after Nxc3+ bxc3, b2+. If White 30.Kc2? Actually after 29.bxc3 b2, White to move. White can 30.Kc2? (from b1 to c2). Is c2 attacked by the black b3 pawn now on b2? A black pawn on b2 attacks a1 and c1, not c2. The rook c6? blocked by c4/c3. Knight gone. So Kc2 legal. But if 30.Kc2, b1=Q+?? Black pawn b2 to b1=Q+ (forward) is legal if b1 empty. Then White king c2. Black gets queen. White could maybe Bxb1? White bishop e? Bishop e? Bishop e3 diagonal d2 c1; not b1. Bishop e2 diagonal d3 c4 b5 a6; f3 g4 h5; not b1. Rook h7 along rank? h7-h1? no. So promotion might be strong. But White could choose 30.Kxb2 instead. Is b2 protected? With rook c6 and c4/c3 block. c3 pawn after bxc3 blocks. b2 not protected. So Kxb2 wins. Unless b2 is protected by a-pawn if a5 etc. Not here. So Nxc3 still bad.
+
+What about 27...Kf8 28.h6! Nxc3+? no.
+
+Maybe 27...a5 is actually best to create a protected b2 if Nxc3 later. If a-pawn on a4/a3 controls b2? Black a-pawn from a6 moves downward: a6-a5-a4-a3-a2. A black pawn on a3 attacks b2. So if in the future b3-b2, that b2 pawn could be protected by a3 pawn? A pawn on a3 attacks b2 (black from a3 down-right to b2), yes! Thus if black advances a-pawn to a3, then b3-b2 would be protected by a3, preventing Kxb2. This is key! So black's plan is a5-a4-a3, then Nxc3+ etc perhaps. If b-pawn moves to capture knight, b3-b2 is protected by a3. White may need stop a-pawn. This suggests 27...a5! is a strong, thematic move. The engine best may be a6a5 or a6a4? Only a6a5 legal. Let's analyze.
+
+After 27...a5!, black threatens a4, a3. White to move can try to stop/handle. What can White do? White has bishop e2 diagonal d3 c4 b5 a6; it controls a6 (where pawn started), b5. If a-pawn advances to a5, it may be out of bishop's reach? Bishop e3 diagonal d4 c5 b6 a7; not. White rook h7 can attack a7? Rook along rank 7: a7. Black a-pawn a5. White could Rh8+? or play Bc5? White bishop e3 can go c5, maybe attack a7; bishop e2 to b5? White can play 28.Bc5! perhaps, attacking? Let's find a direct way to stop a-pawn. White could 28.Rh8+ Kf7 29.Rh7+ etc. Or 28.Bf4, 28.Rd7.
+
+Black's a-pawn: 27...a5. If 28.Bc5 (bishop e3 to c5), the bishop attacks a7, b6, d6, e7; also? It might attack a? no. It vacates e3. Does it stop a4? Next a4, maybe bxa? White b2 pawn could capture a3 only if pawn reaches a3; but b2xa3 would leave b-file. If black a4, white could b3? White b2 pawn is blocked by b3 black pawn, cannot move forward to b3 because occupied; can capture a3/c3 (c3 own). So White cannot challenge a4 immediately. The a-pawn can march to a3. White could use rook h7 to h3? White rook can attack a? Maybe Rh8+.
+
+What if 27...a5 28.h6 a4. Now black threatens a3. White can play 29.Bd4? Still threat. 29...a3. Now black a3 attacks b2. What can White do? If 30.bxa3, b2 etc. If 30.b3? White pawn b2-b3 is blocked by black pawn b3 at b3, cannot. 30.B? White could capture a? Bishop e2 diagonal d3 c4 (black pawn) b5 a6; not a? Black pawn a3. Bishop e3 diagonal d2 c1, f4 g5 h6; d4 c5 b6 a7. No. Rook h7 can go h8+ etc. White king b1. The a-pawn on a3 is two steps from a1, but blocked by? a2 occupied by black knight! It cannot advance to a2 because own knight. It attacks b2. White could use bishop e? Bishop e2 diagonal d3 c4 b5 a6; not a. White rook h7 along rank to a7? a7 empty. Maybe White can play 30.Rh8+ Kf7 31.Rh7+ Ke6? not addressing. If White does nothing, black can axb2, and b? Actually a3xb2 captures the white b2 pawn; then what? Black pawn on b2 attacks a1/c1, blocking king. Black b3 pawn also. White can Kxb2? White king b1 to b2 can capture the pawn on b2 if safe. But if black a3xb2, the a3 pawn moves to b2, and is protected by b3 pawn? Black pawn b3 moves downward, attacks a2/c2, not b2. White king can take b2 if b2 not protected by rook/knight. Is b2 protected by knight a2? Knight a2 attacks c1,c3,b4; not b2. Rook c6? no. So Kxb2 could recapture, but b2 is occupied by black pawn and adjacent to king b1. However is b2 square protected by c4? no. So maybe White can just wait. But if White king captures b2, it moves off b1, allowing c4-c3 etc. Let's see line: 27...a5 28.h6 a4 29.Rh8+ Kf7 30.Rh7+? (draw?) a3 31.bxa3? or if ...axb2. Complex.
+
+If black a3 and white ignores, black a3xb2. Then White Kxb2 (or if king b1, b2 occupied, Kxb2) but is b2 protected by black bishop? no. However b2 may be protected by rook c6 along 6th? no. So White can recapture. But moving king to b2 vacates b1 and opens the a-pawn? It might be okay. Then black c4-c3? White c3 pawn still on c3, blocks. So a-pawn alone not enough.
+
+What if black uses a-pawn to protect b2 after b3-b2. That requires a-pawn on a3. Then b3-b2, protected by a3. White cannot Kxb2 because a3 attacks b2. Then black threatens bxa1=Q (from b2 to a1) maybe, while king b1 blocked by b2. White might capture a3 with? Let's construct:
+Black gets a3, b3, c4. White b2,c3. If black plays Nxc3+? If White bxc3, b-pawn b3-b2 is protected by a3. White cannot Kxb2 because a3xa? Wait a3 pawn attacks b2, so Kxb2 would move to b2 which is attacked by a3 pawn. Illegal. That would be deadly! So if black can get a-pawn to a3, then Nxc3+ becomes winning: 28? Let's see.
+Position: black pawn a3, b3, c4; knight a2; white Kb1, pawns b2,c3. Black plays Nxc3+ (knight captures c3). White must? 29.bxc3 (b2xc3) forced? Then black b2! Now black pawn b2 is protected by a3 (a3xb2 controls b2), so White king b1 cannot capture b2 (Kxb2 illegal). White could play Kc2? b1=Q+? Let's analyze. After Nxc3+ bxc3 b2, it's White to move. White king b1, black pawn b2 protected by a3. White legal moves: Kc2? from b1 to c2. Is c2 attacked by b3? b3 moved to b2, so b2 pawn attacks a1/c1, not c2. But c2 might be controlled by a3? a3 pawn attacks b2 only. Rook c6 blocked by c4? c4 still. Knight gone. So Kc2 is legal maybe. If 30.Kc2, black b1=Q+ (pawn b2 to b1 promotes, b1 empty), black gets queen. But white could then? White king c2, black queen b1+; maybe black wins. White could instead play 30.B? White could capture b2 with bishop? Bishop e? Bishop e3 diagonal d2 c1; not. Bishop e2 diagonal d3 c4; not. Rook. Maybe 30.Kc2 is only, allowing promotion. White could first 30.B? White has maybe Bf4. But black threatens bxa1=Q? Wait b2 pawn can capture a1=Q (from b2 to a1), not b1=Q because b1 occupied by white king initially. Actually with white king b1, black pawn b2 cannot move forward to b1 because occupied by king. It can capture a1 or c1 if a piece there (none), but promotion by capturing requires piece. It cannot capture empty. So while white king stays b1, the pawn b2 is blocked! It does not give check. Black's threat is maybe bxa1=Q after moving? Since a1 empty, cannot. Pawn on b2 cannot move to b1 because white king there. White king can just stay b1; but is it stalemated? White can play other moves. However if White ever moves king to c2 or a1, pawn promotes. But maybe black can use b2 pawn to trap king, not immediate.
+
+If b2 is protected, White king cannot capture it, and is confined to b1? Adjacent squares: a1, a2, b2, c1, c2. a2 occupied by knight? knight moved/captured, now gone. a2 square maybe empty but controlled by b3? b3 moved to b2, so b2 pawn attacks a1/c1, not a2. a2 might be attacked by c3? c3 now white pawn. a2 could be safe? Wait after Nxc3+, bxc3, a2 empty, b2 black pawn, a3 black pawn. White king b1 could move to a2? Is a2 attacked by b2 pawn? b2 pawn (black) attacks a1/c1, not a2. a3 pawn attacks b2. c4 pawn attacks b3/d3. Rook c6 blocked. a2 might be controlled by? Knight gone. So 30.Ka2 maybe legal? From b1 to a2. Is a2 controlled by rook c2? Rook c6 along rank? c6-a6 no. Pawn b3? moved to b2. Pawn a3 attacks b2. Black king. So Ka2 maybe escape! But a2 square initially occupied by knight; now vacated. So the king can go to a2 perhaps. However is a2 controlled by the black rook c6 along rank? c6-c2? no. So b2 protected doesn't immediately win.
+
+But if a2 is occupied by knight initially, White cannot move there. If black moves knight with Nxc3+, it vacates a2. After bxc3, a2 becomes empty. White might later escape to a2. However after b2, is a2 attacked by b2 pawn? Black pawn b2 attacks a1/c1, not a2. a3 pawn attacks b2. c4 attacks b3. Rook c6 along 6th rank to a6 blocked by a6 pawn; along c-file blocked by c4/c3. So a2 safe. But can White king b1 move to a2 if a2 is two squares diagonal? From b1 to a2 yes one step up-left. If square a2 is occupied? empty. So White can escape to a2. Is a2 controlled by rook c2? no. Thus the trap fails. Unless black a3 pawn controls a2? A black pawn on a3 moves downward; it attacks b2 only, not a2. So no.
+
+What about black b3 pawn attacks a2? After b3-b2, it no longer attacks a2. So moving it actually frees a2. That's why Kxb2 maybe.
+
+Thus not.
+
+Maybe the engine best is simply a defensive/active move like 27...Rc8, and the result is a draw. Need exact.
+
+Let's consider using known game memory. I can search mental: The exact position after 27.h5 from Karpov-Kasparov 1985 Game 16. I recall the next move was 27...Rc5!? Actually maybe I mis-evaluated because the move was 27...Rc5 and White could not take due a hidden tactic. Let's check again with full position: If 27...Rc5! 28.Bxc5, is the bishop e3 actually on e3? Wait the move ...Rc5 from c6 to c5. The bishop e3 controls c5 along e3-d4-c5. However, is d4 occupied by something? FEN rank4 "2p1P3": d4 empty, yes. But what about the black e5 pawn? A pawn on e5 attacks d4 and f4, not occupying. Could the bishop move if d4 is controlled by e5 pawn? A bishop moving through an attacked square is legal! Bishops can move through attacked squares; only king cares. So Bxc5 is legal. If 28.Bxc5, White wins a rook. Could there be a black tactic: 28...Nxc3+! 29.bxc3 b2! and because the bishop e3 moved to c5, the c1 square is now vacant and b2? But White king b1 can still Kxb2? Wait b2 square may be occupied by black pawn b3-b2, and is it protected by the rook? Rook gone. The c4 pawn? no. White Kxb2. What about c4-c3? White pawn c3 after bxc3 on c3 blocks. no. So no. So Rc5 impossible. Maybe the actual move was 27...Rc5?? if White missed? Unlikely in world championship.
+
+What if the move is 27...Rc8! and White's best is not Bxc4 because of Nxc3+? Let's analyze 27...Rc8 with a different idea: The rook on c8 now protects c4, but also frees c6 for the king? Maybe black threatens 28...Nxc3+! If 29.bxc3? b2? no. But with a-pawn still a6, no. Maybe 28...Nxc1? no.
+
+Could black play 27...Rd6 and if 28.Bxc4 Nxc3+! 29.bxc3? b2? no.
+
+Maybe the strongest is actually 27...Nxc3+ as a pseudo-sacrifice to open the a2 square? Wait if 28.bxc3, then c4 pawn is blocked by c3 pawn, but black can play Rxc3? blocked. What if black plays Rxc3 after moving c4? c4 can capture b3? no. Hmm.
+
+Let's use a simple chess engine in my head: Evaluate with material: white +3. But black has strong positional bind and white king boxed. It may be that black is actually better! Let's evaluate current position if black can just play 27...Rc8 and wait. White pieces: king b1 boxed, rook h7 far away, bishops. Black has extra rook? No. Black's rook and knight vs white rook and two bishops. Black down a bishop but has two passed pawns (b3,c4). The white king is nearly stalemated. Black may have perpetual mating threats. Could be dynamic equality.
+
+Let's analyze white's most natural winning attempt: h6! to create threats. Suppose 27...Rc8 28.h6. Now white threatens Rh8+? Rook h8+ and h7? Actually h-pawn on h6. Black to move. Black could 28...Nxc3+! now? Let's see: 28...Nxc3+ 29.bxc3. White b2 pawn captures knight on c3. Now c4-c3? blocked by white pawn c3. But h6 pawn attacks g7. Black b3-b2? White Kc2? Hmm. The knight is just lost. no.
+Black could 28...gxh6? Black has g-pawn? In FEN black has no g-pawn; it was captured? Black pawn f6 and e5, a6,b3,c4. No g-pawn. So cannot.
+Black could 28...Rc5? no.
+So h6 is a threat? h6 attacks g7 and f? It doesn't directly threaten. White can next h7? Rook h7 occupies h7. White can move rook to h8+ and then h-pawn? White could h7? blocked.
+
+White can play 28.Rh8+ immediately. Maybe h6 not.
+
+What is White's winning plan? Maybe Bxc4 simplifies to a winning endgame? Let's evaluate 28.Bxc4 Rxc4 29.Bd4! (attacks b? bishop e3 to d4, attacking a7? and c5, e5). Position: White Kb1, rook h7, bishop e3 to d4, pawns b2 c3 e4 f2 h5; Black Ke8, rook c4, knight a2, pawns a6 b3 e5 f6. Side White move 29. If 29.Bd4! Rxd4? Rook c4 takes d4? rook c4-d4 one step right, but bishop d4 protected by c3? White pawn c3 controls d4? White pawn c3 moves upward to rank4 captures d4, so yes c3 pawn protects d4. If Rxd4, cxd4? White c3xd4 captures rook, winning. So black rook cannot take bishop. The bishop d4 attacks e5 pawn? Bishop d4-c5-b6-a7; e5 (own? black pawn e5) Actually bishop d4 diagonal e5 (black pawn) f6 (black pawn) g7 h8. So after 29.Bd4, bishop attacks e5 and f6, forking? It attacks e5 pawn and f6 pawn. Black rook c4 is attacked by? Bishop d4 along same? Bishop d4-c5-b6-a7, e5. Not c4. White c3 pawn attacks d4, not rook. White b2 pawn attacks c3. The black rook c4 attacks c3 pawn. White may have strong attack. If black takes c3, B? Let's line: 28.Bxc4 Rxc4 29.Bd4! Rc2? (attacking b2) 30.Bxe5! and white wins. Material white up. So Bxc4 may be good.
+
+Black likely needs avoid these complications. Maybe the best move is to exchange rooks with 27...Rc7!? Wait if white trades, black may have Nxc3+ bxc3 b2? with a-pawn? no.
+
+What if black plays 27...Rc5! sacrificing rook to force a draw by stalemate? Unlikely.
+
+Let's try to find engine best using tactical motif with black's king. Since only one legal checking move Nxc3+, sometimes engine may choose a quiet move that creates zugzwang. Could be 27...a5! to undermine b2 after a3. Let's analyze 27...a5 more with White best. If black can get a-pawn to a3 and combine with Nxc3, maybe winning. What can White do to stop a-pawn? White bishop e3 can go to c5, attacking a7; rook h7 can go to a7? White could play 28.Rh8+ Kf7 29.Rh7+? Not. White can play 28.Bc5! maybe, attacking a7 and b6, but not a5. 28.Bc5! a4? 29.Bxa7! (bishop c5 takes a7, attacking? a7 empty? Black a-pawn on a5, a7 empty. Bishop c5 diagonal b6 a7, not a5). Bishop e3 to c5 would attack a7, not a5. White can play 28.Bf4! maybe to control? The black a-pawn path a5-a4-a3-a2. White could use bishop e2 to b5? Bishop e2 diagonal d3 c4 (black pawn) b5 a6; c4 occupied, blocked. If c4 moves? no. Bishop e3 diagonal d4 c5 b6 a7. Could play 28.Bc5! (bishop e3-c5) attacking? It attacks a7. Not. 28.Bd4! maybe. The a-pawn can be stopped by rook? White rook h7 can go to h8 then a8? White could 28.Rh8+ Kf7 29.Rh7+? no. White could 28.Rd7! (rook h7-d7?) from h7 to d7 along rank: g7,f7,e7,d7 clear? g7 empty, f7 empty, e7 empty, d7 empty. Rook to d7 attacks a7? It could then? Black a5. White can maybe 28.Rd7! a4 29.Ra7! wins a-pawn? Rook d7 to a7 along rank d7-c7 (empty), b7 empty, a7 empty. Not. Rook h7-a7 along rank h7-g7-f7-e7-d7-c7-b7-a7 all empty? a7 empty. White could just 28.Ra7! from h7 to a7, attacking a6 pawn? Wait black a-pawn on a5, rook on a7 attacks along file a7-a5: a6 empty? The pawn moved from a6 to a5, so a6 empty. Rook a7 would attack a5 downward with a6 empty. Yes! 27...a5 28.Ra7! wins the a-pawn? Rook h7 to a7: path g7,f7,e7,d7,c7,b7 all empty, a7 empty. Rook on a7 attacks a5 along file: a6 empty, a5 black pawn. Black can? The rook on a7 is deep. Black could R? Rook c6 maybe. If White can immediately attack a5, perhaps a5 is bad. But can White play 28.Ra7? Let's see legality: White rook h7 to a7 along 7th rank. Squares g7 empty? rank7 FEN "7R" only h7 rook; g7 etc empty. Black king e8. Is a7 occupied? empty. Is a7 protected? black? Black rook c6 along rank c6-a6? a6 empty (pawn moved), b6 empty, a6 empty; not a7. Black king. So 28.Ra7! wins a5 pawn because rook on a7 attacks a5 along file; black can move a5-a4? If 27...a5 28.Ra7, black to move? Move order: 27...a5 (black), 28.Ra7 (White). Now it's Black's 28...; the pawn a5 is attacked by rook a7. Black can play 28...a4. Does moving off a5 to a4 escape? Rook a7 attacks a4 along file a7-a4: a6 empty,a5 vacated,a4 pawn -> yes rook controls a4 all the way down if no blockers. After a4, rook a7 still attacks a4 (a6 empty,a5 empty,a4). So moving doesn't save. Black could block? The a-pawn is pinned? It can continue a3; rook a7 attacks a3 too (a6,a5,a4 empty? a4 becomes empty, a3 pawn). Rook controls a-file down to a1 if clear. So once rook on a7, it can take a-pawn regardless along file unless blocked by something. Black knight a2 is on a2, between rook a7 and a-pawn? The a-file: a7 rook, a6 empty, a5 pawn. Knight at a2 below. The a-pawn moving to a4,a3,a2 eventually would hit own knight at a2, blocking; the rook can capture on a2? Rook a7 down a6 empty a5 empty a4 empty a3 empty a2 black knight, so it can also attack knight. So 28.Ra7 is strong against a5. Thus 27...a5?? 28.Ra7 wins a-pawn and maybe knight. But can black play Ra? Black rook c6 can attack a? 28...Rc5? no. So a5 likely bad.
+
+What about 27...Kf8? Then White might 28.Ra7? Rook h7-a7 now: path h7-g7-f7 (empty), e7,d7,c7,b7,a7. Black pawn still a6. Rook a7 would attack a6. Is that good? It wins a6? Rook a7 down a6 black pawn at a6, yes. Black can? 27...Kf8 28.Ra7! (white) maybe wins a6 because rook a7 attacks a6. But black can Rc7? Let's see. White rook h7 to a7: Does a7 path clear? Black king f8, no. Black rook c6 along rank? A rook on a7 attacks a6; black a-pawn on a6 could be defended by rook c6? Rook c6 along rank c6-a6: d6 empty,e? Actually c6-b6 empty-a6 pawn: rook c6 defends a6 along rank c6-b6-a6, yes! The black rook c6 protects a6. So 28.Ra7 Rxa7? Rook c6 to a6? Rook c6 can move to a6 along rank c6-b6(empty)-a6 own pawn blocks. It cannot. It protects a6 though: if White Rxa6, black Rxa6? Rook c6 to a6: c6-b6 empty-a6 white rook after capture; path clear, so yes Rxa6 captures. So Ra7 would be met by Rxa6? Wait White rook a7 attacks a6; if White next Rxa6, black Rxa6 wins. But White could maybe. 28.Ra7 Rxa7? Black rook c6 can move to a6 not a7. It could maybe Rc7 attacking. Not.
+
+28.Ra7 in response to Kf8: White threatens Rxa6? If Rxa6, Rxa6 (black rook c6xa6) trades rooks? White rook on a6 captures pawn a6, black rook c6 to a6 captures white rook, leaving black? Actually if black rook c6 to a6 path c6-b6 empty-a6 white rook, yes. Then black wins rook for pawn, but white? White bishop? White would not trade if bad. White may use Ra7 to tie rook. It attacks a6 pawn which is protected by rook c6. It's a standoff. Could be okay. White could also Rh8+.
+
+What about black move 27...Rc8! maybe rook moves to c8 and no longer protects a6 along rank? But c8 protects c4. If 28.Ra7, black a6 pawn is attacked by rook a7, and rook c8 does not protect a6 horizontally (c8). It can move to a8? Rook c8-a8 path b8 empty, a8 empty, could. If 28.Ra7, black can R? a6 en prise. But black may play 28...Nxc3+? Not. So Rc8 may allow Ra7 winning a6. Let's check 27...Rc8 28.Ra7! (white from h7 to a7). Now black a6 pawn attacked by rook a7 along file a7-a6 adjacent. Black to move can play 28...Nxc3+? 29.bxc3 and a6 still en prise. 28...Rc7? Rook c8-c7 attacking a7 along rank c7-b7-a7? c7-b7 empty-a7 white rook, yes! Black could play 28...Rc7, attacking the white rook on a7 and also defending? The move 28...Rc7 from c8 to c7: path one step. Rook c7 attacks a7 horizontally c7-b7 empty-a7. White rook must move. If 29.Rxa6? Rxa7? Actually if 28...Rc7, White rook a7 attacked. White could 29.Rxc7? White rook a7 to c7 along rank b7 empty c7 rook, captures. Then black K? White trades rooks and wins a6? Material: After 29.Rxc7, black king? black king e8 cannot. White wins rook? Wait black just moved rook to c7; White rook a7 can capture c7, yes. Is c7 protected? black king e8 could maybe Kd? not. So black would lose rook. 28...Rc7 bad because white can capture. What about 28...Nxc3+ with check, then if bxc3, a6 still attacked but it's black move? Sequence: 27...Rc8 28.Ra7 Nxc3+! 29.bxc3 (forced?) now black has saved tempo? But a6 still attacked; now black to move? Move order: 27...Rc8, 28.Ra7, black 28...Nxc3+ (black's 28th), White 29.bxc3. Now it's Black's 29...? Wait black moved at 28...; after White 29, black has 29... and can move a6? The a-pawn is under attack by rook a7. Black can play 29...a5! moving the pawn from a6 to a5. Does that escape? Rook a7 attacks a5 along file a7-a5 (a6 empty,a5 pawn). Still under attack! But then White could 30.Rxa5? Is path clear a7-a6 (empty), a5 pawn, yes. However is a5 protected by rook c? Rook c8 could? no. Knight gone. But White may be in check? King b1 after bxc3, black b-pawn? Wait black knight Nxc3+ captured c3, White bxc3 captures knight. Then black a5. White rook a7 can 30.Rxa5, but is that legal with king b1? Black might have b2? Not. White wins a-pawn. But black lost knight for pawn, then a-pawn lost; bad. So Nxc3 just delays.
+
+Thus Rc8 may be bad due Ra7.
+
+What about 27...Kf8 28.Ra7? Rook c6 protects a6, so okay. If 28...Rxa7? Actually black can maybe 28...Ra? Let's examine: 27...Kf8 28.Ra7. Black a6 pawn attacked but protected by rook c6. The rook c6 can capture a6 if white takes, but is it pinned? Black to move. Black can simply 28...Nxc3+? 29.bxc3 and a6 still. Or 28...Rc7, attacking rook a7, but White Rxc7? Is c7 protected? Black king f8 maybe can? King f8 to e7? no. White Rxc7 wins. 28...Rxa7? Can rook c6 capture a7? Rook c6-a6? no, to a6. It cannot jump to a7 (diagonal? a7 is two left one up). Could play 28...Rc8, but then a6 lost. Maybe 28...Rc7 as said loses rook? Wait if 28...Rc7, the black rook c6 moves to c7 (path c6-c7 one step up). White rook a7 could capture c7: path a7-b7(empty)-c7, yes. Is c7 defended by black king f8? King f8 to e7 etc, not. Black knight a2 attacks c3/c1/b4, not c7. So White wins. Thus black must not allow Ra7 if a6 hanging. So 27...Kf8? 28.Ra7! seems strong, winning a6 or tying. Can black play 28...Rc7? no. 28...Nxc3+? maybe then? After 28...Nxc3+ 29.bxc3, black can 29...Rxa7? Wait a6 still, but White rook on a7 attacks a6. Black to move 29... (after bxc3) can play 29...Rc7! now? Rook c6 to c7, attacking a7. Is c7 defended? The knight a2 is gone after bxc3? Wait Nxc3+ then bxc3: knight is captured by b2xc3. White b-pawn moved to c3. The black b3 pawn remains. Black king f8, c7 still not defended. White Rxc7 wins. So no.
+Black could play 28...Rc8! after Ra7? Rook c6-c8 one step? c6-c7 empty, c8 empty. From c8, it doesn't defend a6, but moves out of? White Rxa6 wins. Is a6 defended by king f8? King f8 to e7 etc no. So a6 falls. Maybe a6 pawn is not important? If White wins a6, black loses a passed pawn but still has b/c. White up bishop+pawn, likely winning. So 27...Kf8 may be bad due 28.Ra7.
+
+What about 27...Kd8? After 28.Ra7, rook c6 still protects a6. Same.
+
+What about 27...Rc8 28.Ra7 we saw maybe a6 attacked. But if rook c8, a-pawn a6 is defended by king? no.
+
+What about 27...Rd6! moves rook off c6; then White can Bxc4? But also Ra7 wins a6 because rook d6 may defend a6 along rank d6-a6: d6-c6 empty-b6 empty-a6 pawn, yes! A rook on d6 protects a6 along rank d6-c6-b6-a6 (c6 vacated, b6 empty). So 27...Rd6 keeps a6 defended, and maybe still defends c4? Rook d6 does not defend c4; but c4 pawn is defended by b? Black b3 pawn? b3 pawn from b3 moves down, attacks c2; not c4. The c4 pawn would be en prise to Bxc4. If 28.Bxc4, black R? Rook d6 cannot recapture c4? From d6 to d4? no. It could maybe Rxd? White bishop c4 would be attacked by knight a? Knight a2 attacks c3/c1/b4, not c4. So c4 falls for free. But maybe black can play Nxc3+ after Bxc4? Let's analyze 27...Rd6 28.Bxc4! (white wins c4). Black to move 28...Nxc3+? Black knight a2 captures c3+ (white pawn c3). White king b1 in check. White can? 29.Ka1? or 29.bxc3. If 29.bxc3, b2xc3 captures knight. The c4 square is occupied by white bishop. Black b3-b2? 29...b2? White Kc2? But bishop e2 moved to c4, vacating e2; also c3 pawn? b-pawn moved. Let's calculate material: White won c4 pawn for bishop? Actually Bishop e2 went to c4, so bishop still alive. Then knight captures c3. If White bxc3, b2 pawn to c3 captures knight; white pawn on c3. Black b3-b2 maybe. Black down knight. White up huge. Not good. So no.
+Maybe after 28.Bxc4, black Rxd? Rook d6 could take d? It can 28...Rxd? no. So Rd6 blunder.
+What about 27...Re6? Rook e6 protects a6 along rank e6-d6-c6-b6-a6 (all empty except? c6 vacated, d6 empty, b6 empty) yes! It also maybe protects c4? Rook e6 along rank e6-c6? c6 empty; along file e blocked by e5 pawn. It doesn't defend c4. So 28.Bxc4 wins. So not.
+
+Thus rook c6 position seems necessary to defend both c4 and a6 simultaneously? Rook c6 defends c4 along file and a6 along rank (c6-b6-a6). Nice. Moving the rook off c6 may allow one vulnerability. White can exploit with Ra7 or Bxc4. Thus black should keep rook c6 unless tactical. This suggests candidate moves: Kf8, Kd8, a5, N moves, f5. But Kf8 allows Ra7 winning a6; however maybe a6 is defended by rook c6 still! Wait if black plays 27...Kf8, the rook remains c6. The move 28.Ra7: White rook h7 to a7. Now White rook on a7 attacks a6. The black rook c6 defends a6 along rank c6-b6-a6. It is still c6. I said a6 is protected by rook c6. If White Rxa6, black Rxa6 wins white rook. So 28.Ra7 does not win a6 because it's defended. The standoff: White rook on a7 attacks a6; black rook c6 defends a6. If White captures, black recaptures. But black can also attack the rook on a7. Can black play 28...Rc7? From c6 to c7, attacks a7 along rank c7-b7-a7. But is c7 protected? White can Rxc7? White rook a7 captures c7. Would that trade rooks? If 28...Rc7, White 29.Rxc7. Black king f8 cannot recapture c7 (king f8 to e8/e7/f7/g7/g8; c7 too far). So black loses rook. However maybe 28...Rc7 is not possible because c7 occupied/controlled? It's legal but bad. Black could play 28...Nxc3+ to gain tempo, then? After 28...Nxc3+ 29.bxc3, a6 still defended by rook c6. Black can then maybe 29...Rc7? But White Rxc7. no. Black can 29...a5? Moving a6-a5: the a6 pawn leaves, White rook on a7 attacks a5 along file. The rook c6 no longer defends a5? Rook c6 along rank c6-b6-a6, not a5. But can black move a6? It would be captured. So a6 is pinned. The white rook on a7 ties the black rook to defense and attacks a6. This may be a strong bind. White can use bishops to attack? White may win.
+
+Could black respond to 28.Ra7 with 28...Nxc3+ as a tempo, then 29.bxc3 N? Actually knight captured. Then black can? Maybe 29...Rc7? no. 29...a5? loses a-pawn. 29...Rc8! Now the a6 pawn is attacked. If White 30.Rxa6, black? Rc6? The rook c8 could? a6 not defended. White wins. So Ra7 seems strong. But is Ra7 legal path? Rook h7 to a7: squares g7,f7,e7,d7,c7,b7. Are any occupied or under attack? g7 empty, f7 empty, e7 empty, d7 empty, c7 empty, b7 empty. Yes. White can play it. Does it put the rook in danger? Black can play 28...Rc7 attacking it, but loses rook. What about 28...Ra? Black rook c6 can maybe play 28...Rc7? no. 28...a5? loses. 28...Nxc3+ maybe. If black has no good, then any move allowing Ra7 may be bad. However Ra7 is a White move after black's move; if black uses the move to create a threat that forces White not to spend tempo. For example 27...Nxc3+ is check, forcing bxc3. But we saw bad. 27...f5 creates threat fxe4, maybe White must respond. 27...a5 creates threat a4, but Ra7. 27...Rc8 maybe if 28.Ra7, black can 28...Nxc3+ 29.bxc3, now a6 attacked, but black can 29...Rc7!? Wait knight gone, but is c7 protected by the knight? No. However the black rook c8 not c6? Let's track: 27...Rc8, 28.Ra7 Nxc3+ 29.bxc3, black to move 29... (not 30). Black rook c8. Could play 29...Rc6! returning to c6, defending a6. The a6 pawn under attack by rook a7; black moves rook c8-c6 (path c8-c7 empty-c6 empty). Rook c6 now defends a6 along rank c6-b6-a6. Legal. Then White? The rook on a7 remains attacking a6, black rook defends. It's a standoff, and white has gained? White forced knight capture, but b-pawn captured. Black lost knight for pawn and moved rook. White up huge. Not good for black. But black could after 28...Nxc3+ 29.bxc3, play 29...Rc6 defending a6; though knight lost, bad.
+
+What if instead of Nxc3, black after 28.Ra7 plays 28...Rc7? If white Rxc7, then Nxc3+? Sequence 27...Rc8 28.Ra7 Rc7 (black rook from c8 to c7? Wait rook c8 to c7, attacks a7). 29.Rxc7 (white rook a7 captures c7). Now black knight a2 can Nxc3+! 30.bxc3 (only? if bxc3). Black has traded rooks and knight sac? Material: White rook c7, bishops, etc; black no rook, knight sac. After 29.Rxc7 Nxc3+ 30.bxc3, black lost rook+knight for pawn? White still up huge. bad.
+
+So Rc8 maybe bad.
+
+What about 27...Kf8 and if 28.Ra7, black can 28...Rc7? loses, but maybe because black king f8 controls c? no. What about 28...Ra? Black can 28...Rc8! (from c6 to c8) then a6 attacked by rook a7, but now black rook c8 could go to c7? no. White next Rxa6 wins a6, but if 29.Rxa6, black Rxa6? Rook c8 to a8? no. It cannot. But black could 29...Rc1+? maybe. White up.
+
+Thus Ra7 seems a strong resource. How can black prevent it? By playing Rxh7? no. Or moving a-pawn to a5 before Ra7? If 27...a5, then 28.Ra7 attacks a5; still loses? Maybe not because rook c6 defends a6, but a5 is not on a6. Rook a7 attacks a5 along file, black rook c6 along rank doesn't defend a5. Could black move a-pawn to a4, a3? Rook a7 still attacks down the file until blocked by knight a2 on a2. If pawn moves to a4, rook a7 attacks a4. It can continue. So a5 loses to Ra7. What about 27...Rc8 and if 28.Ra7, black a6-a5? Rook a7 attacks a5; but now black rook c8 along rank c8-a8? no. It could play 28...Ra8? Rook c8 to a8 along rank b8 empty, a8 empty. If black moves rook to a8, it challenges rook on a7 along file a8-a7 adjacent. Move order: 27...Rc8 28.Ra7, black 28...Ra8! (rook c8-a8). The black rook on a8 attacks a7 vertically down one. If White captures? 29.Rxa8+? White rook a7 takes a8 black rook? Rook moves from a7 to a8 upward? White rook on a7 can move to a8 if a8 occupied by black rook, yes along file. But is a8 protected by king e8? King e8 controls? King e8 to? no. But black pawn a6? at a6, not. White could win rook. However is a8 legal for black if white rook a7 attacks a6 not a8? After 28...Ra8, the rook on a8 is immediately en prise by Rxa8+? White rook a7 can capture a8. But is a8 defended? Black king e8 along rank e8-d8-c8-b8-a8, squares d8 empty,c8, b8, a8. King e8 moves like king one square, cannot recapture a8. So 28...Ra8 loses rook. Unless it's check? Rook a8+? On a8, black rook attacks white king b1 along file a? no. It attacks a7 white rook. White can Rxa8+ winning. So no.
+
+What about 27...Kf8, 28.Ra7, then a6 is defended by rook c6; black could simply 28...Rc7 as a sacrifice? no.
+
+Maybe White playing Ra7 is not so easy because the rook on a7 gets trapped and black has Nxc3+ winning the rook? For example 27...Kf8 28.Ra7 Nxc3+ 29.bxc3? b2! and if 30.Kc2 b1=Q+ etc. But a6 still. Maybe black can ignore a6 and play for win. Let's analyze 27...Kf8 28.Ra7 Nxc3+! 29.bxc3 b2! Now White has rook on a7 attacking a6, king b1, black pawn b2 protected? a-pawn still a6, not protecting b2. Kxb2 possible. But if White 30.Kxb2, then? White king b2. Black rook c6 can Rxc3? c4 blocks. c4-c3? c4 pawn to c3 is occupied by white pawn c3 (from bxc3). Rook c6 can Rxc3? path c6-c5 empty-c4 black pawn blocks. no. So Kxb2 wins. no.
+
+What about 29...a5! after bxc3, moving a6-a5, then if Rxa5? Rxa5? Rook c6 defends a6, not a5. no.
+
+So Ra7 is strong.
+
+What black move prevents Ra7 by putting something on a7 or creating a threat? 27...Rc8? no. 27...Nxc3+ is check, then maybe a6 still? If 28.bxc3, a2 vacated; a7? no. 27...f5? maybe if White 28.Ra7, black f4 attacks bishop e3, and maybe? Let's see 27...f5 28.Ra7 f4. Black attacks bishop e3 with f4 (pawn f5-f4 attacks e3/g3). White bishop e3 is attacked. Also a6 is attacked by rook a7 but defended by rook c6. White to move? 28.Ra7 was White, then black 28...f4. White can 29.Bxf4? exf? Wait white bishop e3 can capture f4? Bishop e3 to f4 diagonal, f4 occupied by black pawn after f4. Bishop e3xf4: path one step; f4 contains black pawn. Is f4 protected? black e5 pawn attacks f4, yes. But bishop can capture if not pinned. White king b1. If 29.Bxf4, exf4? Black e5 pawn from e5 captures f4 (black moves down to f4? e5xf4 yes) and wins bishop? White bishop f4. Black e5xf4. White loses bishop for pawn, but rook a7 still. Maybe White can first Rxa6. Complex.
+
+27...f5 creates immediate threat f4 attacking bishop. White might need respond. But as noted 28.exf5? wins pawn. Wait if black plays 27...f5, White can simply exf5, winning f-pawn. But is exf5 legal if e4 pawn pinned? White king b1, e4 pawn not. So 27...f5 loses a pawn immediately unless there's tactic. So no.
+
+Could black play 27...Nxc3+ because even though it loses knight, it opens a2 for a6-a5-a4-a3? But too slow.
+
+What about 27...Kf8 to prevent Ra7? It doesn't.
+
+Maybe 27...Rc8! actually moves rook off c6 so Ra7 is not possible? Wait Ra7 path from h7 to a7: squares g7, f7, e7, d7, c7, b7. If rook c8 is on c8, does it attack c7? no. Path clear. It still possible. But maybe after 28.Ra7, the rook c8 can defend a6 with Rc6, as above, but if White Rxa6? Rxa6? Rc8 to c6, no. Let's re-evaluate 27...Rc8 28.Ra7. The black a6 pawn is attacked by White rook a7 (same file a7-a6). Which black piece defends a6? The rook on c8 does not defend a6 along rank c8-a8 or file c. The black king e8 maybe along 8/7? no. Knight a2 attacks c3/c1/b4. b3 pawn attacks a2/c2. c4 pawn b3/d3. e5 d4/f4. f6 e5/g5. So a6 is undefended! I earlier said black can play Nxc3+ then a? If White simply 29.Rxa6, wins pawn. Black might have R? Rc8-a8? no. Rc8-c6 after losing? If White has already captured: 28... any, 29.Rxa6. So 27...Rc8 allows Ra7 winning a6. But is a6 important? Maybe black can counter with 28...Nxc3+! as a zwischenzug before White captures. Let's analyze: 27...Rc8 28.Ra7! Nxc3+! (black gives check). White's rook on a7 is attacked? Knight c3 attacks b1,d1,e2,e4,b5,d5,a2,a4. Not rook. White must get out of check. Options:
+- 29.bxc3. Then b2 pawn captures knight, white c3 pawn. Now black to move? Wait sequence: 27...Rc8 (black), 28.Ra7 (White), 28...Nxc3+ (Black). Now it's White move 29. If 29.bxc3, White's 29th move. Then it's Black's 29... move. The black a6 pawn is still under attack by rook a7. Black can now play 29...a5! moving the a-pawn out of a6. Does that save it? Rook a7 on a7 attacks a5 along file a7-a6(empty now)-a5 pawn. Yes still attacked. But black could play 29...Ra8? Rook c8-a8 attacks a7; but White can Rxa8? White rook a7 to a8 captures. Is a8 defended by king e8? no. However maybe black has 29...Rc7! now that knight is gone? Rook c8-c7 attacks a7. White Rxc7? Is c7 defended by the white? Black could then? no. But perhaps after 29...Rc7, if 30.Rxc7, the black b-pawn? no. Still bad.
+What about 29...Rxa7? Rook c8 to a8? no.
+So Nxc3+ doesn't save a6. It just loses knight.
+
+What if White chooses 29.Ka1? then knight can take e2. But White will bxc3. So Rc8 bad.
+
+Thus black must keep rook c6 defending a6 and c4. Kf8/Kd8 maintain. But after Kf8, White Ra7 is a problem because a6 defended by rook c6, but the rook is tied. White can maybe play Bc5 attacking? The standoff might be okay for black; it's not immediate loss. White wants to win a6, but if it can't, maybe it can use time. Black can also have moves after Ra7. Let's analyze 27...Kf8 28.Ra7. Position: White rook a7, black rook c6, a6 pawn attacked/defended, black king f8. It is Black to move (move 28...). What should black play? The rook is tied to a6. Black can play 28...Rc7? loses, but maybe 28...Rc8? then a6 falls. It can play 28...Nxc3+? as we saw, but after bxc3, a6 still attacked; maybe black can then 29...Rc7!? with knight gone? no. It can play 28...Rb6! from c6 to b6? Is b6 square maybe attacked by bishop e3 diagonal d4 c5 b6. Yes bishop e3 controls b6. So 28...Rb6 loses to Bxb6. 28...Rd6? Rook c6-d6. Then a6 no longer defended? Rook d6 along rank d6-c6 (empty now)-b6(empty)-a6 pawn: actually yes! A rook on d6 DOES defend a6 along the 6th rank: d6-c6 (empty)-b6 (empty)-a6 pawn. So 28...Rd6 maintains defense of a6 and attacks? It also leaves c4 undefended. But with White rook on a7, maybe. Move 28...Rd6 from c6 to d6. It defends a6. What about c4? White bishop e2 attacks c4; but now if 29.Bxc4, black? Rook d6 cannot recapture c4. However White rook a7 is on a7, maybe. Black could then Rxd? Let's analyze 27...Kf8 28.Ra7 Rd6! (or Re6) keeping a6 defended and perhaps offering c4. If 29.Bxc4, black Rxc4? Rook d6 to c6? no. Rook d6 can go d4 to? It cannot take c4. But maybe 29...Rxd? Not. So c4 falls. Is c4 important? White wins a pawn/bishop trade? 29.Bxc4 (bishop e2 captures c4). Black? R? If 29...Rxd? Rook d6 is on d6, it can capture d? White bishop c4 along diagonal c4-d5-e6-f7-g8; rook d6? not. It can 29...Rc6 (back) attacking c4? Rook d6-c6, from c6 along file to c4: c5 empty,c4 white bishop, so yes 29...Rc6 would attack bishop. White could B? But it's a tempo. Let's calculate: 27...Kf8 28.Ra7 Rd6 29.Bxc4 Rc6! (rook d6-c6). Now black rook c6 attacks c4 bishop and defends a6. White bishop c4 is attacked along file c6-c4: c5 empty,c4 bishop. White must move bishop or trade. Material: White won c4 pawn, but bishop e2 moved to c4. Black may regain? Rxc4? Rook c6xc4 path c5 empty,c4 bishop, yes can capture next if bishop doesn't move. White can 30.Bd5? (bishop c4-d5) attacking? White is up c-pawn. Black has lost c4. This seems okay for White but black may hold.
+So after Ra7, black can shuffle rook d6/e6 maintaining a6, allowing c4 to fall. Maybe better than losing a6. White gains c-pawn, but black still has b3 and active rook. White up bishop+2 pawns? Initial white up bishop. If White wins c4 for free (bishop not traded), white up bishop+pawn. Black likely lost but maybe can draw.
+
+Could black instead play 28...Rc7? no. 28...Nxc3+ maybe to create counterplay. Let's analyze 27...Kf8 28.Ra7 Rd6 29.Bxc4 Rc6. White now has won c4; white bishop e2 moved to c4 and is attacked. White can 30.Bd5! maybe. Position: White Kb1, Ra7, bishops e3 and c4, pawns b2 c3 e4 f2 h5 (c4 pawn gone, but bishop on c4). Black: Kf8, Rc6, Na2, pawns a6,b3,e5,f6 (4). White up bishop and two pawns? White pawns still 5, black4; white two bishops vs knight -> up bishop. Likely winning.
+Maybe black needs a more active plan.
+
+Could black play 27...a5, despite Ra7? If 28.Ra7, black a4, and if Rxa4? Rxa4? Rook c6 along rank c6-a6 no. But a-pawn on a4, rook a7 attacks a4. Black could play 28...Nxc3+! as a zwischenzug, then a3? Let's see: 27...a5 28.Ra7 Nxc3+! 29.bxc3 a4! Now black a-pawn moves from a5 to a4, still attacked by rook a7 along file a7-a6(empty)-a5(empty)-a4 pawn. White can 30.Rxa4! and what? Is a4 protected by rook c6? Rook c6 along rank c6-a6, not a4. By b3 pawn? b3 pawn attacks a2/c2. c4 pawn attacks b3. Knight gone. So White simply wins a-pawn. But maybe black can then b2? After 29...a4 30.Rxa4, black? White used move 30, black to move 30...b2. Now b3-b2, white king b1. b2 pawn protected by? none. White can Kxb2? White rook on a4, king b1. Move 31.Kxb2. If 30...b2, Kxb2. no. So a5 bad.
+
+What about 27...Nxc3+ as a check to prevent Ra7? If 28.bxc3, then black a5! maybe now the b2 pawn has moved to c3, so b3-b2 would be protected by a? a5-a4-a3. But the immediate a-pawn is still a6? Wait black after Nxc3+ hasn't moved a-pawn. Line 27...Nxc3+ 28.bxc3 a5! Now black a-pawn starts. White to move. Can White play 29.Ra7? Rook h7-a7 attacks a5. Black a4. But now the b2 pawn is gone (moved to c3), so b3-b2 is a threat. White may need stop b-pawn. Let's analyze:
+27...Nxc3+ 28.bxc3 (forced to not lose? maybe best) a5! (black's plan)
+Position: Black has lost knight, white c3 pawn from b2? Actually b2xc3 captured knight; white pawns: c3 (from b2) plus e4 f2 h5, and c3 original captured. White has 4 pawns. Black has 5 pawns, rook. White: R+2B+4 vs R+5? Wait black knight gone, white up two bishops? Values white R5+2B6+4=15, black R5+5=10. White up 5. Black a-pawn etc. Black is losing, but maybe can create threats with b2. After 28...a5, black threatens a4-a3, then a3? Also b3-b2 is now possible because b2 square empty! White king b1, black pawn b3 on b3, b2 empty. Black can immediately play b2! Is b2 protected? Not yet. But if b2, White Kc2? Let's see after 28...a5, it's White to move (29). Black threatens b2 perhaps. White can play 29.Kc2? Is c2 safe? Black b3 pawn attacks c2, so Kc2 illegal. White king b1 is stuck. The b3 pawn can move to b2 immediately? From b3 to b2, b2 is empty. Is b2 occupied? Yes, after bxc3, b2 became empty. Black can play 28...b2! immediately, not needing a3. But is b2 protected? The move 28...b2 (black) from b3 to b2. White king b1 cannot capture because? White pawn c3? White king b1 to b2: square b2 occupied by black pawn. Is b2 protected by the rook c6? c-file blocked by c4 and c3, no. Knight gone. a-pawn a6? no. So 29.Kxb2 wins. But if White king moves to b2, what about c4-c3? c4 pawn blocked by c3 white pawn. no. So b2 fails unless protected by a-pawn on a3. So black needs a5-a4-a3 first. White has time to stop with Ra7. After 27...Nxc3+ 28.bxc3 a5 29.Ra7! (attack a5). Black 29...a4 30.Rxa4! wins. But now note white king b1, white pawn c3, black b3. 30...b2. Black can play b2. White can 31.Kc2? Wait if Kxb2? From b1 to b2, is b2 attacked by c4? no. But is b2 attacked by c3? own. So Kxb2 wins. However, after 30.Rxa4, White rook moved from h7 to a4; does that matter? no. So a5 fails.
+
+Could black after 28...a5 29.Ra7 a4 play 30.N? no knight. So no.
+
+What if after Nxc3+, White cannot bxc3 because the b-pawn is needed to stop b2? Wait if White declines, black Nxe2 wins bishop. But maybe White can allow? If 28.Ka1 Nxe2, black wins bishop and has knight. White pawns include b2,c3? c3 captured by knight initially, so c3 gone. b2 still at b2. The c4 pawn can advance? c3 empty, c4-c3, etc. This may be dangerous. But material after Nxe2: White lost bishop e2 and c3 pawn, black gains bishop but knight on e2; black up? Values white R+B+4? Initial white pawns b2,c3,e4,f2,h5; c3 gone, so 4. White R5+B3+4=12; black R5+N3+5=13. Black up one pawn. So 28.bxc3 is better for White material-wise, but opens b-pawn. However as we saw b-pawn can be captured if unprotected. Maybe with a-pawn on a6, b2 is unprotected. But black can play Nxc3+ and if bxc3, maybe b2 is protected by rook c6 along c? no. So White can take. Thus Nxc3 bad.
+
+Okay.
+
+Given all, black likely should make a waiting/king move. Which one is best? Let's consider black king safety. White rook h7, h5. White may have Bc5, Ra7 etc. King e8 currently on back rank. White could Bc5+? Bishop e3-c5+? From e3 to c5, bishop attacks e7? Not check. Rh8+ checks. If black king moves to d8, perhaps more active supporting b? If Kd8, king defends c8? It might be closer to queenside pawns. If Kf8, king defends? f8 near f6. Which is safer against Ra7? Both.
+
+After 27...Kd8, black king d8. White can 28.Ra7! (attacks a6). Black rook c6 defends. Black to move. Black can 28...Rd6+? Rook c6-d6? Does it give check on king b1? Rook d6-d1+ maybe. But maybe 28...Rd6 (defending a6). King d8 supports? White 29.Bxc4 Rc6. Similar. King on d8 might be vulnerable to Bxc5 etc.
+
+After 27...Kf8, king f8. White can 28.Bc5+? Bishop e3-c5+? From c5 bishop attacks d6,e7,f8. Ah! Bishop on c5 would check the king on f8 along diagonal c5-d6-e7-f8. So if black plays Kf8, White has Bc5+! with tempo. Indeed bishop e3 to c5 is a check on f8 through d6 empty, e7 empty, f8 king. That might be strong. If 27...Kf8 28.Bc5+! and the bishop on c5 also attacks e7/d6/b6/a7. Black must respond. This could be dangerous. If black instead Kd8, Bc5 is not check (bishop c5 attacks d6 e7 f8, not d8). So Kd8 may be better to avoid Bc5+.
+
+What about 27...Kd8? White can 28.Ra7. Black king d8 also on same file as? Rook c6. White bishop e3 diagonal c5 b6 a7; not. White could Bc5? no check. White could Bg4? White may play Rh8+? If black king d8, 28.Rh8+? Rook h7-h8+ checks along rank h8-d8: squares g8 empty,f8 empty,e8 empty,d8 king. Black could Kc7 etc. Maybe.
+
+King d8 also blocks c? The black rook c6 on c6; king d8 defends c7? Could help against Ra7? If 28.Ra7, the black king d8 maybe protects c7 (adjacent) preventing Rxc7? Actually if black plays 28...Rc7, then White Rxc7, black Kxc7? King d8 to c7 adjacent yes! Ah! This is crucial. With king on d8, the rook c6 is protected/ can be defended by king. After 27...Kd8, if 28.Ra7, black can play 28...Rc7! attacking the white rook on a7. If 29.Rxc7, Kxc7! Black king from d8 to c7 captures the white rook. Rook trade. Then material: White has two bishops+5? Let's calculate after 29.Rxc7 Kxc7: Black trades rook for rook. White initial up bishop. Position: White Kb1, bishops e3/e2, pawns b2,c3,e4,f2,h5 =5. Black Kc7, knight a2, pawns a6,b3,c4,e5,f6 (5). White up two bishops? Actually white has two bishops, black has knight. White up bishop (3) but no rooks. Position with king b1 boxed, black knight and pawns. Could black draw/win? Maybe. But trading rooks may help black alleviate pressure. So Kd8 prevents Ra7 from winning the rook because of Rc7. Let's analyze: 27...Kd8! 28.Ra7 Rc7! If 29.Rxc7 Kxc7. Is 29.Rxc7 legal? White rook a7 to c7 path a7-b7 empty-c7 black rook. Capture. Black Kd8 to c7 captures. Then material: White two bishops+5 vs black knight+5, no rooks. White king b1 still trapped by b3/c4. Can black hold? Likely draw or even black advantage? Let's evaluate: White: Kb1, Be3 Be2, pawns b2 c3 e4 f2 h5. Black: Kc7, Na2, pawns a6 b3 c4 e5 f6. Black to move? Sequence: black 27...Kd8, white 28.Ra7, black 28...Rc7, white 29.Rxc7+? Is it check? White rook on c7 gives check to king d8? Rook c7 attacks d7 rank/file? Rook on c7 attacks d7 horizontally, not d8. It attacks c-file. Black king d8 is not in check from rook c7? Rook c7 attacks d7 (adjacent rank), c8 vertically up. King d8 is diagonal to c7, rooks attack orthogonally only. So 29.Rxc7 is not check. Then black simply 29...Kxc7. But wait move order: 27...Kd8, 28.Ra7 Rc7! (black's 28...), now White to move 29. If 29.Rxc7, black king d8 is on d8, can capture c7 (diagonal one step). Is c7 protected by White bishop? White bishop e3 diagonal d4 c5 b6 a7; not c7. Bishop e2 diagonal d3 c4 b5 a6; f3 g4 h5. c4 has black pawn blocking. Rook? no. So Kxc7 legal. After trade, black has knight+5 vs two bishops+5? Wait White still has two bishops yes. Material: White two bishops (6) + 5 pawns =11; Black knight 3 +5 pawns=8 plus king. White up bishop. With no rooks, bishops can be strong, but black has blockade. White likely winning? Need assess. White king b1, pawns b2,c3,e4,f2,h5; black king c7, knight a2, pawns a6,b3,c4,e5,f6. Black has dangerous b3/c4. White bishops can attack. This endgame may be drawn or even black? White has no rooks, only bishops; can he win? Position:
+White K b1, Be3, Be2, pawns b2,c3,e4,f2,h5.
+Black K c7, N a2, pawns a6,b3,c4,e5,f6.
+Side White to move (after Kxc7, move 29...; White move 30). Black pawn c4 attacks b3,d3; b3 blocks. White c3 pawn attacks? White c3 pawn at c3 blocks c4. White king trapped by b3/c4/knight. White can play Bf3 maybe. Bishops can attack knight a2? Bishop e3-c1? Bishop e2-d3-c4 blocked. Bishop e3-c1-b? Knight a2 is on a2. Bishop e3-c1 (diag d2 c1) not. Bishop e2-f3-g4-h5. White could Bf3 to attack b? White can play Bd4, Bf4. Black may have drawing chances due bishop of opposite? Two bishops vs knight with pawns. White up bishop and one? Actually pawns equal 5. Two bishops vs knight is advantage ~3. With many pawns fixed, maybe white wins. But black has active king c7 and passed b-pawn. Still, white may have good chances.
+If White doesn't trade, the rook on a7 is attacked by Rc7. It could move. The line 27...Kd8 28.Ra7 Rc7! is possible because king protects. So Kd8 may be the best way to challenge Ra7. That seems plausible: black must get king off back rank to d8 so it can defend c7 and allow rook to attack the intruder. Thus 27...Kd8! might be the engine move. Let's explore.
+
+What about 27...Kf8? Then Rc7 not protected by king (king f8 far), so Ra7 is stronger. Therefore Kd8 is better than Kf8. The legal list includes e8d8. This is a strong candidate. It improves king, centralizes towards queenside, supports the passed pawns, and prepares ...Rc7. Also avoids Bc5+ check. So 27...Kd8 seems very plausible.
+
+Compare 27...Kd8 with 27...Rc8. Kd8 seems natural. Let's analyze White's best after 27...Kd8.
+
+Position: Black Kd8, Rc6, Na2, pawns.
+White to move (move 28). White can:
+A) 28.Ra7? Rc7! as above, and if 29.Rxc7 Kxc7, trade. White may avoid. If 29.Ra8+? Rc8. Need evaluate if White has better.
+B) 28.Bxc4! Rxc4. Now black king d8. White wins c4 for bishop. Line: 28.Bxc4 Rxc4 29.Bd4! (as before) maybe. Black king d8 now supports c7 etc. After 29.Bd4, black rook c4 attacks c3. White bishop d4 attacks e5/f6. Black to move. Could black have 29...Rxd4? Rook c4xd4 captures bishop? But d4 is protected by c3 pawn. If 30.cxd4, black? White c3 pawn to d4 captures rook, winning. So no. Black can 29...Rc2? Rook c4-c2: path c4-c3 white pawn blocks! Actually rook c4 down to c2: c3 occupied by white pawn, so cannot. It can capture c3: 29...Rxc3. Then 30.Bxc3? Wait bishop d4 is on d4, can it capture c3? Bishop d4-c3 diagonal, yes! White bishop d4 attacks c3. So if 29...Rxc3, 30.Bxc3! wins rook? Let's see: Black rook c4 captures c3 pawn (on c3). White bishop d4 on d4 diagonal c3 captures rook. Yes, black loses rook. So after 28.Bxc4 Rxc4 29.Bd4!, the black rook c4 is attacked by? Bishop d4 diagonal c3 (not c4), so not directly. But it cannot take c3 because bishop d4 protects c3. It must move. White will win c4 pawn and keep both bishops? Wait Bxc4 used bishop e2, Rxc4 captured it. White only one bishop e3 moved to d4. So White has R+B+5 vs R+N+4, up one pawn. If black rook must retreat, White consolidates and may win. Example 29...Rc7 (retreat). White Bxe5? Bishop d4 attacks e5; White can take f6/e5, winning more pawns. Black may be in trouble. So Bxc4 may be strong. But black to move after 29.Bd4 can maybe 29...Nxc3+! now? Knight a2 captures c3+ (white c3 pawn still at c3? Wait 28.Bxc4 Rxc4: white c3 pawn still at c3. 29.Bd4, then black Nxc3+ from a2 to c3 captures that c3 pawn, checking king b1. White? The knight on c3 is protected by rook c4 along file? Rook c4 protects c3 downward adjacent? Rook c4-c3 yes, if a piece on c3, rook protects. Also b3 pawn? White response. Let's analyze: 27...Kd8 28.Bxc4 Rxc4 29.Bd4 Nxc3+! 
+Position: White Kb1, Rh7, bishop d4, pawns b2, e4, f2, h5 (c3 captured) =4; Black Kd8, rook c4, knight c3, pawns a6,b3,e5,f6 (c4 pawn gone) =4. Check to king b1 from knight c3 (attacks b1). White to move 30. Legal:
+- 30.Ka1? (a1 maybe). Then? White wins? 
+- 30.bxc3? White b2 pawn from b2 to c3 can capture knight c3. But is b2 pawn there? Yes. If 30.bxc3, White pawn b2xc3 captures knight. Then black Rxc3! Rook c4xc3 captures that pawn. Let's calculate. White king b1. After 30.bxc3 Rxc3, black rook on c3 checking? Rook c3 along rank c3-b3 (black pawn) blocks; along file c3-c1: c2 empty,c1 empty, but king b1 not on c. No check. White can? Material: White: Kb1, Rh7, Bishop d4, pawns e4 f2 h5 (and b2 moved to c3 captured by rook -> gone) =3. Black: Kd8, Rc3, pawns a6,b3,e5,f6 =4. White has R+B+3 vs R+4. Values: White 5+3+3=11; Black 5+4=9. White up 2 (bishop vs pawn). Still better for White, but black has active rook and b-pawn. Not immediately losing. White could also 30.Ka1! avoiding capture maybe, keeping bishop.
+
+What if 30.bxc3 Rxc3, black wins c3 and attacks bishop d3? Rook c3 attacks d3, not d4. White bishop d4 maybe? Rook c3 along rank c3-d3 (empty)-e3... not d4. Black has counterplay. The engine may favor this for black rather than passive.
+
+If White chooses not Bxc4, could play Ra7 with Rc7 and trade rooks as above. Which is better? Need evaluate.
+
+The move 27...Kd8 seems strategically best: king centralizes, supports Rc7 against Ra7, and perhaps creates threats. Let's see if there is any immediate tactical refutation:
+27...Kd8 28.Bc4? (Bxc4) etc. White may have stronger: 28.Ra7! Rc7! 29.Rxc7 Kxc7. After trade rooks, position as analyzed. Is White winning? Let's evaluate more deeply; maybe black is actually drawing/winning due king. White no rooks, two bishops, king trapped. Black knight a2, pawns. FEN after 29...Kxc7:
+White: K b1; B e3, B e2; pawns b2,c3,e4,f2,h5. Black: K c7; N a2; pawns a6,b3,c4,e5,f6. White to move (move 30). This is a pure endgame. Let's evaluate.
+
+White king b1 is boxed by knight a2 (attacks c1,c3,b4) and pawns b3/c4. The c3 pawn is attacked by knight a2? Knight a2 attacks c3 yes, so the white c3 pawn is under attack by knight. But it is protected by b2 pawn, bishop e2? Bishop e2 diagonal d3 c4 b5 a6; not c3. Bishop e3 diagonal d2 c1; f4 g5 h6; d4 c5 b6 a7. King b1 protects b2/c? White c3 pawn is attacked by knight a2 (black to move? Actually it's White to move; c3 pawn is en prise by knight a2 already? Knights attack c3 from a2. It is Black's knight attacking white c3. White may need address. The knight itself is protected by b3 pawn? Black pawn b3 attacks a2, so yes knight a2 is protected by b3 pawn. White cannot easily capture it (king b1 to a2 illegal due b3; bishop?).
+Black pawn c4 is blocked by c3. Black b3 blocked by b2. Knight a2 attacks c3, b4, c1. White could play Bf4 to protect? White c3 pawn is attacked by knight; if knight captures c3, Nxc3+? From a2 to c3, black knight would capture c3+ (check to king b1). White b2xc3 can recapture? But b2 pawn is at b2 and can capture c3. If b2xc3, it moves to c3, opening b-file, but then b3 pawn can advance? However with no rooks, b3-b2 not as strong. Black king c7 can support b-pawn. Maybe black can draw. Let's analyze position after rook trade. White needs win. White can immediately play 30.Bd4! (attacking? bishop e3-d4, protects c3 and attacks c5, e5). White c3 pawn is still attacked by knight, but if 30...Nxc3+ (knight a2xc3+), 31.bxc3 (b2xc3) and black b-pawn? Black b3-b2, but white king? Kc2 maybe. Black king c7. Material White two bishops +4 pawns vs 5 pawns? White wins likely. White has time.
+
+Also White king can maybe play Kc2? c2 controlled by b3 pawn, so no. Bf3? White can win black pawns with bishops. Two bishops vs knight in endgame with fixed pawns usually winning for the bishops if king can penetrate, but white king trapped; bishops can create zugzwang. However black has active king and passed pawns. It might be a draw with best play. If black can draw, trading rooks could be a good outcome. Since white is up bishop in initial, a draw is okay for black if otherwise losing. But we need strongest; Kd8 might secure draw.
+
+Can black do better than draw? The position may be dynamically balanced, so Kd8 could be best.
+
+Let's check if White has an immediate tactic to win after 27...Kd8. White can 28.Ra7 Rc7 29.Rxc7 Kxc7. Then 30.Bd4! (attacks e5 and c5, etc). Black to move? Sequence: 27...Kd8 (Black)
+28.Ra7 Rc7
+29.Rxc7 Kxc7
+Now White move 30. Yes.
+Position after 30.Bd4! (white). White bishop e3-d4. This bishop attacks e5 pawn and f6 pawn (diag e5, f6). The black pawn e5 is attacked. Also bishop d4 protects c3. Black to move 30...Nxc3+? Knight a2xc3+ captures c3 pawn. White b2xc3. Then black b2? Let's calculate:
+30.Bd4 Nxc3+ (black move 30...)
+31.bxc3 (white b2xc3 captures knight) b2! (black b3-b2). Now white king b1. Black pawn b2 protected by a-pawn? a6 still far. It is not protected. White can 32.Kc2? Wait White king b1 could capture b2? From b1 to b2, is b2 protected by black king c7? King c7 too far; pawn a6 attacks b5; c4 pawn attacks b3,d3; e5? f6. b2 not protected. 32.Kxb2 wins. But is b2 occupied and adjacent? White king b1 to b2 is one step up; yes. Is b2 controlled by black king c7? King c7 controls c6,b6,d6,b7,d7,b8,c8,d8, not b2. So 32.Kxb2. White wins. Thus Nxc3 doesn't work if b2 not protected. So the c3 pawn is poisoned.
+
+White bishop d4 attacks e5. Black can play 30...Nxc3+? no. 30...e5? Already. 30...Nxc3 no. 30...Nxc1? maybe. Black can move knight? The knight a2 is attacked by? Bishop d4 diagonal e3 f2 g1; c3 (occupied by white pawn), b2 (white pawn), a1. It doesn't attack knight a2. White king. Black can play 30...Nxc3+ maybe not. What about 30...Kd7? Black king. White can 31.Bxe5! fxe5? Wait bishop d4 attacks e5, f6. If 31.Bxe5, White captures e5 pawn with bishop. Black f6xe5? Black pawn f6 moves down to e5 and captures bishop? Black pawn at f6 moves toward rank decreasing to e5 (diagonal), yes! If white bishop on e5, black f6xe5 can capture it. Is e5 protected by white? White f2 pawn? no. So 31.Bxe5 fxe5? Wait black f6 pawn at f6 can capture e5, but is e5 occupied by bishop. It would recapture, winning bishop for pawn. But is f6 pawn pinned? Black king c7. No. However if black f-pawn moves, black e5? Actually the bishop d4 attacks e5 (black pawn) and f6 (black pawn). If White Bxe5, bishop takes e5 pawn. Black f6xe5: black pawn from f6 to e5 captures bishop. Then White wins two pawns? White traded bishop for two pawns? White bishop (3) for e5+f6? It captured e5 (1), then fxe5 (black captures bishop). White net: won e5 pawn, lost bishop, black f-pawn now e5; material changes white down bishop for pawn, bad. But White may first Bc5? Bishops can attack.
+
+After rook trade, material with no rooks: White two bishops+5 vs black knight+5. White up bishop. But black has many fixed pawns. White should win by zugzwang maybe. The king b1 trapped, but bishops can attack pawns. Let's see if black can draw. White can play 30.Bd4 (attacks e5/f6). Black can play 30...Kd7, maybe. White can 31.Bc5? The bishops can coordinate. White may win b3/c4 by zugzwang. Hard but likely white advantage.
+
+Thus trading rooks may not save black, but maybe best.
+
+What about 27...Kd8 and if White Bxc4, line with Nxc3 might draw. Could be black's best.
+
+Let's consider other candidate: 27...Rc8 maybe avoids king move and keeps a6? no. Kd8 seems clearly purposeful. Let's see if 27...Kd8 is legal regarding rook h7 checking? Black king e8 to d8: square d8. Is d8 attacked by white rook h7 along rank h7-d7? not. Bishop e? Bishop e? Bishop e3 diagonal d4 c5 b6 a7; f4 g5 h6. Bishop e2 diagonal d3 c4 b5 a6; f3 g4 h5. d8 no. Rook h7 file h. So legal. The legal list includes e8d8.
+
+What about 27...Kf8? Kd8 seems more logical, supporting queen side and allowing ...Rc7. I think engine best likely Kd8.
+
+But wait, if black plays 27...Kd8, is the rook c6 currently pinned to a6/c4? After 28.Ra7, Rc7 works because king d8 protects c7. Great. So Kd8 solves Ra7 issue. Also if 28.Bxc4, black Rxc4, then the black king on d8 supports the c-pawn? It can maybe. This is likely the strongest.
+
+Let's check if 27...Kd8 has any tactical flaw: 28.Bc5! (white bishop e3-c5) maybe? With king d8, bishop c5 attacks d6 e7 f8, not d8. It attacks a7. White threatens? 28...Nxc3+? no. White might play 28.Bc5! Rxc5? Rook c6xc5? Rook c6 to c5 one step down. c5 occupied by bishop. Is c5 defended? White b? Bishop c5 maybe protected by b? White b2 pawn? b2-b4? White e4 pawn attacks? White bishop e3 moved, so no. If 28.Bc5, black Rxc5! can capture the bishop? Path c6-c5 one step, c5 bishop. Is c5 protected by white b2 pawn? b2 pawn moves upward to b3 occupied, captures c3; no. Rook h7 along rank c7? no. Bishop e2 diagonal d3 c4 b5 a6; not c5. Pawn? d4? White pieces. The rook c6 could simply take Bc5 if the bishop goes there? But c5 is protected by? White b2 pawn from b2 to c3, no. White e4 pawn attacks d5/f5, not c5. So Bc5 would hang to Rxc5, unless it's check and wins? After 27...Kd8 28.Bc5? Rxc5! 29.? White loses bishop. So not.
+
+White's main tries: Bxc4, Ra7, h6, Bd4, etc.
+
+What about 27...Kd8 and 28.h6! (instead of immediate). Black to move. White threatens? h6. Black can R? Maybe Nxc3? Kd8. 28...Nxc3+ 29.bxc3 b2 maybe no. 28...Rc5? no. 28...a5? White Ra7. Black may now be okay because king d8 protects c7. If 28.h6 a5 29.Ra7? Black Rc7! as now king protects. Then 30.Rxc7 Kxc7. White h6? The h-pawn on h6. Similar. Black okay.
+
+So Kd8 seems a strong consolidating move.
+
+Let's compare with 27...Rc8. It moves rook off c6, relinquishing defense of a6, but puts it on c8 where it still defends c4. It also clears c6? Maybe prepares Kd8? But Kd8 directly better.
+
+What about 27...Nxc1? no.
+What about 27...a5? we saw Ra7. But with king still e8, a5 loses to Ra7 because if Rc7, not protected by king. So a5 bad unless tactic.
+What about 27...Kf8? allows Bc5+ and Ra7. Kd8 is superior.
+
+Thus I lean 27...Kd8.
+
+However, we need be sure if there is a more forcing strong move like 27...Rxc3? no. Could be a trick with 27...Nxc1! and if Bxc1, Rxc3? Wait after Nxc1 and Bxc1, c4-c3? Let's re-evaluate because perhaps moving knight c1 vacates a2 and attacks e2. If White Bxc1 (bishop e3 captures c1), then c4-c3 is still blocked by white c3. But the bishop e3 leaves e3, so the c3 pawn maybe pinned? no. Nxc1 is likely bad.
+
+What about 27...Nb4! again. Even if white cxb4, c3! and b? maybe not. But maybe the knight on b4 is actually immune because if cxb4, c3! and c4 pawn? Let's analyze with engine deeper. 27...Nb4. If White does nothing, knight b4 attacks c2 and d3, and vacates a2 for a-pawn. It also attacks c6 own rook? White could play Bxc4? But c4 is defended by knight? Knight b4 attacks c2,d3,d5,a2,c6,a6; it does NOT defend c4. Rook c6 still defends c4. So Bxc4 Rxc4. White may. If White 28.cxb4 c3. We saw 29.bxc3 b2, but b2 unprotected. However note after 27...Nb4 28.cxb4 c3, White has a pawn on b4. If 29.bxc3 b2, White Kxb2? White king b1 to b2. Is b2 perhaps occupied/controlled by the white pawn c3? own. Is b2 controlled by the white bishop e3? no. Black king e8. But wait, the black c-pawn was on c4, moved to c3, captured by b2xc3. The white b2 pawn moved to c3. The white king b1 to b2: is b2 square under attack by black rook c6 along the b-file? Rook c6 along rank c6-b6, not. But what about the black rook c6 along rank to c2? blocked. no. So Kxb2 safe. So Nb4 doesn't win. What if after 28.cxb4 c3, White should not bxc3 because b2 pawn pinned by? no. It can also play 29.b3! maybe. So Nb4 bad. If White has a better move than cxb4? It might be forced? Knight b4 attacks c2 and d3; it also threatens Nc2? But White can simply 28.Bxc4! Rxc4, ignoring knight? Then knight b4 still. White is up? Complex. But at least Nb4 not clearly winning.
+
+Could there be a tactic after 27...Nb4 28.cxb4 c3 29.b3? Black a? Then N? no.
+
+Kd8 is safe and logical.
+
+Let's try to see if Kd8 is in fact a known move from the game. I can imagine Kasparov playing 27...Kd8! to bring king to c7. The position: black king e8, rook c6, knight a2. The move 27...Kd8 seems like a human move, centralizing, with the idea 28.Ra7 Rc7. It also prevents white's h6? Not directly. I vaguely recall a game where the move was 27...Kd8! and draw. This feels right.
+
+Let's ensure no other king move e8f8; Kd8 is legal and best. Final should be e8d8.
+
+Need final answer only UCI move. Use UCI: e8d8. Ensure side to move black: from e8 to d8. Legal list has e8d8. final only e8d8.

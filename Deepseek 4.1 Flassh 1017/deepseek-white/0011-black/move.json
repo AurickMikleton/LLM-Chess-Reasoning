@@ -1,0 +1,31 @@
+{
+  "ply": 22,
+  "san": "Nd4",
+  "uci": "c6d4",
+  "player": "Stockfish 19",
+  "before": "r1b2b1r/1pp2kpp/p1n1pn2/8/2B5/2N5/PPPP1PPP/R1B1K2R b KQ - 3 11",
+  "after": "r1b2b1r/1pp2kpp/p3pn2/8/2Bn4/2N5/PPPP1PPP/R1B1K2R w KQ - 4 12",
+  "seconds": 0.012,
+  "search": {
+    "depth": 12,
+    "seldepth": 14,
+    "nodes": 177774,
+    "nps": 16161272,
+    "time": 0.011,
+    "hashfull": 8
+  },
+  "pv": [
+    "c6d4",
+    "c4b3",
+    "h7h6",
+    "d2d3",
+    "c7c5",
+    "c3e4",
+    "d4b3",
+    "a2b3",
+    "f6e4",
+    "d3e4",
+    "a6a5"
+  ],
+  "score_white": "-634"
+}

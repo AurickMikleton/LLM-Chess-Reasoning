@@ -1,0 +1,30 @@
+{
+  "version": "2.1",
+  "status": "finished",
+  "rules": "standard chess, claim available draws, no ply limit",
+  "deepseek": {
+    "model": "deepseek-v4.1-flash:cloud",
+    "color": "white",
+    "think": "low",
+    "options": {},
+    "stream": true,
+    "timeout_seconds": null,
+    "attempts_per_session": 3,
+    "input": "FEN, board, SAN history, legal UCI moves"
+  },
+  "stockfish": {
+    "name": "Stockfish 19",
+    "options": {
+      "Threads": 12,
+      "Hash": 128,
+      "NumaPolicy": "none"
+    },
+    "depth": 12,
+    "ponder": false
+  },
+  "plies": 74,
+  "fen": "8/5kpp/p3p3/6q1/1b1P4/5r1K/P4P1P/7R w - - 0 38",
+  "result": "0-1",
+  "termination": "CHECKMATE",
+  "folder_layout": "fullmove-padded"
+}

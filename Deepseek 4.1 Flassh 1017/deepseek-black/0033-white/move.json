@@ -1,0 +1,21 @@
+{
+  "ply": 65,
+  "san": "h8=Q#",
+  "uci": "h7h8q",
+  "player": "Stockfish 19",
+  "before": "3k4/6RP/p6B/4p3/2p1p3/1pP5/4BP2/1K6 w - - 0 33",
+  "after": "3k3Q/6R1/p6B/4p3/2p1p3/1pP5/4BP2/1K6 b - - 0 33",
+  "seconds": 0.002,
+  "search": {
+    "depth": 12,
+    "seldepth": 2,
+    "nodes": 1684,
+    "nps": 1684000,
+    "time": 0.001,
+    "hashfull": 9
+  },
+  "pv": [
+    "h7h8q"
+  ],
+  "score_white": "#+1"
+}

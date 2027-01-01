@@ -1,0 +1,15 @@
+{
+  "status": "accepted",
+  "ollama": {
+    "model": "deepseek-v4.1-flash",
+    "done": true,
+    "done_reason": "stop",
+    "total_duration": 232592173001,
+    "prompt_eval_count": 551,
+    "prompt_eval_cached_count": 0,
+    "eval_count": 87428
+  },
+  "reasoning_bytes": 269286,
+  "uci": "e2c4",
+  "seconds": 232.665
+}

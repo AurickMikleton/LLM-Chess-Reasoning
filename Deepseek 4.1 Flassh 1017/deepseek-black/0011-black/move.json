@@ -1,0 +1,10 @@
+{
+  "ply": 22,
+  "san": "Nc5",
+  "uci": "d7c5",
+  "player": "deepseek-v4.1-flash:cloud",
+  "before": "r1bq1rk1/1p1nbppp/p1np4/4p1P1/4P2P/1NN1B3/PPP1BP2/R2QK2R b KQ - 0 11",
+  "after": "r1bq1rk1/1p2bppp/p1np4/2n1p1P1/4P2P/1NN1B3/PPP1BP2/R2QK2R w KQ - 1 12",
+  "seconds": 203.432,
+  "attempt": "attempt-001"
+}

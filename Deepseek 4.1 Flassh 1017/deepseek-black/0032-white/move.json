@@ -1,0 +1,23 @@
+{
+  "ply": 63,
+  "san": "bxc3",
+  "uci": "b2c3",
+  "player": "Stockfish 19",
+  "before": "3k4/6RP/p6B/4pp2/2p1P3/1pn5/1P2BP2/1K6 w - - 0 32",
+  "after": "3k4/6RP/p6B/4pp2/2p1P3/1pP5/4BP2/1K6 b - - 0 32",
+  "seconds": 0.002,
+  "search": {
+    "depth": 12,
+    "seldepth": 4,
+    "nodes": 1002,
+    "nps": 1002000,
+    "time": 0.001,
+    "hashfull": 0
+  },
+  "pv": [
+    "b2c3",
+    "d8c8",
+    "h7h8q"
+  ],
+  "score_white": "#+2"
+}

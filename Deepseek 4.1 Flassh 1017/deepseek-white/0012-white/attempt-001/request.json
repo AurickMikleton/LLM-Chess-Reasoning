@@ -1,0 +1,11 @@
+{
+  "model": "deepseek-v4.1-flash:cloud",
+  "think": "low",
+  "stream": true,
+  "messages": [
+    {
+      "role": "user",
+      "content": "Play the strongest move for white. Use your analysis to select a move. Your final answer must contain only one legal UCI move, for example e2e4.\nFEN: r1b2b1r/1pp2kpp/p3pn2/8/2Bn4/2N5/PPPP1PPP/R1B1K2R w KQ - 4 12\n  -----------------\n8 |♜|⭘|♝|⭘|⭘|♝|⭘|♜|\n  -----------------\n7 |⭘|♟|♟|⭘|⭘|♚|♟|♟|\n  -----------------\n6 |♟|⭘|⭘|⭘|♟|♞|⭘|⭘|\n  -----------------\n5 |⭘|⭘|⭘|⭘|⭘|⭘|⭘|⭘|\n  -----------------\n4 |⭘|⭘|♗|♞|⭘|⭘|⭘|⭘|\n  -----------------\n3 |⭘|⭘|♘|⭘|⭘|⭘|⭘|⭘|\n  -----------------\n2 |♙|♙|♙|♙|⭘|♙|♙|♙|\n  -----------------\n1 |♖|⭘|♗|⭘|♔|⭘|⭘|♖|\n  -----------------\n   a b c d e f g h\nGame: 1. e4 e5 2. Nf3 Nf6 3. Nxe5 Nxe4 4. Qe2 Qe7 5. Nxf7 Kxf7 6. Qc4+ Qe6 7. Nc3 Nf6+ 8. Qxe6+ dxe6 9. Nb5 a6 10. Nc3 Nc6 11. Bc4 Nd4\nLegal: a1b1 a2a3 a2a4 b2b3 b2b4 c3a4 c3b1 c3b5 c3d1 c3d5 c3e2 c3e4 c4a6 c4b3 c4b5 c4d3 c4d5 c4e2 c4e6 c4f1 d2d3 e1d1 e1f1 e1g1 f2f3 f2f4 g2g3 g2g4 h1f1 h1g1 h2h3 h2h4"
+    }
+  ]
+}

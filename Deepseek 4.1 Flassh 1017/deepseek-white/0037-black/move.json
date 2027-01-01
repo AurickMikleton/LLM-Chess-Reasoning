@@ -1,0 +1,21 @@
+{
+  "ply": 74,
+  "san": "Rxf3#",
+  "uci": "c3f3",
+  "player": "Stockfish 19",
+  "before": "8/5kpp/p3p3/6q1/1b1P4/2r2P1K/P4P1P/7R b - - 11 37",
+  "after": "8/5kpp/p3p3/6q1/1b1P4/5r1K/P4P1P/7R w - - 0 38",
+  "seconds": 0.002,
+  "search": {
+    "depth": 12,
+    "seldepth": 2,
+    "nodes": 6486,
+    "nps": 6486000,
+    "time": 0.001,
+    "hashfull": 1
+  },
+  "pv": [
+    "c3f3"
+  ],
+  "score_white": "#-1"
+}

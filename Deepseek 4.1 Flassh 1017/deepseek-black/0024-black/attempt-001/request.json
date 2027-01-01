@@ -1,0 +1,11 @@
+{
+  "model": "deepseek-v4.1-flash:cloud",
+  "think": "low",
+  "stream": true,
+  "messages": [
+    {
+      "role": "user",
+      "content": "Play the strongest move for black. Use your analysis to select a move. Your final answer must contain only one legal UCI move, for example e2e4.\nFEN: 2r2k2/6pp/p4P2/4p3/2p1P2P/1pP1B3/nP2BP2/1K1R4 b - - 0 24\n  -----------------\n8 |⭘|⭘|♜|⭘|⭘|♚|⭘|⭘|\n  -----------------\n7 |⭘|⭘|⭘|⭘|⭘|⭘|♟|♟|\n  -----------------\n6 |♟|⭘|⭘|⭘|⭘|♙|⭘|⭘|\n  -----------------\n5 |⭘|⭘|⭘|⭘|♟|⭘|⭘|⭘|\n  -----------------\n4 |⭘|⭘|♟|⭘|♙|⭘|⭘|♙|\n  -----------------\n3 |⭘|♟|♙|⭘|♗|⭘|⭘|⭘|\n  -----------------\n2 |♞|♙|⭘|⭘|♗|♙|⭘|⭘|\n  -----------------\n1 |⭘|♔|⭘|♖|⭘|⭘|⭘|⭘|\n  -----------------\n   a b c d e f g h\nGame: 1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 a6 6. Be2 e5 7. Nb3 Be7 8. Be3 O-O 9. g4 Nc6 10. g5 Nd7 11. h4 Nc5 12. Nxc5 dxc5 13. Qxd8 Rxd8 14. Nd5 Nb4 15. Nxe7+ Kf8 16. Rc1 Nxa2 17. Nxc8 Raxc8 18. Rd1 Rxd1+ 19. Kxd1 c4 20. c3 b5 21. Kc2 b4 22. Kb1 b3 23. Rd1 f6 24. gxf6\nLegal: a2b4 a2c1 a2c3 a6a5 c8a8 c8b8 c8c5 c8c6 c8c7 c8d8 c8e8 f8e8 f8f7 f8g8 g7f6 g7g5 g7g6 h7h5 h7h6"
+    }
+  ]
+}

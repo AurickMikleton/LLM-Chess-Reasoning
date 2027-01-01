@@ -1,0 +1,525 @@
+We need answer only legal UCI move. Need analyze position. Need determine strongest move for White. Position FEN: 8/5kpp/p3p3/1q6/1b1P4/2r1KP2/P4P1P/7R w - - 6 35
+
+White: King e3, queen? none. Rooks: h1 only? White pieces: King e3, rook h1, pawns a2 f2 h2 d4 f3. black: king f7, queen b5, rook c3, bishop b4, pawns a6 e6 g7 h7. Side white to move, in check likely by rook c3+ along rank? King e3. Black rook c3 gives check horizontally along 3rd rank: squares d3 empty? e3 king, yes rook c3 attacks e3 through d3 empty. Need respond. Legal moves listed e3d2, e3e4, e3f4. Need pick strongest.
+
+We need evaluate. Position:
+White: Ke3 Rh1 pawns: a2 d4 f2 f3 h2.
+Black: Kf7 Qb5 Rc3 Bb4 pawns a6 e6 g7 h7.
+Black up huge material. White in check.
+
+Legal king moves:
+35. Kd2? from e3 to d2. Is d2 safe? Need consider black attacks.
+35. Ke4? e4. 35. Kf4? f4.
+
+Let's map attacks.
+
+Position after white move, black to move likely has mating tactics. Need choose best survival.
+
+Coordinates:
+Black king f7.
+Black queen b5.
+Black rook c3.
+Black bishop b4.
+White king e3.
+
+Check by rook c3 (rank c3-e3: d3 empty, e3 king). Also bishop b4 maybe attacks? Bishop b4 controls d2, c3, a3, c5, d6, e7, f8; and a5. Queen b5 controls e2, b-file, rank 5, diagonals: b5-e2 (through c4,d3,e2), b5-a4, b5-c4, b5-d3, b5-e2; b5-c5-d5... b5-a5; b5-b-file. Rook c3 controls c-file, rank 3.
+
+White king e3 legal listed excludes Kf? Let's trust.
+
+Need choose move with best defensive resource. Need analyze forcing lines.
+
+Could white interpose? The check from rook along rank could be blocked by? Legal list given only king moves? They listed Legal: e3d2 e3e4 e3f4. That suggests only three legal moves? But could block with Rh3? White rook h1 to? Check from rook c3 along 3rd: block on d3 perhaps? White piece could move to d3? None. f3 pawn can? White pawn f3 to? no. King moves only. Could capture? King e3 could capture Rc3? too far. Could move Kf? e3d? yes.
+
+Need select strongest among Kd2, Ke4, Kf4. Need use engine-like search.
+
+Let's reconstruct game. White maybe can draw? Material: Black Q, R, B, 5 pawns vs R and 5 pawns. Black likely winning. But maybe there is stalemate/perpetual? Need strongest.
+
+Let's evaluate each.
+
+Position before move: White King e3 in check by Rc3. White rook h1. Black threats: Qb5+, Qe2?; Rc2 etc.
+
+Candidate 1: 35.Kd2. King from e3 to d2. Need see legality: d2 attacked by bishop b4 along c3 (occupied by black rook! Wait bishop b4 diagonal to c3 occupied by own rook, so d2 attack blocked by rook c3? Bishop b4-c3 occupied by own rook, cannot attack d2. But after king moves to d2, is d2 attacked by rook c3? Rook c3 controls d3 horizontal c3-d3-e3, not d2. Queen b5 controls d3, e2, c4, b-file, a5, c5. Queen b5 diagonal c4 d3 e2, not d2. Bishop b4 diagonal c3 (blocked by rook), a3, a5, c5, d6, e7, f8. Rook c3 gives rank/file: c2 downward controls c2? yes file c: c2; rank 3. King d2 could be attacked by queen b5 along? b5-b? Queen b5 to b2? no. Qb5+ maybe.
+
+But legal list includes Kd2. After Kd2, black has Qd3#? Queen b5 to d3+? Let's find black best.
+
+After 35.Kd2, white king d2, rook h1, pawns. Black to move. Black can maybe Qe2+? Qe2+ from b5 to e2 diagonal b5-c4-d3-e2. Square e2 empty. Queen on e2+ attacks king d2 along adjacent diagonal e2-d2? Queen e2 controls d2 horizontally? Queen moves like king: e2 to d2 yes adjacent horizontally, so Qxe2 would check along rank e2-d2? Actually queen on e2 attacks d2 horizontally, so check. Is e2 safe? White? white king d2 could capture queen e2? King at d2 adjacent to e2. But square e2 may be protected by rook c3? Rook c3 controls e3, c2, not e2. Bishop b4 controls d2 (but occupied by king) and c3; queen e2 maybe protected by king? Let's analyze.
+
+Black likely has immediate mate. We need pick legal that avoids mate longest, maybe Kd2 is best due to stalemate chances? Let's use concrete search.
+
+Candidate 35.Kf4. King e3 to f4. Is f4 attacked by? black queen b5 diagonal c4 d3 e2, not. rook c3 rank/file c4? Rook c3 controls f3? file c. Bishop b4 diagonal c3 own rook, a3,a5,c5,d6,e7,f8, no. g? Pawns g7 attacks f6 h6; h7 attacks g6; e6 attacks f5; a6. Black can Qd5 maybe.
+
+Candidate 35.Ke4. King e3 to e4. Is e4 safe? Queen b5 diagonal c4 (empty), d3, e2; not e4. Bishop b4 diagonal c5 d6 e7 f8; rank. Rook c3 controls e3, c4 etc. King e4 maybe in check from Rc3 along diagonal? no. Black can Qe2+? queen b5 to e2, attacking e4 along e-file? Queen e2 controls e4 vertically: e3 empty? e3 vacated, e4 king, so queen e2+ along file e: e2-e3-e4, squares e3 empty, yes check. Also Qd3+ etc.
+
+Need determine best actual engine move. Since white is down massive, choose move maximizing resistance. Need perhaps one move allows stalemate/perpetual/checkmate trap.
+
+Let's evaluate with tactical search. We can use board manually.
+
+Position after 35.Kd2:
+White: Kd2, Rh1, pawns a2 d4 f2 f3 h2.
+Black: Kf7, Qb5, Rc3, Bb4, pawns a6 e6 g7 h7. Black to move.
+
+Black checks/mates:
+- Qd3+? Queen b5 to d3 (diagonal b5-c4-d3). At d3+ queen attacks Kd2 adjacent down? Queen d3 controls d2 vertically. Is path? c4 empty. d3 square maybe protected. White could Kxc3? King d2 to c3? maybe.
+- Qe2+ as above.
+- Qe5? 
+- Rc2+? Rook c3 to c2+ along rank/file: rook c3-c2, on c2+ attacks Kd2 horizontally adjacent c2-d2, check. White can Kxc2? King d2 to c2 capture rook if safe. c2 square maybe defended by bishop b3? Bishop b4 controls c3,d2,e1; not c2. Queen b5 controls b-file and c5/d3/e2; not c2. King f7. So Kxc2 possible if not attacked by queen b? Queen b5 to c4/d3/e2; b5-b2 file? Queen b5 controls b2 along file down b4? b4 occupied bishop! blocked. Bishop b4 could be pinned? Rc2+ maybe blunder.
+
+- Qe2+ maybe if Kc? Let's see Kd2 vs Qe2+ 36.Kxe2? King d2 to e2 can capture queen if e2 not protected. Is e2 protected by rook c3? Rook c3 controls e3 (rank) and c2 (file), not e2. Bishop b5? Bishop b4 controls d2,c3,a3,a5,c5,d6,e7,f8. King f7 controls e6? Pawns: f? g7 controls f6, h7 g6, e6 controls f5, a6 b5. Queen itself. So e2 might be safe! But can king move d2 to e2? e2 square maybe occupied? empty. Is e2 in check from rook c3 along rank c3-d3-e3? no. Bishop b4 diagonal to e1 through c3 occupied by rook, so blocked. So Qe2+ would allow Kxe2, unless it's protected by rook c3 horizontally c3-e3 not e2. So not good if queen can be captured. Wait if king at d2, moving to e2, is e2 adjacent to black king f7 no. Queen b5 to e2 path c4,d3 empty. But is e2 occupied? no. Queen e2+ would put queen adjacent to king d2; white can capture if e2 not controlled. Is e2 controlled by bishop b5? bishop b4 diagonal c3 occupied own rook, so no. Rook c3 controls e3, c2, c4, not e2. Pawn? e6? pawns attack d5/f5. g7 attacks f6 h6. Thus Kxe2 legal if e2 not occupied? But perhaps e2 is attacked by rook c3 along diagonal no. So Qe2 bad.
+
+Black has queen and rook and bishop; white king exposed. Find immediate mate after Kd2 maybe:
+Qe2+ no.
+Qd3+ from b5 to d3. Queen on d3+ checking Kd2 vertically down (d3-d2). Can white capture? King d2 can capture d3 if square d3 safe? King moves one up. d3 is protected by rook c3 along rank c3-d3 yes! rook controls d3. Bishop b4 diagonal c3 (occupied by rook) to d2, not d3. Queen itself. So Kxd3 illegal due rook. Other responses: Kc1? Ke1? Kc2? Could be mate? Let's analyze 35...Qd3+.
+White king d2 legal moves:
+- Kc1: from d2 to c1. Need attacked by bishop b4? Bishop b4-c3 (occupied by black rook! but own piece blocks, so bishop not attack d2/c1 because c3 occupied. Rook c3 controls c1 along file c3-c2-c1: c2 empty, c1. So Kc1 would move into rook's file? Rook c3 controls c1 yes, illegal. 
+- Ke1: from d2 to e1. Bishop b4 diagonal c3 (occupied by rook) blocks to d2/e1, so not attacked by bishop. Queen d3 controls e2/d? Queen d3 controls e2, f1, d1, etc. Rook c3 controls e3/c. e1 maybe? Queen d3 diagonal to e2 f1, not e1; file d. Bishop b4 controls c3 blocked. So Ke1 maybe legal? But is e1 attacked by rook c3 along rank? no. 
+- Kc2: from d2 to c2. Rook c3 controls c2 along file down, so illegal.
+- Kd1: from d2 to d1. Queen d3 controls d1 vertically down through d2 vacated? d3-d2(empty)-d1, yes queen attacks d1, illegal.
+- Ke3: king back to e3. Is e3 attacked by rook c3 along rank c3-d3 (occupied by queen! Wait queen on d3 between rook c3 and e3. Rook c3 attacks d3 occupied by queen, blocked; queen d3 controls e3 horizontally, yes queen at d3 controls e3 adjacent, so e3 attacked by queen. Also king from d2 to e3 maybe occupied? e3 empty, but queen controls. illegal.
+- Kc3: from d2 to c3, occupied by black rook. Can capture? King d2 to c3. c3 occupied rook, protected by bishop b4 adjacent diagonal b4-c3 yes bishop protects; also queen? illegal.
+- Kc1 etc.
+- Ke2: from d2 to e2. Queen d3 controls e2 diagonal, so attacked, illegal.
+- Kxd3 illegal.
+
+Ke1 maybe only move? After 35...Qd3+ 36.Ke1? Let's see if Ke1 legal w.r.t queen d3 diagonal d3-e2-f1 controls f1 not e1; queen d3 rank to e3 f3. e1 not. Rook c3 rank c-file controls c1, file c? rook c3 to e3. Bishop b4 along c3 blocked by rook, along c5 etc. Black king f7. Pawn e6 controls d5 f5. g7 f6 h6, h7 g6. a6 b5. So Ke1 likely legal. Then black can Qe2#? Queen d3 to e2 maybe. But let's continue.
+
+Could be forced mate quickly anyway.
+
+35.Ke4 after:
+White K e4. Black to move. Material. Immediate checks:
+Qd3+? Queen b5-d3 path c4 empty. Queen d3+ attacks e4 along diagonal? Queen d3 to e4 yes diagonal, check. White king moves.
+Qe2+? from b5-e2, queen on e2 would check along file e2-e4: e3 empty, e4 king. White can Kf4? etc.
+Qd5+? queen b5-d5 along rank? from b5 to d5 (c5 empty). Queen d5+ attacks e4 horizontally/diagonal? queen d5 controls e4 diagonal. etc.
+Rc4+? rook c3-c4+ attacks e4 along rank? rook on c4 attacks e4 through d4 occupied by white pawn at d4! Actually white pawn d4 between c4 and e4? rook c4 to d4 occupied by white pawn, so no.
+Rd3 maybe.
+
+35.Kf4:
+White K f4. Black to move. Immediate checks:
+Qd3? queen b5-d3; queen d3 attacks f3 rank? King f4 diagonal? Queen d3 controls f3, e4, f5, etc not f4 directly? queen d3 to f3 rank; d3-e4-f5 diagonal. King f4 is knight? not check maybe.
+Qe2? queen b5-e2 controls f3, e? Queen e2+ maybe along diagonal e2-f3 (white pawn f3 blocking?) or file e to e4 not king f4. Need check.
+Qd5? Queen b5-d5 controls f3 diagonal, e4, f5, not f4.
+Rc4+? Rook c3-c4+ checks along rank c4-d4 (white pawn d4 blocks) no, or file c.
+Qe5+? queen b5-e5: along rank b5-c5-d5-e5. Queen e5+ attacks f4 diagonal (e5-f4) yes check. Is path clear? c5 empty, d5 empty, e5. White can etc.
+Qc5? queen b5-c5+ maybe diagonal c5-f? c5-d4 white pawn blocks.
+Bd6 maybe check discovered? Bishop b4 currently blocked by rook c3. Rook move could discover bishop.
+
+Need use engine search maybe find a mate in one for black already? Is white currently in check; after king moves maybe black has mate. We need select longest.
+
+Could use known motif: White might have back rank? White rook h1. King vulnerable. Maybe there is a move that gives white counter-check/mate? No queen.
+
+Maybe one of king moves allows draw by stalemate? Let's examine candidate 35.Kf4. Why might Kf4 be best? It might move to square where black's checks less forcing, or threaten? White has no checks except Rh? White rook h1 could later.
+
+Let's systematically analyze each candidate with tactical search to choose.
+
+Could also use tablebase? 9 pieces no.
+
+Let's model all legal black checks and mate threats.
+
+General black pieces attacks:
+Black queen b5 is powerful. Rook c3 on 3rd rank. Bishop b4. Black has mating net around white king.
+
+White king starting e3. Legal moves:
+A) 35.Kd2.
+B) 35.Ke4.
+C) 35.Kf4.
+
+We need know which move is "strongest" likely from engine. Let's analyze with candidate replies and whether draw.
+
+Maybe there is a forced mate for black in all, but choose one that prolongs. Usually puzzle asks strongest move for side to move; often it's the only move that avoids immediate mate/draw. But here side losing may have a saving move? Could be white can actually mate? However material huge. Maybe legal moves listed only king moves; one may be checkmate/stalemate trick? Need see.
+
+FEN says side white, fullmove 35. Black up queen+rook+bishop. White might find perpetual? No queen.
+
+Maybe black has just played ...Rc3+ and hopes for mate. Is there a legal king move that wins black rook/queen or draws? Maybe 35.Kf4! attacking? Let's check if after Kf4, black has no checks? But black still winning. The task "Play the strongest move" likely from engine, could be a puzzle where White can escape or even win due stalemate? Let's search.
+
+Position after 35.Kf4:
+White: Kf4, Rh1, pawns a2 d4 f2 f3 h2. Black: Kf7 Qb5 Rc3 Bb4 pawns a6 e6 g7 h7.
+Black to move. Is black threatening? But white king f4 attacks? White king attacks? Black queen b5 perhaps undefended. White could threaten? It's black turn, but if no check maybe black has mate. But maybe black is in check? Wait after Kf4, does white king attack something? White king f4 maybe attacks e5, e4, e3, f3 own pawn, g3, g4, f5, e? Not black pieces. White pawns attack. Not.
+
+After 35.Kf4, black can Qd3 (check?) Let's determine legal checks:
+- Qd3. Queen b5-d3. Does queen d3 give check on Kf4? Queen d3 moves diagonal d3-e4-f5-g6-h7 (attacks f5, e4), rank d3-f3 (attacks f3 pawn, then g3). King f4 is not on line with d3? Coordinates difference f4-d3 = (2,1) no. Not check. But queen d3 attacks f3, e4, d4, etc. Maybe threatens Qxd4+.
+- Qe2. Queen e2 checks Kf4 along diagonal e2-f3 (white pawn on f3 blocks) then g4; file e2-e4: e4; rank. Not check directly? King f4 square not attacked by queen e2: diff (1,2) no.
+- Qe5+ queen b5-e5. Queen e5 attacks f4 diagonally, yes check. Is path b5-c5-c? b5-c5 empty, d5 empty, e5 empty. Also queen on e5 might be capturable by f4? King f4 adjacent e5. Can king capture Qe5? King f4 to e5 if safe. e5 is occupied queen. Is e5 protected by bishop b? Bishop b4 diagonal c5 (occupied? c5 empty; d6, e7, f8) not e5. Rook c3 controls e3, c5? Rook c3 along file to c5, but not e5. Black king f7 controls e6/e7/f? Pawn d? Black pawn e6 attacks f5 (not e5); g7 attacks f6; h. So Qe5+ may be captured Kxe5 if e5 not defended by rook c3 rank? Rook c3 rank 3 no. Bishop b4 diagonal c5-d6-e7-f8, not e5. Queen itself. But is e5 protected by Q? none. However king f4 to e5: is e5 attacked by rook c3 along diagonal no; by bishop b4? Bishop b4-c5-d6-e7-f8 (c5 empty, not e5); b4-a5, c3 (rook), a3. Pawn e6 moves attack? black pawn e6 attacks d5/f5, not e5. So Qe5+ blunder.
+- Qc5. Queen c5+ maybe attacks f? Queen c5 to f5 rank; king f4 not.
+- Qd5. Queen d5+ from b5-d5. Queen d5 attacks f3 diagonal, e4, f5, etc. King f4? diff (2? d5-f4 = +2,-1) no. Not check.
+- Qb8? no.
+- Qe2 maybe discovered line e2-f3 blocked by pawn.
+- Qe8? queen b5-e8 diagonal c6,d7,e8; queen e8+ along file e to f? Not.
+- Qd3+ no.
+- Qe5+.
+- Qc4+? Queen b5-c4, queen c4+ along diagonal c4-f4? Actually queen c4 controls f4 along diagonal c4-d4 (white pawn) blocked, so no. rank c4-f4: d4 white pawn blocks.
+- Qb8+? queen b5-b8 along file b: b4 occupied bishop, blocked.
+
+Checks with rook:
+- Rc4+? Rook c3-c4. Does rook c4 attack f4 along rank c4-d4 (white pawn d4) block, so not check. Rook c3-c2? check on Kf4? Rook c2 rank/file no.
+- Rd3+? Rook c3-d3: rook on d3 attacks f3 rank? King f4 not same, file d to f4 no.
+- Rxf3+? Rook c3xf3+? Rook on c3 moves along rank to f3, but d3 empty, e3 empty, f3 occupied white pawn. Capture f3 with check? Rook f3 attacks f4 vertically adjacent, yes check. Can rook capture f3? Path c3-d3 empty, e3 empty, f3 white pawn. Square f3 maybe protected by king f4? King at f4 controls f3, yes king could recapture Rxf3+ if square f3 safe? But black queen b5 controls f? Queen b5 diagonal c4 d3 e2; rank b5-f5. Not f3. Bishop b4 controls c3, d2, e1, a5, c5,d6 etc. Not f3. Black king f7 controls f6/e? Pawn g7 attacks f6; e6 attacks f5. f3 maybe safe. White king f4 adjacent to f3; can capture rook if not protected. Queen b5 does not, bishop? bishop b4-c3-d2-e1; c3 occupied? if rook left c3 then bishop b4 controls c3, d2, e1 and a3, a5, c5... not f3. So Rxf3+ may lose rook to Kxf3? But king f4 to f3: f3 square. Is f3 attacked by queen b5 along rank b5-f5 not; diagonal b5-c4-d3-e2-f1 no. Rook? rook captured. Bishop b4 diagonal c3 (now empty? bishop attacks c3,d2,e1) ; not f3. Pawn g? g7-g? pawn g7 attacks f6/h6. e6 attacks f5, h? h4. So Kxf3 legal perhaps. But after 35...Rxf3+ 36.Kxf3, black Qd3+ etc may still win. Not immediate.
+- Qxf? Check by rook on g3? Rook c3-g3 rank: c3-d3 empty e3 empty f3 white pawn blocks, so no.
+
+Checks with bishop:
+- Bd6+? Bishop b4-d6: bishop on d6+ attacks f4 along diagonal d6-e5-f4, yes check. Is path b4-c5 (empty), d6. Bishop could be captured? King f4 to e5? Not. White maybe.
+- Bc5+? Bishop b4-c5: bishop c5+ attacks f? diagonal c5-d4 (white pawn blocks!) to e3-f2-g1; rank; diagonal c5-d6 e7 f8. Does bishop c5 attack f2, not f4. Queen maybe. Not check.
+- Bd2+? Bishop b4-d2: bishop d2+ attacks f4 along diagonal d2-e3-f4 yes if e3 empty. From b4-c3 (occupied by rook!) cannot move to d2 if own rook on c3? Bishop b4 diagonal to c3 occupied, so cannot cross to d2? Bishop moves along diagonal b4-c3; c3 occupied, so cannot go to d2. Also c3 occupied prevents.
+- Ba3? no.
+- Bc3? occupied.
+
+Black might have immediate mate with Qe2 etc.
+
+Candidate Kf4 may be a "stalemate trap" because king attacks f3 etc.
+
+After Kf4, black's strongest is likely Qe2, Qd3, etc.
+
+Candidate Ke4:
+King e4 more central, vulnerable.
+
+Candidate Kd2: king goes near queen/bishop.
+
+Need determine from engine. We can try to calculate black forced mate shortest. Choose move maximizing. Could also use "strongest move" means best according to engine; with material down, perhaps one move draws due stalemate? Let's search for white tactical resources.
+
+White pieces: rook h1 could deliver check along h-file? Black king f7 exposed. White could Rh7+ maybe if king moves.
+
+After 35.Kf4, if black makes non-check, white may Rh7+. But black to move can checkmate.
+
+What are black's immediate mating moves after each?
+
+Let's analyze candidate A: 35.Kd2.
+
+Position A:
+White Kd2 Rh1 pawns a2 d4 f2 f3 h2.
+Black Kf7 Qb5 Rc3 Bb4 pawns a6 e6 g7 h7.
+Black to move.
+
+Can black mate in 1? Checkmate moves:
+- Qe2#? Queen b5-e2 path c4,d3 clear. Queen e2+ attacks Kd2 horizontally adjacent. White can Kxe2 if safe. Is e2 protected by bishop b5? Check bishop b4 diagonal c3 occupied by rook! Actually bishop b4-c3 occupied, so e2 not protected. Rook c3 controls e3, c2; queen e2 is on e2. White king d2 to e2 captures queen; but is e2 occupied and square e2 controlled by rook c3? Rook c3 to e3 (rank) not. Bishop b4 to c3 blocked by own rook but if queen captured, bishop b4 diagonal c3 (occupied rook) still block. Black king f7 far. So Kxe2 possible if path from d2 to e2 one step; e2 square maybe controlled by bishop b? no. So not mate, but wait King d2 is in check by queen e2 along rank e2-d2. Can the king capture a checking queen on e2 if e2 is protected by rook c3 along second rank? Rook c3 moves along file c; controls c2, not e2. Diagonal? no. So Qe2 is illegal? Actually if queen gives check and can be captured, okay not illegal for black, but poor.
+
+- Qd3+ as saw leaves Ke1 maybe.
+- Qe5? Queen b5-e5+ attacks Kd2 along diagonal? e5-d4 (white pawn) blocked, no.
+- Qb4+? Queen captures bishop? Queen b5xb4? occupied own bishop. no.
+- Qc5? Queen c5+ attacks d4? queen c5-d4 (white pawn) blocked; along rank c5-d5; diagonal c5-d4; file c. King d2 maybe queen c5 controls d4 c? not check.
+- Qb2+? Queen b5-b2 along file b4 occupied bishop, cannot.
+- Qd5+? Queen b5-d5 along rank c5 empty d5. Queen d5+ attacks d2 along file d5-d2: d4 occupied by white pawn, blocked, so not check? queen d5 diagonal e4 f3; c5; file d down d4 occupied white pawn, no. Not.
+- Qe8? maybe.
+- Rc2+? Rook c3-c2+ attacks Kd2 horizontally. Can Kxc2? d2 to c2 capture rook. c2 protected by queen b5? Queen b5-b2 file blocked by bishop b4 at b4; diagonal b5-c4-d3-e2, no c2. Bishop b4-c3 (now empty? after rook moves c3 empty; bishop controls c3,d2,e1; c3 empty, d2 king! Wait bishop b4 diagonal c3 (empty), d2 (king) means bishop currently gives check? Actually at A before black move, is white king d2 in check from bishop b4 via c3 occupied by black rook, so blocked. If rook moves, bishop line b4-c3 (empty)-d2 king opens, so moving the rook could discover bishop check. For Rc2+, rook c3-c2, c3 becomes empty; bishop b4 now attacks d2 through c3, so white king is in check from bishop as well. The move Rc2+ also possibly illegal? It is black move giving check, fine. White king could capture rook c2? c2 square is on bishop b3? Bishop b4-c3-d2-e1. c2 not. Queen b5 controls? Queen b5-b2 blocked by bishop b4 at b4 along file b? queen b5 down: b4 occupied by own bishop, blocks. Queen b5-c4-d3-e2-f1; not c2. So Kxc2 maybe, but when king moves from d2 to c2, does it move out of bishop b4 diagonal? Bishop b4-c3-d2 (original). c2 not on that diagonal. Is c2 attacked by queen b5 horizontally? queen b5-c5-d5; vertical b-file blocked. Is c2 attacked by black king? no. So Kxc2 would win rook, but can king from d2 to c2? c2 occupied by rook, path one step. However is c2 occupied? yes. Square c2 might be controlled by bishop b4? Bish b4-c3-d2; c3; a3, a5, c5,d6,e7,f8. no. So if 35...Rc2+ 36.Kxc2, black just lost rook for maybe discovered check? But is the king allowed to capture a piece protected by bishop? c2 not protected. Wait black queen b5 controls b1? queen b5-c5, a5, b-file. c4, d3, e2, f1. c2 not. So bad for black. Unless 36.Kxc2 Qe2+ etc black still winning but not mate. Not immediate.
+
+- Bd6 maybe discovered? From b4 to d6, moving bishop may open queen? Bishop d6+ attacks K? King d2: bishop d6-c5-b4-a3; e5-f4-g3-h2; c? not d2. Not check.
+- Bc5? bishop b4-c5 maybe gives discovered check from rook c3 on? Already check? no.
+- Ba3? bishop b4-a3+? Bishop a3 attacks d? no. 
+- Rc2+? no.
+- Qa4? Check along file/rank? Queen b5-a4+ maybe queen a4+ attacks d? Queen a4-c2 diagonal a4-b3-c2-d1 (king d2 not); rank a4-d4 (d4 white pawn blocks); file a. no.
+- Qe2+ as above.
+- Qb6? etc.
+
+Need find black's forced mate. Maybe not immediate but black up.
+
+If after Kd2 black has no good checks? But can play Qe2+?? Actually Kxe2 maybe illegal due black rook c3 pin? Let's re-evaluate Qe2+ in A: black queen moves from b5 to e2. Path b5-c4 (empty), d3 (empty), e2. White king d2. The queen on e2 attacks d2 horizontally. White king at d2 could capture e2 by moving one step right. But is e2 square adjacent to black rook c3? Rook c3 attacks e3, c2, c1, c4, c5... not e2. Bishop b4 diagonal c3 (occupied by black rook!) blocks. Black pawn f? f7? pawn e6 attacks f5. So Kxe2 legal. But wait black rook c3 protects e3 not e2. So Qe2+ is a queen sacrifice not good unless forced mate after. After 36.Kxe2, material black R+B+pawns vs R+pawns, still black maybe winning slightly? Black has rook+bishop+pawns vs rook+5 pawns. Maybe but not immediate. Black would avoid.
+
+Could black simply Qxd4+? From b5 to d4? Queen b5-d? diagonal b5-c4-d3 no d4. queen b5-b? Qxd4+ from b2? Not.
+
+What checks exist in A:
+Qd3+, Qe2+, Qe5? Qd5? Qc5+ maybe queen c5 checks along file c5-c2? d4 blocks? Kd2.
+Rc2+ discovered, Qd7+? Queen b5-d7 diagonal c6 empty d7. Queen d7+ attacks d2 along file d7-d2: d4 white pawn at d4 blocks d-file? d7-d6 empty d5 empty d4 white pawn, so blocked. Not check.
+Qe8+? queen b5-e8 diagonal c6 clear? c6 empty, d7 empty, e8. Queen e8+ attacks d? queen e8-d7-c6-b5... Kd2 not.
+Qa5+? queen b5-a5+ attacks d2 diagonal a5-b4 (black bishop) blocked. no.
+Qb6+? queen b5-b6+ along file b6-b2: b5 vacated; Kd2? queen b6 file b, rank, diagonal b6-c5-d4 (white pawn) blocked. no.
+Qe5+ queen e5+ attacks h? Kd2 diff (2?); queen e5-d4 (white pawn) blocks diagonal to d4; e5-d5-c5; file e. Kd2 maybe queen e5-d4-c3 (rook) blocked. no.
+Qc4? Queen c4+ maybe attacks d? queen c4-d3-e2-f1, rank c4-d4 white pawn. Kd2 not.
+Qb8? no.
+
+Maybe 35.Kd2 is actually safe from immediate mate? But black can play Qd3+ and after Ke1, Qe2#? Let's explore.
+
+Line A: 35.Kd2 Qd3+.
+White only Ke1? Check.
+
+Position after 35.Kd2 Qd3+:
+White: Kd2, Rh1, pawns a2 d4 f2 f3 h2.
+Black: Kf7, Qd3, Rc3, Bb4, pawns a6 e6 g7 h7.
+Check by queen d3 adjacent vertical to d2.
+White legal moves:
+King d2 possibilities:
+- Kc1: attacked by rook c3 along file c3-c1 (c2 empty). Yes rook c3 controls c1, so illegal because moving into check (unless capture? no).
+- Ke1: Need check if queen d3 controls e2/f1 (not e1), rook c3 controls e3, c1. Bishop b4 line: b4-c3 occupied by black rook, blocked. White could Ke1. Is e1 occupied? no. Is e1 attacked by black king f7 no. Pawn d? e6 attacks f5. So legal.
+- Kc2: attacked by rook c3 along file c2, illegal.
+- Ke2: attacked by queen d3 diagonal e2, illegal.
+- Kd1: queen d3 controls d1 down through d2 vacated: d3-d2(empty)-d1, illegal.
+- Ke3: queen d3 controls e3 horizontally, illegal.
+- Kc3: occupied rook protected bishop, illegal.
+- Kxd3: queen d3 occupied, square d3 is protected by rook c3 horizontally adjacent (rook controls d3), and bishop? bishop b4-c3 own rook but rook protects. So illegal.
+So only 36.Ke1. Then black to move.
+Position B: White Ke1 Rh1 pawns a2 d4 f2 f3 h2. Black Kf7 Qd3 Rc3 Bb4 pawns.
+Black to move. What mate? Qd1+ perhaps. Need find checkmate.
+
+Black checks:
+- Qd1+ from d3 to d1 along file down: d2 empty, d1. Queen d1+ attacks Ke1 horizontally adjacent. Can white Kxd1? King e1 to d1 capture queen. Is d1 protected by rook c3? Rook c3 controls d3 rank, c1 file; not d1. Bishop b4 diagonal c3 occupied by rook, blocked to d2/e1 (king e1). Actually bishop b4 attacks e1 if c3 were empty, but c3 occupied by own rook, so bishop blocked. However queen d1 on d1: protected by rook c1? Rook c3 controls c1, not d1. Black king f7. Pawn e6? attacks d5. So Qd1+ might be captured Kxd1? But is d1 occupied/attacked by rook c3 along diagonal no. Bishop b3? no. But if king e1 to d1, is d1 attacked by bishop b3? Bishop b4-c3 occupied by rook blocking, so no. Is d1 attacked by rook c1? Rook c3 controls c1, not d1. So Qd1+ bad? Wait bishop b4 also diagonal a3, a5, c5... The rook on c3 blocks line to d2/e1, but d1 not.
+
+- Qe2# from d3 to e2. Queen e2+ attacks Ke1 along file e2-e1. Can king capture e2? King e1 to e2 if safe. e2 protected by rook c3? Rook c3-c2? Rook c3 controls e3, c2, not e2. Bishop b4 diagonal c3 occupied blocks. Queen e2 also perhaps protected by rook c3 along rank 3 no. So Kxe2 possible? From e1 to e2, e2 occupied queen, square e2. Is e2 attacked by bishop b5? no. But wait rook c3 controls e3, not e2. So can capture if not in line of bishop b4 via c3 blocked by rook. So not.
+
+- Qd2+ from d3 to d2. Queen d2+ attacks Ke1 along diagonal? queen d2 controls e1 diagonally yes. Can king Kxd2? King e1 to d2 captures queen. Is d2 protected by bishop b4 via c3? c3 occupied by rook, blocked. Rook c3 controls d3/c2, not d2. So maybe.
+
+- Qd5? 
+- Rc1+? Rook c3-c1+ along file c3-c1: c2 empty, c1. Rook on c1+ attacks Ke1 along rank c1-d1-e1. White king can? King e1 could capture? e1 to? rook c1 two squares away. Could Kd2 maybe? Let's see. 36...Rc1+ after Ke1. Is c1 protected? Bishop b4 attacks c3, d2, e1 (through c3 occupied? Actually bishop b4's line to c3 is occupied by? Rook moved from c3 to c1, so c3 empty! Thus bishop b4 now attacks d2 and e1. White king on e1 is already in check by bishop b4? Wait when rook moves off c3, the bishop b4 line b4-c3(empty)-d2(empty)-e1 king becomes active, so Rc1 would be discovered bishop check plus rook. But before black moves, is white king e1 already in check from bishop b4 if c3 were empty? c3 occupied by rook, so blocked. After Rc1, c3 empty, bishop b4 attacks e1 via c3,d2. So Rc1+ is double? The rook c1 also attacks e1 along rank c1-d1(empty)-e1. White king at e1 could capture? Need respond to double check by king move only.
+
+Could black have Rc1# immediate? Let's analyze 36...Rc1+ (from c3 to c1). Board: Black rook c1, bishop b4, queen d3, king f7. White Ke1. Attacks on e1: rook c1 along rank c1-d1-e1 (d1 empty) yes; bishop b4-c3-d2-e1 (c3 empty,d2 empty) yes. Double check. White legal moves:
+King e1 moves:
+- Kf1? from e1 to f1. Need attacked by queen d3 diagonal d3-e2-f1 yes queen controls f1. illegal.
+- Kd1? square d1: rook c1 controls d1 horizontally adjacent, and queen d3 controls d1 downward? queen d3-d2-d1 with d2 empty, yes. illegal.
+- Ke2? queen d3 controls e2 diagonal; rook c1? illegal.
+- Kd2? bishop b4 controls d2; queen d3 controls d2 vertically; illegal.
+- Kf2? from e1 to f2: queen d3? queen d3-f3 rank, e2 diag, f1 diag; not f2. Bishop b4 diagonal c3-d2-e1-f0; no. Rook c1 rank/file controls f1 not f2. Is f2 occupied by white pawn f2! King can't move there (own pawn).
+- Kf0 no.
+- Kd0 no.
+- Capture? King e1 could capture? It is in double check, can move to d1? no. Could capture bishop? too far. Could block rook line? double impossible. Could move to e? likely no moves. What about Kf2 occupied. Could capture own no. Could play Kf1 maybe queen f1. Could play Kd2 etc. This looks like checkmate if Rc1+ is legal. Wait white could interpose with something? In double check, only king moves. Is there any legal king move? Let's list all adjacent from e1: d1, d2, e2, f2, f1, (e0,d0,f0 off). d1 attacked by both queen d3 file and rook c1. d2 attacked by bishop b4 and queen d3. e2 attacked by queen d3 diagonal and rook c1? f2 occupied by own pawn. f1 attacked by queen d3 diagonal and rook? So no. What about Kxf2? own pawn, no. Could white move pawn f2? no in check. Thus 36...Rc1# appears checkmate! Need ensure black can play Rc1 from c3 to c1 path c2 empty? c3-c2 empty, c1 empty. Yes. But note black rook at c3 on move, white king e1, square c3. Rc1+ legal, opens bishop. This is a mate. So 35.Kd2 Qd3+ 36.Ke1 Rc1#. Thus Kd2 loses to mate in 2. Maybe white has alternative after Qd3+? We thought only Ke1. Yes. So Kd2 gets mated quickly.
+
+Candidate B: 35.Ke4.
+
+Position B0 after 35.Ke4:
+White King e4, Rh1 pawns a2 d4 f2 f3 h2.
+Black Kf7, Qb5, Rc3, Bb4, pawns a6 e6 g7 h7. Black to move.
+
+Need find black strongest; likely mate. Check options:
+
+1...Qd3+? Queen b5-d3. Queen d3+ attacks Ke4 diagonally d3-e4 (adjacent). White king options.
+2...Qe2+? Queen b5-e2. Queen e2+ attacks Ke4 along file e2-e4: e3 empty e4 king, yes. 
+3...Qd5+? Queen b5-d5. Queen d5+ attacks e4 diagonal, yes.
+4...Qd7? 
+5...Bd6? Bishop b4-d6+ maybe attacks e5 f4 g3 h2; not Ke4? bishop d6-c5-b4-a3 / e5-f4-g3; Ke4 not.
+6...Bc5? Bishop b4-c5 attacks e3? King e4? bishop c5-d4 (white pawn) blocks to e3; rank c5-e5? no.
+7...Qe5+ from b5-e5: queen e5+ attacks e4 along file adjacent, yes. Could be captured? King e4 to e5 if safe.
+8...Qc5 maybe check on e? queen c5 controls e3, e? not.
+9...Qb6? queen b5-b6 controls e3 diagonal? b6-c5-d4 (white pawn) blocked to e3; not.
+10...Qa5? etc.
+11...Rc4+? Rook c3-c4+ attacks e4 along rank c4-d4 (white pawn at d4 blocks). Since d4 occupied, no.
+12...Bd2 maybe? Bishop from b4 to d2 through c3 occupied by rook, cannot.
+13...Bc5 maybe black can.
+14...Qb2+? queen b5-b2 path b4 occupied by bishop, blocked.
+15...Rxf3+ as before. Could be strong.
+
+Need analyze 35.Ke4. White king on e4 maybe can capture d4? Let's see black move that forces mate.
+
+Since black queen b5 currently gives some control. One immediate check: 35...Qd3+.
+
+Line B1: 35.Ke4 Qd3+.
+Board: Black queen d3, rook c3, bishop b4, king f7. White Ke4, Rh1, pawns.
+
+Check from queen d3 to e4 diagonal. White king legal moves:
+- Kf4? from e4 to f4. Is f4 attacked? queen d3 controls e4, f5, e2, f1, d4, etc; queen d3 diagonal e4 (king origin), f5; rank f3; file d. f4 diff (2,1) no. Rook c3 controls f3 rank, not f4. Bishop b4 diagonal c5-d6-e7-f8 and a3,a5; not f4. But maybe queen d4? legal. Need also square f4 occupied? empty. Could move Kf4. 
+- Kd4? from e4 to d4 occupied by own pawn, cannot.
+- Kf5? from e4 to f5. Is f5 attacked by queen d3? queen d3-e4-f5 yes, so illegal unless capture? no.
+- Kd5? e4 to d5. Queen d3 controls d5 along file d3-d5 (d4 occupied by white pawn blocks!), so maybe? Also black pawn e6 attacks d5, and queen b5? But check from queen. d5 attacked by pawn e6, illegal.
+- Ke5? from e4 to e5. Queen d3 controls e4 not e5? queen d3-e4-f5; d3-e3; d3-d5; e5 maybe queen d3-d4-e5 diagonal? d3-e4 (not e5), rank. Bishop b4-c5-d6-e7-f8, controls c5 d6 etc; not e5. Pawn e6? occupies e6 attacks d5/f5. Black king f7. Could Ke5? need path? Check from queen d3 on e4; moving to e5 might still be same file? Queen d3 controls e5 diagonal d3-e4(origin)-f5, no. Square e5 attacked by bishop b4? bishop b4-c5-d6-e7-f8; not e5. Rook c3 controls e3/c5? Rook c3 rank to e3; file c5. e5 no. Pawn g7? attacks f6. So Ke5 maybe legal if not into pawn? black pawn e6 attacks d5/f5, not e5. But is e5 occupied? empty. However from e4 to e5, is e5 in check by queen b5? queen no longer b5. Could.
+- Ke3 back: queen d3 controls e3 horizontally (d3-e3), illegal.
+- Kf3: e4 to f3. Square f3 has own pawn, cannot unless capture? own.
+- Kd3: capture queen? e4 to d3 occupied queen. Is d3 protected by rook c3 horizontally adjacent c3-d3, yes rook controls d3; also bishop? illegal.
+- Kf4 as above.
+- Kd4 occupied.
+- Kf5 illegal diagonal? queen d3-f5 yes. 
+- Kd5 attacked by e6 pawn.
+
+So possible after Qd3+: Kf4 or Ke5. Need check other attacks:
+- Kf4 maybe black mate.
+- Ke5 maybe.
+
+Let's find better black check.
+
+B2: 35.Ke4 Qd5+ (queen b5-d5). Path b5-c5 empty-d5. Queen d5+ attacks e4 diagonal. White king moves:
+White Ke4. Queen d5 attacks e4; also d4 file? queen d5-d4 (white pawn adjacent) controls. Legal:
+Kf4? From e4 to f4. Queen d5 controls f5 rank, e4 diag, f3 diag, e6, etc. f4 diff (2? d5-f4 = (-?)) not attacked by queen (d5-e4-f3; d5-e5-f5; d5-d4). Rook c3 controls f3 rank, not f4. Bishop b4 diagonal c5-d6-e7-f8, c3 occupied. f4 maybe safe? Pawn? e6 attacks f5, g7 f6. likely legal.
+Kd4 occupied by pawn; Kf5? queen d5 controls f5 horizontally, illegal; Ke5? queen d5 controls e5 horizontally, illegal; Ke3? queen d5 controls e4, e? not e3 maybe, but from e4 to e3: queen d5-d3 diagonal through e4(origin)-f3, not e3; rook c3 controls e3 along rank c3-d3-e3, so e3 attacked by rook, illegal; Kd3? queen d5 controls d3 along file d5-d4 pawn blocks, but rook c3 controls d3, maybe; Kd3 from e4 to d3. Is d3 attacked by rook c3 horizontally adjacent yes, illegal. Kf3 occupied pawn and queen d5 diagonal e4 f3. Kd4 occupied. So only Kf4 maybe? Also Kf4.
+
+If only Kf4, black may mate.
+
+B3: 35.Ke4 Qe2+ (b5-e2). Check along file e2-e4 through e3. White replies:
+White Ke4. Need address. Legal king moves:
+- Kf4: from e4 to f4. Queen e2 controls f3 (occupied by pawn), g4, e-file, rank. f4 attacked by queen e2? diff (1,2) no. Rook c3 controls f3, c4. Bishop b4 controls c5-d6 etc, a3. f4 maybe safe?
+- Kd5? queen e2 controls d3-c4-b5-a6, etc; e-file. d5? maybe attacked by pawn e6? e6 attacks d5, yes illegal.
+- Kf5: queen e2 controls f3 (blocked? but attack line along diagonal e2-f3-pawn; beyond f4-g5, not f5). Rook c3 controls f3 rank not f5. Bishop b4-c5-d6-e7-f8, not f5. Pawn e6 attacks f5, so illegal.
+- Ke5: queen e2 along file e2-e3-empty-e4 origin-e5 maybe if move, queen controls e5 vertically? Queen on e2: e3 empty, e4 origin (king moving), e5 beyond, no blocking? Once king moves from e4 to e5, line e2-e3(empty)-e4(empty)-e5 king, yes queen attacks e5 along file! So illegal.
+- Kd4 occupied.
+- Kf3 own pawn, and queen controls.
+- Kd3: e4 to d3. Queen e2 controls d3 diagonal, illegal.
+- Ke3: e4 to e3. Queen e2 controls e3 vertically adjacent, illegal.
+- Kf4 possible perhaps.
+- Kd5 attacked.
+- Kxd? king cannot.
+Thus only Kf4 maybe. So black can force Kf4.
+
+B4: 35.Ke4 Qe5+ maybe. Let's see if queen e5+ can be captured by Kxe5? White king e4 to e5. Is e5 protected?
+After 35...Qe5+ from b5-e5 path c5,d5 empty,e5. Black queen e5. White king e4 adjacent e5. Square e5 attacked by:
+Bishop b4 diagonal c5 (empty? but wait queen e5 moved from b5 freeing c5? bishop b4-c5 occupied? c5 empty, d6, e7, f8; not e5. Other diag a5, c3 occupied rook; blocked to d2/e1. Rook c3 controls e3 and c-file, not e5. Black king f7 controls e6/e7/f6/g6/f7 etc not e5. Pawn e6 attacks d5/f5, not e5. So Kxe5 wins queen unless e5 occupied? White can play 36.Kxe5. Is e5 in line of rook c3 horizontally c3-d3-e3, not. Bishop b4-c5-d6-e7, not. So Qe5 bad.
+
+B5: 35.Ke4 Bd6? Not check? Actually bishop b4-d6, bishop d6+ attacks f4/e5/c5/b4/a3 and e7 etc. King e4 not on those diagonals? Bishop d6-c5-b4-a3; d6-e5-f4 (king e4 no); c7; e7; so no check. Maybe 35...Bc5? Bishop c5+ attacks? Bishop c5-d4 (white pawn) then e3, c? King e4 is adjacent diagonal c? Bishop c5-d4 pawn blocked, b4; d6-e7; no check. Not.
+
+B6: 35.Ke4 Rxf3+ as noted. White can Kxf3? From e4 to f3 capture rook on f3. But f3 occupied originally white pawn; if rook captures pawn, f3 has black rook. Is f3 protected? Queen b5 controls f? b5-c5-d5-e5-f5 rank, diagonal b5-c4-d3-e2-f1; not f3. Bishop b4 diagonal c3 (now empty? rook moved to f3, c3 empty), d2, e1; a5,c5,d6,e7,f8. Not f3. Black king f7 controls f6/e7/g7/e6/g6; not. Pawn g? g7-g? attacks f6/h6; e6 attacks f5; h7 g6. So Kxf3 legal. But after Kxf3, queen can maybe Qd3+.
+
+B7: 35.Ke4 B? Could black have Qd7 mate etc.
+
+Candidate C: 35.Kf4.
+
+Position C0: White Kf4 Rh1 pawns a2 d4 f2 f3 h2. Black Kf7 Qb5 Rc3 Bb4 pawns a6 e6 g7 h7. Black to move.
+
+Need find checks. 
+Checks:
+- Qd3? Does queen d3 check Kf4? We said no (queen d3 controls f5, f3, e4, e3, f1, d-file, rank; King f4 not).
+- Qe2? Queen e2 check Kf4? Queen e2 controls f3 (white pawn on f3 blocks diagonal to g4); f2 (white pawn); e-file; rank. King f4: queen e2-f3 pawn blocks line along diagonal e2-f3-g4-h5. King f4 not attacked. Not check.
+- Qd5? Queen d5 controls f3 (not f4), e4, f5, e6, d4. King f4? Not.
+- Qe5+ as before queen e5 attacks f4 diagonal. But Kxe5? White king f4 adjacent to e5, can capture if e5 safe. e5 protected by bishop b? bishop b4-c5-d6-e7-f8, not e5; rook c3-e3 rank; pawn e6 attacks f5/d5; king f7 controls e6/f6/g6; no. So Qe5+ loses queen to Kxe5? But wait black queen b5 to e5 path c5 empty,d5 empty. King f4 to e5 captures. Is e5 occupied? yes queen. Is e5 adjacent to black pawn e6? A black pawn moves attacks d5/f5, not e5. So yes.
+- Qc5? Queen c5 maybe check along diagonal c5-d5-e5-f5, not Kf4, rank c5-f5 includes f5, diagonal c5-d4 (white pawn blocks) to e3; no.
+- Qd3? no.
+- Qb8+? queen b5-b8 path b6 empty b7 empty b8; queen b8+ checks along rank b8-f8? King f4 no; diagonal b8-c7-d6-e5-f4 yes! Queen b8 gives diagonal through c7 empty,d6 empty,e5 empty, f4 king. Path b5-b8: b6 empty, b7 empty, b8 empty. So Qb8+ is a check along diagonal b8-c7-d6-e5-f4. Is there any blocking/capture? White king maybe move. Black has discovered? This is possible. Also queen could go h5?
+- Qb6? Queen b5-b6 check along diagonal b6-c5-d4 (white pawn blocks) to e3; not.
+- Qd3 doesn't.
+- Qc5 maybe if it attacks f2? no.
+- Qe8? queen e8 controls f? diagonal e8-f7 (black king) blocked.
+- Qe5+ bad.
+- Rxf3+ as before: from c3 to f3 capturing pawn. Does rook on f3+ check Kf4? Rook f3 attacks f4 vertically adjacent, yes. White king f4 could capture Rxf3? King f4 to f3 (one down) capture rook. Is f3 protected by queen b5? Queen b5 diagonal c4-d3-e2-f1, rank b5-f5; not f3. Bishop b4 diagonal c3 (empty after rook moves), d2, e1 and a5,c5,d6; not f3. Pawn g7 attacks f6; e6 f5; h7 g6. King f7 no. So Kxf3 legal. But maybe black queen b5 protects f? no.
+- Rc5? check? Rook c3-c5+ along rank c5-f5? King f4 not same rank/file. Rook c4 maybe? Rook c4+ attacks f4 along rank c4-d4 (white pawn blocks). If white pawn d4 blocks, no check. But black could capture d4+?
+- Rc4+ maybe not due d4.
+- Rc2? no.
+- Bd6+ from b4-d6: Bishop d6+ attacks f4 diagonal d6-e5-f4. Yes, if e5 empty. Bishop b4-c5 (empty), d6. So 35...Bd6+ is check. White king f4 could capture? K? King f4 to e5 (not on bishop line?) Need respond.
+- Bc5? Bishop c5+ maybe along diagonal c5-d4 white pawn blocked, not Kf4.
+- Bd2+? From b4-d2 path c3 occupied by rook! Can't.
+- Ba3? Bishop a3? Bishop b4-a3+ diagonal a3-b2-c1? King f4 no.
+- Bc3? occupied.
+- Rc4? no.
+- Qb8+ as above.
+- Qd3+? no.
+- Qg5+? Queen b5-g5 along rank b5-c5 empty d5 empty e5 empty f5 empty g5. Queen g5+ attacks f4 diagonal (g5-f4) yes check. Path clear? b5-c5 empty, d5 empty, e5 empty, f5 empty, g5. Queen g5+ is possible. White king f4 can capture? Kf4 to g5 capture queen if safe. Square g5 protected by black king f7? king f7 controls g6/g7/f6/e6/e7/e8/f8/g8, not g5. Bishop b4 diagonal c5-d6-e7-f8 or c3; not g5. Rook c3 rank/file c5; pawn h7 attacks g6, h? g7 attacks h6/f6, e6 f5. g5 maybe safe? But pawn h? h7-h6. Black queen on g5 adjacent to king f4 diagonal; can king move to g5? From f4 to g5 one step diagonal. Is g5 occupied queen. Is g5 attacked by rook c3 along rank c3-d3-e3-f3 (white pawn at f3 blocks) not; file c. Bishop b4-c5 (empty)-d6-e7; b4-c3 occupied by rook blocks. Pawn f? h? e6 attacks f5, g7 attacks f6/h6. So Kxg5 wins queen if path. But is g5 maybe protected by queen? no. So Qg5+ bad.
+- Qh5? queen b5-h5 along rank c5 empty,d5,e5,f5,g5,h5. Queen h5+ attacks f3? King f4? queen h5-g4-f3 (white pawn), h5-g5-f5-e5-d5; not f4 diff (2? h5-f4 = -2,-1) no.
+- Qe2? no.
+- Qb8+ maybe.
+
+What about 35...Qd3+ maybe no, so black may have fewer checks. But can make non-check winning.
+
+We need identify which move is strongest. likely Kf4 forces black to less forcing? Let's analyze 35.Kf4 in detail. Black might have a forced mate but maybe longest.
+
+Consider 35.Kf4 Rxf3+! 36.Kxf3? maybe not forced? Let's see black could then Qd3+ etc. But if white can capture rook, black still has Q+B+pawns vs R+pawns. Maybe black has better.
+
+After 35.Kf4, black could simply Qd3, threatening? Not check but black may threaten Qxf3#? Let's look for immediate mate in one after Kf4. Is black currently giving check? need any move delivering mate:
+- Qe5+? Kxe5.
+- Bd6+? Kf4, can K? 
+- Qg5+? Kxg5.
+- Qb8+? White maybe Kf? Not mate.
+- Rxf3+? White can Kxf3? But wait if Kf4 is on f4, after ...Rxf3+ (rook from c3 to f3), the rook on f3 is protected by queen b5 along rank b5-f5? no. But what about pawn g7? no. Kxf3: King f4 to f3. Is f3 occupied by rook; square f3 attacked by queen b5 along diagonal b5-c4-d3-e2-f1 (no f3), rank b5-f5 (no), bishop b4 diagonal c3 (empty), d2, e1, a5,c5,d6; no. Black king f7 along king? f7 to f3 no. pawn e6 attacks f5; g7 f6. So 36.Kxf3 definitely. Then black has queen b5, bishop b4, king f7, pawns a6 e6 g7 h7 vs White Kf3 Rh1 pawns a2 d4 f2 h2 (f3 pawn gone). Black may have Qd5+ etc. Not sure.
+
+Maybe 35.Kf4 is illegal? Given legal includes. 
+
+Let's evaluate with material and king safety. Kf4 moves toward black pieces, maybe allows Qd5 threatening Qxf3. Kd2 gets mated, Ke4 likely mated. Kf4 may avoid immediate mate due king can capture queen threats. Likely answer Kf4.
+
+But need be certain; could engine prefer 35.Ke4 because it's not mate in 1? Let's find mating lines.
+
+Let's use systematic search for black after each move to see shortest forced mate. Since answer only UCI, but we need choose.
+
+We can attempt tactical manual.
+
+Consider 35.Kf4. Black to move. What is a winning forcing move? Perhaps 35...Bc5! (discovered? not check) threatening? Actually white in check? After Kf4, is white still in check from rook c3 along 3rd? King moved off rank e3 to f4, no. So black can make quiet. Black should have a mate.
+
+Maybe there's an immediate checkmate with 35...Qe2! despite not check? Let's find black checks after Kf4 accurately. We may have missed queen checks due king's position. Let's list all black moves that attack Kf4.
+
+Coordinates K at f4. Attacked by:
+- Black queen b5: lines to f4? Vector from b5 to f4 = (4,-1), not queen line.
+Could move queen to h5, e5, g5, d3, e2, c4, etc. Need destination q such that Kf4 is on queen line. A queen would need same rank (4), same file (f), same diagonal (±). Candidate destinations:
+Same rank 4: any square on rank 4: a4,b4(occupied bishop),c4,d4(white pawn),e4,f4 king,g4,h4. Queen from b5 can move to a4 (diag), c4, d4 occupied, e4, g4? b5-g5 not. Checks if queen on rank 4 with clear line to f4. Could move Qe2? not.
+Same file f: queen from b5 to f5 (rank), not f4. Queen could go f1 diagonal b5-c4-d3-e2-f1; then attacks f4 along file f1-f4 if f2 white pawn at f2 blocks! no. Queen f5 checks along file f5-f4 adjacent if destination f5, but queen from b5 to f5 along rank b5-c5-d5-e5-f5 (clear?) c5 empty,d5 empty,e5 empty,f5. Queen f5+ attacks f4 vertically downwards adjacent. Can white Kxf5? King f4 to f5 capture queen. Is f5 protected by e6 pawn (black pawn e6 attacks f5!) Yes! Black pawn e6 protects f5. Rook c3 controls f3. Bishop b4 controls c5,d6,e7,f8; not f5. Queen f5+ might be strong. Let's analyze. 35...Qf5+! Queen b5 to f5. Path b5-c5 empty d5 empty e5 empty f5. Queen f5 attacks Kf4 along file adjacent. White king options:
+- Kxf5? King f4 to f5 capture queen. Square f5 is protected by pawn e6 (e6 attacks f5), and maybe rook c3? rook rank c3-f3 no. Since pawn e6 protects, Kxf5 illegal. 
+- K moves. This could be mate. Great. Need analyze.
+
+After 35.Kf4 Qf5+! check. White king at f4. Legal moves to escape:
+Positions: White Kf4, Rh1, pawns a2 d4 f2 f3 h2. Black Qf5, Rc3, Bb4, Kf7, pawns a6 e6 g7 h7. Black queen f5 attacks f4 vertically up/down. Also f5 controls f4, e4,g4,e5,g5,f-file, rank.
+
+White king legal moves from f4:
+- Kg3 (f4 to g3). Is g3 attacked? Queen f5 controls g4 (not g3? Qf5-g4-h3 diagonal; f5-g5; f5-e5; f5-f3 (white pawn at f3 blocks down file! Actually queen f5 down file f4 king, f3 white pawn behind; queen controls f4 current, not g3). Rook c3 controls g3 along rank c3-d3(empty)-e3(empty)-f3 (white pawn) blocks before g3, so rook c3 does NOT control g3 because f3 blocks? It controls d3, e3, f3 occupied white pawn, stops. Bishop b4 diagonal c3 (occupied rook) blocked. Pawn h7 attacks g6, g7 attacks h6/f6, e6 attacks f5 (queen) and d5. King f7 controls g6/g7/f6/e6 etc not g3. Maybe Kg3 legal? But need square g3 maybe attacked by queen b? Queen f5 controls g4, e4, f4; not g3.
+- Ke3 (f4 to e3). Square e3 attacked by rook c3 along rank c3-d3 empty-e3 yes, illegal. Also queen f5.
+- Ke5 (f4 to e5). Square e5 attacked by queen f5 horizontally adjacent! queen controls e5. Also black pawn? illegal.
+- Kg5 (f4 to g5). Square g5 attacked by queen f5 horizontally adjacent (f5-g5), illegal.
+- Kxf5? capture queen on f5: protected by e6 pawn, and maybe king f7? illegal.
+- Kf3 (down): square f3 occupied by own pawn, cannot.
+- G4 (f4 to g4): Queen f5 controls g4 diagonal, illegal.
+- E4 (f4 to e4): Queen f5 controls e4 diagonal, illegal.
+- E? So only Kg3 maybe? Also Kf? Let's check Kf4 to e3 attacked by rook; f3 own; g3 possible; e4 queen; g4 queen; e5 queen; g5 queen; f5 queen. Thus only 36.Kg3! if legal. Is g3 perhaps attacked by bishop b4 via a5? Bishop b4-c3 occupied, blocked. Rook c3 line to g3 blocked by white pawn f3 at f3? Wait path c3-d3 empty-e3 empty-f3 occupied white pawn. Rook attacks f3, not beyond to g3. Since king moves from f4 to g3, note f3 remains occupied. So g3 may be safe. But maybe black pawn h7-h? no.
+
+After 35...Qf5+ 36.Kg3. Black to move. White king g3. Black still queen f5, rook c3, bishop b4. Black can Qg4+? Let's see. Position: White Kg3, Rh1 pawns a2 d4 f2 f3 h2. Black Qf5 Rc3 Bb4 Kf7. White king g3. It is black's second move (after Qf5+). Can black mate? Maybe 36...Qxf3+! Queen f5xf3+ along file down f5-f3: f4 empty, f3 white pawn. Queen on f3+ checks along? Queen f3 attacks g3 horizontally adjacent. White can Kxf3? King g3 to f3 capture queen. Square f3 protected by rook c3 along row c3-d3-e3-f3: yes rook c3 controls f3 (path d3 empty,e3 empty). Also bishop b? and maybe pawn. So Kxf3 illegal. White king options after 36...Qxf3+:
+K at g3, queen f3 adjacent horizontally (f3-g3). Check. Legal moves:
+- Kh4? from g3 to h4. Queen f3 controls h3 rank, g3; diagonal f3-g4-h5; f3-g2-h1; file. h4 not attacked by queen f3? diff (3,? f3-h4 =2,1 no). Rook c3 rank/file: c3-h3 (but f3 queen blocks); file c, no. Bishop b4-c5-d6-e7-f8 or a5, c3 occupied. Pawn h7 attacks g6, g7 f6/h6, e6 f5/d5. h4 maybe safe.
+- Kf4? queen f3 attacks f4 vertically file, yes illegal.
+- Kg2? from g3 to g2. Queen f3 controls g2 diagonal, illegal.
+- Kh3? queen f3 controls h3 rank, illegal (f3-g3 vacated-h3).
+- Kf2? from g3 to f2. f2 has own pawn, cannot. Also queen.
+- Kf3 capture queen protected rook, illegal.
+- Kh2? from g3 to h2. Square h2 has own pawn, cannot.
+- G4? queen f3 controls g4 diagonal, illegal.
+- H? (g4) queen.
+- f4 queen.
+Thus only Kh4 maybe. 36...Qxf3+ 37.Kh4. Then black has Qxf2+? etc. Continue may mate.
+
+Alternatively after 36.Kg3, black has Qg4+? Queen f5-g4+? Queen g4+ attacks Kg3 vertically adjacent? queen g4-g3 yes check. White king can Kxg4? From g3 to g4 capture queen. Is g4 protected by rook c4? Rook c3-c4? rook controls g3 rank, c4 file. Bishop b4 diagonal c3 occupied; pawn h7-h? h7-h5 attacks g4? Black pawn h7 moves down to h5, attacks g4 if at h5? Pawn h7 attacks g6 only. e6 attacks f5. f7 king attacks g6/g7/f6/e6. So Qg4+ maybe king Kxg4 if g4 safe? Is g4 attacked by bishop b4-c3 (occupied rook) blocked. Rook c3 rank to g3, file g4? no. So bad maybe.
+
+What about 36...Qxf3+ seems promising, as queen on f3 protected by rook c3. Need see if white has alternative to Kh4. At g3, check queen f3:
+White could block with? In check along rank f3-g3 adjacent; can capture queen with Rh3? White king g3 could maybe Kxf3 illegal due rook c3 protecting. Could white play Rf1? to block/ capture? The check is queen adjacent attacking king horizontally. You can respond by moving king, capturing queen, or interposing? Queen attacks along rank f3-g3 adjacent no squares between, cannot block. Could capture queen with another piece? White rook h1 can? Rh3? Rook h1 to h3 maybe could block? No check line adjacent f3-g3, only square between none. White pawn f2 moves? no. King must move. We listed Kh4 only maybe also Kf4? queen f3 controls f4 along file f3-f4 yes; Kg2 queen f3 diagonal g2; Kh3 queen f3 rank; Kxf3 illegal; Kh2 occupied; Kf2 occupied/queen; g4 queen diagonal; h4 only. So forced 37.Kh4.
+
+After 35.Kf4 Qf5+ 36.Kg3 Qxf3+ 37.Kh4.
+Position: White Kh4, Rh1 pawns a2 d4 f2 h2 (f3 gone). Black Qf3, Rc3, Bb4, Kf7, pawns a6 e6 g7 h7. Black to move 37...? (Move count: 35 Kf4, 35...Qf5+, 36.Kg3, 36...Qxf3+, 37.Kh4, now black move 37...). Black can Qxf2+? Queen f3 to f2 capture pawn+ along file f3-f2 (one down) f2 white pawn. Queen f2+ attacks Kh4 along diagonal f2-g3-h4, yes check. Is queen safe? White might? Let's analyze. After 37...Qxf2+ (queen f2 capturing pawn, check along diagonal f2-g3-h4). White king h4 in check. Legal moves. Or black has Qg4# maybe.
+
+At Kh4, black to move. Checks:
+- Qxf2+ (queen captures f2)
+- Qg4+ (queen f3-g4+; attacks h4 diagonal? queen g4-h4 horizontally? Actually queen g4 controls h4 along rank -> check. Can king capture? Kh4xg4: h4 to g4. Square g4 occupied queen. Is g4 protected by bishop b4? Bishop b4-c3 occupied rook, blocked. Rook c3 controls g3 not g4. Pawn h7 attacks g6. e6 f5. King f7 controls g6. g4 maybe safe? But is g4 attacked by queen? If king h4 captures queen g4, square g4 might be attacked by rook c4? no. So Qg4+ might blunder to Kxg4 if legal; but maybe occupied? no. Not.
+- Qh3+ queen f3-h3 along rank f3-g3(empty? g3 vacated)-h3. Queen h3+ attacks h4 vertically adjacent. Can Kxh3? King h4 to h3 capture queen. Is h3 protected by rook c3 along rank c3-d3-e3-f3 (queen origin now empty) -g3-h3 path: d3 empty,e3 empty,f3 empty,g3 empty,h3. Rook c3 controls h3 along rank! Yes rook c3 protects h3 (since no blockers? d3 empty, e3 empty, f3 vacated, g3 empty). So Kxh3 illegal. Queen h3+ likely strong.
+- Qg4? no.
+- Qf4+? queen f3-f4+ along file up one f4; attacks h4 rank f4-g4-h4. Can K? 
+- Qe2? 
+- Qxd3? no.
+- Qc6 etc.
+
+Need find best. But material is winning; likely black has forced mate. The key is which first move for White delays.
+
+Let's also analyze candidate Ke4 and Kd2 to compare. Kd2 forced mate in 2 (Qd3+ Rc1#?) Actually after 35.Kd2 Qd3+ 36.Ke1 Rc1#. That's mate in 2. So Kd2 terrible.
+
+Candidate Ke4: need see if black has mate in 1/2. Try 35...Qf5! maybe? Queen b5-f5+? From b5 to f5. Does queen f5 check Ke4? Queen f5 attacks e4 diagonal (f5-e4) yes. Path b5-c5 empty d5 empty e5 empty f5. At Ke4, queen f5+ check. White possible Kd? Let's analyze. If this is devastating.
+
+After 35.Ke4 Qf5+!
+White K e4. Queen f5 attacks e4 diagonal. Also queen f5 controls d? Legal king moves:
+Position: White Ke4 Rh1 pawns a2 d4 f2 f3 h2. Black Qf5 Rc3 Bb4 Kf7 pawns.
+Check along diagonal f5-e4. King moves from e4:
+- Kd3? e4-d3. Queen f5 controls d3? f5-e4 (origin)-d3 yes queen controls d3 through e4 vacated? Path f5-e4(empty after king moves)-d3, yes queen attacks d3, illegal. Also rook c3? 
+- Kf4? e4-f4. Queen f5 controls f4 vertically adjacent, illegal.
+- Kd5? e4-d5. Square d5 attacked by queen f5 along diagonal f5-e4(origin)-d3, not d5; rank f5-d5: e5 empty, d5, yes queen f5 controls d5 horizontally! f5-e5-d5, so illegal. Also pawn e6.
+- Kf5? capture queen? e4 to f5. Square f5 occupied queen, protected by pawn e6 (e6 attacks f5) and maybe rook c3? e6 black pawn yes. So Kxf5 illegal.
+- Ke5? e4-e5. Queen f5 controls e5 horizontally adjacent, illegal.
+- Kf3? own pawn and queen f5 ranks.
+- Kd4 occupied own pawn.
+- Ke3? e4-e3. Queen f5 controls e4 origin, f3; not e3? queen f5-e4-d3 diagonal, rank f5-e5-d5; file f. e3 maybe not queen. But rook c3 controls e3 along rank c3-d3(empty)-e3, yes rook attacks e3. Illegal.
+- Kd? Only maybe Kd5 etc. Looks like no moves? What about Kf4 attacked queen; Kd3 queen/rook; Ke5 queen; Kf5 queen protected. Could capture d4? no. Is there any legal king move? e4 to d4 occupied; e4 to f4 queen; e4 to e5 queen; e4 to f5 queen protected; e4 to d5 queen rank; e4 to d3 queen diag; e4 to e3 rook; e4 to f3 own. Thus 35...Qf5+ may be checkmate immediately! Wait need consider white can capture queen with something else? White rook h1 to? Check by queen f5 attacking e4. Could white play Kxf5? illegal due pawn e6, but what about f3 pawn could capture? White pawn f3 moves diagonally to e4 or g4, not queen f5. Pawn? white pawn f3-f? no. Could white block line between f5 and e4? Adjacent diagonal no. Could capture queen with Rh5? no. In check, only king moves or capture queen/block. Block square? Line f5-e4 one step adjacent; cannot interpose. Queen f5 could be captured by rook? Rh5 from h1 to h5 path? rook cannot diagonal, could play Rh5 maybe block? No need address check, but if queen f5 checks K e4 along diagonal f5-e4; interpose on e4? king itself; no. Could move pawn? no. So if no king move, it's checkmate!
+
+Let's verify 35...Qf5+ after 35.Ke4 is legal path: b5-c5 (empty), d5 (empty), e5 (empty), f5 (empty). Yes. Is square f5 maybe occupied? no. Queen f5 protected by e6 pawn. It also maybe gives check. Black king f7; note black own king f7 and queen f5 same file with king? black king f7, queen f5 with f6 empty f? fine. White king e4 cannot capture because e6 pawn covers f5. So 35.Ke4 seems loses to Qf5#? Let's check if white king can move to d5 capturing? We said d5 attacked by queen f5 horizontally f5-e5(empty)-d5, yes. Also black pawn e6 attacks d5, so doubly. Kd3: queen f5-d3 diagonal f5-e4 (origin vacated)-d3; yes queen controls d3. Kf3 occupied by own pawn; could king capture own no. Kd4 own pawn; Ke5 queen; Kf4 queen; Kf5 q protected. Ke3 rook. So checkmate indeed! Is 35.Ke4 legal? It walked into mate in one. So not best.
+
+Candidate Kf4: after 35.Kf4 Qf5+ was check but king can go Kg3. Maybe also 35...Qf5+ is best.
+
+Candidate Kd2 maybe Qd3+ mate in 2. Candidate Kf4 maybe can prolong/maybe draw? Let's analyze Kf4 line to see if black has an even faster mate. But among legal, Kf4 clearly best if Kd2/ Ke4 lose faster. It might be only move avoiding mate in 1/2. We likely choose 35.Kf4. Need ensure no alternate stronger move is perhaps Kf4, likely.
+
+However, the final answer only UCI, not need detailed. But need be absolutely sure that Kf4 is legal/strongest. Let's continue verify if after 35.Kf4 there is maybe an immediate mate by Qf5+ as we analyzed, but white can Kg3, so not mate. Could black have 35...Qd5! (check?) Let's find shortest mate after Kf4; maybe black also has mate in 1? We need not if Kf4 is only non-immediate.
+
+Check 35.Kf4: Is Kf4 legal? Need initial position in check by rook c3 along rank c3-d3 empty-e3 origin. King moves to f4. Is f4 attacked by anything? Let's verify initial: black queen b5: diagonal b5-c4 (empty), d3 (empty), e2, f1; rank b5-f5; file b. f4 not. Rook c3: rank c3-f3; file c4; f4 not. Bishop b4: diagonal c3 occupied own rook, so blocked; other diag a5, c5,d6,e7,f8; a3. f4 not. Bishop b4 maybe attack e? no. Black king f7: adjacent squares e6/e7/e8/f6/f8/g6/g7/g8. f4 not. Pawns: e6 attacks f5; g7 attacks f6; h7 g6; a6 b5. f4 not. So legal. Good.
+
+Could there be a move like Rh3 blocking check, but legal list says only three king moves. So yes.
+
+Need choose among Kd2, Ke4, Kf4. Kf4 avoids mate in 1; Kd2 maybe mate in 2; Ke4 mate in 1. So Kf4 strongest.
+
+But let's not rush: Is 35.Kd2 perhaps also not mate because after Qd3+ Ke1 Rc1# maybe White can play Kf1 or interpose? Let's double-check Rc1# after Kd2 Qd3+ Ke1:
+Position after 36.Ke1: White King e1, rook h1, pawns a2 d4 f2 f3 h2. Black Qd3, Rc3, Bb4, Kf7, pawns.
+Black to move 36...Rc1+ from c3 to c1. But is path c2 empty? Yes. Rook c1 gives check along rank c1-d1-e1. Also bishop b4 diagonal c3 (now empty)-d2-e1, yes. Double. White responses:
+King at e1. Adjacent squares:
+d1: Occupied? empty. Attacked by queen d3 along file d3-d2(empty)-d1 (yes) and rook c1 along rank c1-d1. Illegal.
+d2: empty. Attacked by queen d3 vertically adjacent (d3-d2), bishop b4-c3-d2, rook c1 diagonal no. Illegal.
+e2: empty. Attacked by queen d3 diagonal d3-e2, and rook? e2 not. Illegal.
+f2: occupied by white pawn. Could king capture own no. But can the pawn move? in check no. 
+f1: empty. Attacked by queen d3 diagonal d3-e2-f1. Also rook c1? rank c1-d1(empty)-e1(origin)-f1 beyond maybe if d1 empty e1 vacated; rook controls f1 too. Illegal.
+Also e0 etc. d0/f0 off. Could king capture c1? e1 to d1? no. Could king to f0 no.
+Could White capture queen with Rook? In double check no. Could block both? no. Checkmate. Yes.
+
+Is Qd3+ after Kd2 maybe not possible because queen path b5-d3 is diagonal b5-c4(empty)-d3. c4 empty, yes. Queen d3 gives check by queen d3 to d2 vertically. Is d3 perhaps occupied/protected? Queen can move to d3 maybe squares; white had pawn d4 adjacent, king d2. Is d3 attacked by white king? King d2 could capture d3 but protected by rook c3. Is there any other issue? queen at d3 may be pinned? no. So forced.
+
+What about after 35.Kd2, black has even faster Qd3+ as mate in 2. Fine.
+
+Thus Kf4 best.
+
+Need final answer exactly one legal UCI move: e3f4. No extra. The prompt: "Your final answer must contain only one legal UCI move, for example e2e4." So final: e3f4.
+
+But let's ensure notation: White king from e3 to f4: e3f4. Yes.
+
+Given final answer only one legal UCI. No markdown.

@@ -1,0 +1,11 @@
+{
+  "model": "deepseek-v4.1-flash:cloud",
+  "think": "low",
+  "stream": true,
+  "messages": [
+    {
+      "role": "user",
+      "content": "Play the strongest move for black. Use your analysis to select a move. Your final answer must contain only one legal UCI move, for example e2e4.\nFEN: r1br2k1/1p2Nppp/p7/2p1p1P1/1n2P2P/4B3/PPP1BP2/R3K2R b KQ - 0 15\n  -----------------\n8 |♜|⭘|♝|♜|⭘|⭘|♚|⭘|\n  -----------------\n7 |⭘|♟|⭘|⭘|♘|♟|♟|♟|\n  -----------------\n6 |♟|⭘|⭘|⭘|⭘|⭘|⭘|⭘|\n  -----------------\n5 |⭘|⭘|♟|⭘|♟|⭘|♙|⭘|\n  -----------------\n4 |⭘|♞|⭘|⭘|♙|⭘|⭘|♙|\n  -----------------\n3 |⭘|⭘|⭘|⭘|♗|⭘|⭘|⭘|\n  -----------------\n2 |♙|♙|♙|⭘|♗|♙|⭘|⭘|\n  -----------------\n1 |♖|⭘|⭘|⭘|♔|⭘|⭘|♖|\n  -----------------\n   a b c d e f g h\nGame: 1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 a6 6. Be2 e5 7. Nb3 Be7 8. Be3 O-O 9. g4 Nc6 10. g5 Nd7 11. h4 Nc5 12. Nxc5 dxc5 13. Qxd8 Rxd8 14. Nd5 Nb4 15. Nxe7+\nLegal: g8f8 g8h8"
+    }
+  ]
+}
